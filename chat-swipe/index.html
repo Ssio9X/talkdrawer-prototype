@@ -182,6 +182,10 @@
   .c-banner { position: absolute; left: 16px; top: calc(var(--st, 62px) + 58px); width: 370px; display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 4px 12px rgba(0,0,0,.08); cursor: pointer; transition: opacity .25s, transform .25s; }
   .c-banner.hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
   .c-banner .ic { width: 28px; height: 28px; border-radius: 14px; background: rgba(253,155,57,.16); color: #fd9b39; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .c-banner .thumbs { position: relative; width: 76px; height: 28px; flex: none; }
+  .c-banner .thumbs span { position: absolute; top: 0; width: 28px; height: 28px; border-radius: 7px; overflow: hidden; background: #f2f2f4; box-shadow: 0 0 0 1.5px #fff; display: flex; align-items: center; justify-content: center; }
+  .c-banner .thumbs span img { width: 100%; height: 100%; object-fit: cover; }
+  .c-banner .thumbs span img.f { width: 20px; height: 20px; object-fit: contain; }
   .c-banner .tx { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .c-banner .tx b { font-size: 14px; font-weight: 590; line-height: 18px; color: #1a1a1a; }
   .c-banner .tx span { font-size: 12px; line-height: 15px; color: #8a8a8a; }
@@ -244,6 +248,14 @@
   .media { position: absolute; inset: 0; z-index: 8; background: #fff; transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -8px 0 30px rgba(0,0,0,.08); overflow: hidden; }
   .media:not(.on) { box-shadow: none; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow 0s .4s; }
   .media.on { transform: none; }
+  /* 지키기 바 (Figma 832:5871): 채팅방 배너·안내로 들어왔을 때만 */
+  .m-keep { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 16px 20px calc(30px + var(--sb, 0px)); background: #fff; box-shadow: 0 -4px 16px rgba(0,0,0,.08); display: none; flex-direction: column; gap: 12px; }
+  .media.keep .m-keep { display: flex; }
+  .media.keep .m-scroll, .media.keep .m-panel { padding-bottom: 160px; }
+  .m-keep b { display: block; font-size: 16px; font-weight: 590; line-height: 21px; color: #1a1a1a; }
+  .m-keep span { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; color: #8a8a8a; }
+  .m-keep button { height: 52px; border: 0; border-radius: 12px; background: #fee500; font: inherit; font-size: 16px; font-weight: 590; color: #1a1a1a; cursor: pointer; }
+  .m-keep button:active { filter: brightness(.95); }
   .media.instant, .cal.instant { transition: none !important; }
 
   /* 미디어 헤더 (Figma 805:24598) */
@@ -479,9 +491,9 @@
       <b>Deasign Team 5</b>
       <button class="gbtn glass r" id="chatMenu" aria-label="메뉴"><span class="burger has-dot"><i></i><i></i><i></i></span><i class="mdot"></i></button>
     </div>
-    <div class="c-banner" id="chatBanner" role="button" aria-label="곧 보관이 끝나는 파일로 이동">
-      <span class="ic">!</span>
-      <div class="tx"><b>곧 보관이 끝나는 사진·파일 <em id="soonN" style="font-style:normal">4</em>개</b><span>11월 16일까지 톡클라우드에서 확인하기</span></div>
+    <div class="c-banner" id="chatBanner" role="button" aria-label="11월 16일까지 사라지는 사진·파일 4개 보기">
+      <span class="thumbs" aria-hidden="true"><span style="left:48px;z-index:1"><img class="f" src="img/media/f-pdf.svg" alt=""></span><span style="left:32px;z-index:2"><img class="f" src="img/media/f-xlsx.svg" alt=""></span><span style="left:16px;z-index:3"><img class="f" src="img/media/f-pdf.svg" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p5.png" alt=""></span></span>
+      <div class="tx"><b>11월 16일까지 사라져요</b><span>구독하면 계속 남아요</span></div>
       <span class="go" id="soonGo">보기</span>
       <button class="x" id="bannerX" aria-label="닫기">✕</button>
     </div>
@@ -540,6 +552,7 @@
     <div class="m-panel" id="mFiles"></div>
     <div class="m-panel" id="mLinks"></div>
     <div class="m-zone" id="mZone"></div>
+    <div class="m-keep" id="mKeep"><div><b>사라지면 되돌릴 수 없어요</b><span>사진·파일 4개가 11월 16일까지 사라져요. 구독하면 계속 남아요</span></div><button type="button" id="keepBtn">이 4개 지키기</button></div>
     <div class="m-fast" id="mFast"><div class="m-pill" id="mPill">2026. 11. 3</div><div class="m-thumb" id="mThumb"></div></div>
 
     <div class="cal-dim" id="calDim"></div>

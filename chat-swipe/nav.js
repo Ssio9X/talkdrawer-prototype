@@ -59,7 +59,7 @@
   const chat = $("#chat"), log = $("#chatScroll");
 
   // Figma 3번 화면처럼: 톡클라우드 사진/동영상 탭을 맨 위(2026. 11. 3)부터
-  const goSoon = () => window.openMedia(0, "톡클라우드");
+  const goSoon = () => window.openMedia(0, "톡클라우드", true);
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
     goSoon();

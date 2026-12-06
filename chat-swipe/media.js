@@ -387,7 +387,8 @@
 
   // ───────── 화면 열기·닫기 ─────────
   // 열기: 톡클라우드 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
-  window.openMedia = (i = 0, title = "kanana") => {
+  window.openMedia = (i = 0, title = "kanana", keep = false) => {
+    media.classList.toggle("keep", keep);   // 배너·안내로 들어오면 아래에 '이 4개 지키기'
     setTab(i);
     media.querySelector(".m-title").textContent = title;
     sc.scrollTop = 0; $("#mFiles").scrollTop = 0; $("#mLinks").scrollTop = 0; onScroll();
@@ -399,7 +400,8 @@
   onScroll();
   // 확인용 주소: #media(미디어 화면), #cal(캘린더), #cols5 등
   const h = location.hash;
-  if (h.startsWith("#media") || h === "#cal") { media.classList.add("instant"); NAV.push(media); requestAnimationFrame(() => media.classList.remove("instant")); }
+  if (h === "#keep") media.classList.add("keep");   // 확인용: 지키기 바가 붙은 화면
+  if (h.startsWith("#media") || h === "#cal" || h === "#keep") { media.classList.add("instant"); NAV.push(media); requestAnimationFrame(() => media.classList.remove("instant")); }
   const mc = h.match(/cols(\d)/); if (mc) layout(+mc[1]);
   if (h === "#cal") { dim.classList.add("on"); cal.classList.add("open", "instant"); requestAnimationFrame(() => cal.classList.remove("instant")); }
 })();
