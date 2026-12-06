@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>톡서랍 · 채팅 목록 스와이프</title>
-<!-- Figma: Phi - 작업장 / 800:19155 (iPhone 18 Pro, 402×874) -->
+<!-- Figma: Phi - 작업장 / 목록 800:19530(첫 화면)·800:19155(밀었을 때) · 미디어 811:21350 · 움직임 800:19648 (iPhone 18 Pro, 402×874) -->
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -31,7 +31,7 @@
   .crop > img { position: absolute; max-width: none; }
 
   /* 상태바 (iPhone 18 Pro) */
-  .status { position: absolute; left: 0; top: 0; width: 402px; height: 62px; z-index: 5; }
+  .status { position: absolute; left: 0; top: 0; width: 402px; height: 62px; z-index: 20; pointer-events: none; }
   .status .time { position: absolute; left: 0; width: 140px; top: 21px; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; color: #000; }
   .status .island { position: absolute; left: 50%; top: 11px; width: 125px; height: 37px; margin-left: -62.5px; border-radius: 100px; background: #000; }
   .status .right { position: absolute; right: 0; width: 140px; top: 25px; display: flex; gap: 7px; justify-content: center; align-items: center; }
@@ -58,11 +58,16 @@
     will-change: transform; cursor: grab;
   }
   .row .fg.snap { transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+  .row .fg.snap .tdot { transition: width .32s cubic-bezier(.2,.8,.2,1), margin .32s cubic-bezier(.2,.8,.2,1), opacity .32s; }
   .row.last .fg { padding-top: 0; }
 
   .left { display: flex; gap: 12px; align-items: center; flex: none; }
-  .left.fixed { width: 318px; }
+  .left.fixed { width: 318px; gap: 0; }
   .left.fixed .text { flex: 1 0 0; min-width: 1px; }
+  .left.fixed .inner { flex: 1 0 0; min-width: 1px; display: flex; gap: 12px; align-items: center; }
+  /* 노란 점 = 4번째(톡서랍) 버튼 표시. 밀수록 접혀서 사라짐 (Figma 800:19530 → 800:19155) */
+  .tdot { flex: none; width: calc(12px * (1 - var(--p, 0))); height: 12px; margin-right: calc(8px * (1 - var(--p, 0))); opacity: calc(1 - var(--p, 0)); border-radius: 37.391px; background: #ebdc03; }
+  .msg.cut::after { content: "…"; }
   .text { display: flex; flex-direction: column; gap: 4px; justify-content: center; white-space: nowrap; }
   .name { display: flex; gap: 4px; align-items: center; font-size: 17px; font-weight: 590; line-height: 18px; color: #000; }
   .name .n { color: #5a5a5a; }
@@ -84,6 +89,81 @@
   .below > img { width: 100%; height: 416.27%; left: 0; top: -264.11%; }
   .tabbar { left: 0; bottom: 0; width: 402px; height: 84px; }
   .tabbar > img { width: 100%; height: 1037.7%; left: 0; top: -937.7%; }
+
+  /* 화면 전환 */
+  .home { position: absolute; inset: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .phone.pushed .home { transform: translateX(-30%); }
+  .media { position: absolute; inset: 0; z-index: 8; background: #fff; transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -8px 0 30px rgba(0,0,0,.08); overflow: hidden; }
+  .media:not(.on) { box-shadow: none; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow 0s .4s; }
+  .media.on { transform: none; }
+  .media.instant, .cal.instant { transition: none !important; }
+
+  /* 미디어 헤더 (Figma 805:24598) */
+  .glass { background: #fafafa; border-radius: 1000px; box-shadow: 1.25px 0 0 -.75px #d0d0d0, -1.25px 0 0 -.75px #d0d0d0, 0 0 0 .5px #e8e8e8, 0 8px 15px rgba(0,0,0,.02); }
+  .m-nav { position: absolute; left: 0; top: 62px; width: 402px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 3; }
+  .m-nav button { border: 0; padding: 0; background: none; cursor: pointer; }
+  .m-back { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .m-back img { width: 24px; height: 24px; }
+  .m-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 17px; font-weight: 590; letter-spacing: -.43px; color: #121212; }
+  .m-tools { height: 44px; display: flex; align-items: center; padding: 0 4px; }
+  .m-tools button { position: relative; width: 40px; height: 44px; }
+  .m-tools img { position: absolute; left: 8px; top: 10px; width: 24px; height: 24px; }
+  .m-tabs { position: absolute; left: 0; top: 120px; width: 402px; display: flex; background: #fff; border-bottom: 1.052px solid rgba(18,18,18,.1); z-index: 3; }
+  .m-tabs div { position: relative; flex: 1 0 0; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 14.733px; letter-spacing: -.1684px; color: #888; }
+  .m-tabs div.on { color: #121212; }
+  .m-tabs div.on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 116px; height: 1px; margin-left: -58px; background: #121212; }
+
+  /* 사진 격자 */
+  .m-scroll { position: absolute; left: 0; top: 161.05px; width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
+  .m-scroll::-webkit-scrollbar { display: none; }
+  .m-content { position: relative; width: 402px; }
+  .m-info { position: absolute; left: 0; top: 0; width: 402px; display: flex; justify-content: space-between; padding: 12.628px 12.628px 0; font-size: 12.628px; letter-spacing: -.1684px; color: #888; line-height: 15px; }
+  .m-date, .m-tile { position: absolute; transform-origin: 0 0; transition: transform .34s cubic-bezier(.2,.8,.2,1); }
+  .m-date { width: 402px; height: 43.361px; padding: 18.942px 12.628px 0; font-size: 13.681px; line-height: 16px; letter-spacing: -.1684px; color: #8a8a8a; }
+  .m-tile { overflow: hidden; background: #f0f0f0; }
+  .m-tile img { position: absolute; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+  .m-tile img.cover { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .m-tile.exp { background: #212121; }
+  .m-tile.exp i { position: absolute; inset: 0; background: rgba(0,0,0,.63); }
+  .m-tile .ic { left: 50%; top: 50%; width: var(--ic); height: var(--ic); transform: translate(-50%, -50%); }
+
+  /* 빠른 스크롤 (Figma Phi/FastScroll 802:24571) */
+  .m-fast { position: absolute; right: 4px; top: 161.05px; display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .m-fast.on { opacity: 1; }
+  .m-pill { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 510; color: #121212; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
+  .m-fast.on .m-pill { pointer-events: auto; }
+  .m-fast.drag .m-pill { transform: scale(1.04); }
+  .m-thumb { width: 4px; height: 44px; border-radius: 2px; background: rgba(18,18,18,.4); }
+  .m-zone { position: absolute; right: 0; top: 161.05px; bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
+
+  /* 캘린더 (Figma 803:21232 · 시트 803:21408) */
+  .cal { position: absolute; left: 0; top: 0; width: 402px; height: 874px; background: #fff; z-index: 12; transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+  .cal.open { transform: none; }
+  .cal.sheet { top: 75px; height: 799px; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .6s cubic-bezier(.4,0,.2,1); }
+  .cal-head { position: absolute; left: 0; top: 62px; width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; transition: opacity .2s; }
+  .cal-head button { width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .cal-head img { width: 22px; height: 22px; }
+  .cal-head b, .cal-grab b { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 700; color: #121212; }
+  .cal-head b { top: 50%; margin-top: -11px; font-size: 17.89px; letter-spacing: -.1684px; line-height: 22px; }
+  .cal-grab { position: absolute; left: 0; top: 0; width: 402px; height: 45px; opacity: 0; transition: opacity .2s; }
+  .cal-grab i { position: absolute; left: 183px; top: 8px; width: 36px; height: 5px; border-radius: 3px; background: #ccc; }
+  .cal-grab b { top: 19px; font-size: 17px; line-height: 20px; }
+  .cal.sheet .cal-head { opacity: 0; }
+  .cal.sheet .cal-grab { opacity: 1; }
+  .cal-body { position: absolute; left: 0; top: 120px; width: 402px; }
+  .cal.sheet .cal-body { top: 45px; }
+  .c-week { display: flex; padding: 8px 0; font-size: 12px; line-height: 14px; color: #888; text-align: center; }
+  .c-week span { width: 57.429px; }
+  .c-div { height: 1px; background: #ededed; }
+  .c-title { padding: 18px 0 8px 16px; font-size: 17px; font-weight: 700; line-height: 20px; color: #121212; }
+  .c-grid { display: grid; grid-template-columns: repeat(7, 57.429px); }
+  .c-day { position: relative; height: 58px; border: 0; padding: 0; background: none; font: inherit; }
+  .c-day span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #121212; }
+  .c-day.photo { cursor: pointer; }
+  .c-day.photo span { color: #fff; font-weight: 510; }
+  .c-day .th { position: absolute; left: 5.71px; top: 6px; width: 46px; height: 46px; border-radius: 50%; }
+  .c-day .ring { position: absolute; left: 1.71px; top: 2px; width: 54px; height: 54px; opacity: 0; transform: scale(.8); transition: opacity .18s, transform .22s cubic-bezier(.2,.8,.2,1.4); }
+  .c-day.sel .ring { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
@@ -101,6 +181,7 @@
     </div>
   </div>
 
+  <div class="home" id="home">
   <!-- 헤더 -->
   <div class="header">
     <div class="title-row">
@@ -124,10 +205,13 @@
       <div class="actions" style="--pt:16px"></div>
       <div class="fg">
         <div class="left fixed">
-          <div class="group" data-group></div>
-          <div class="text">
-            <div class="name"><span>Deasign Team</span><span class="n">5</span></div>
-            <div class="msg">지현님 10월 7일에 인쇄 감리 찍은 사진 좀 다시 보내줄래요?</div>
+          <span class="tdot"></span>
+          <div class="inner">
+            <div class="group" data-group></div>
+            <div class="text">
+              <div class="name"><span>Deasign Team</span><span class="n">5</span></div>
+              <div class="msg cut" title="지현님 10월 7일에 인쇄 감리 찍은 사진 좀 다시 보내줄래요?">지현님 10월 7일에 인쇄 감리</div>
+            </div>
           </div>
         </div>
         <div class="meta tall">
@@ -189,6 +273,37 @@
   <!-- 아래 목록·탭바 (Figma에서도 캡처 이미지) -->
   <div class="crop below"><img src="img/list-6754.png" alt=""></div>
   <div class="crop tabbar"><img src="img/list-6754.png" alt=""></div>
+  </div>
+
+  <!-- 톡서랍 버튼을 누르면: 사진/동영상 (Figma 811:21350) -->
+  <section class="media" id="media" aria-label="kanana 사진/동영상">
+    <div class="m-nav">
+      <button class="m-back glass" id="mBack" aria-label="뒤로"><img src="img/media/icon-back.svg" alt=""></button>
+      <div class="m-title">kanana</div>
+      <div class="m-tools glass">
+        <button id="mCalBtn" aria-label="캘린더"><img src="img/media/icon-calendar.svg" alt=""></button>
+        <button aria-label="검색"><img src="img/media/icon-search.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="m-tabs"><div class="on">사진/동영상</div><div>파일</div><div>링크</div></div>
+    <div class="m-scroll" id="mScroll">
+      <div class="m-content" id="mContent">
+        <div class="m-info"><span>83개 / 214.6 MB</span><span>관리</span></div>
+      </div>
+    </div>
+    <div class="m-zone" id="mZone"></div>
+    <div class="m-fast" id="mFast"><div class="m-pill" id="mPill">2026. 11. 3</div><div class="m-thumb" id="mThumb"></div></div>
+
+    <div class="cal" id="cal">
+      <div class="cal-head"><button class="glass" id="calClose" aria-label="닫기"><img src="img/media/icon-close.svg" alt=""></button><b>캘린더</b></div>
+      <div class="cal-grab"><i></i><b>캘린더</b></div>
+      <div class="cal-body">
+        <div class="c-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="c-div"></div>
+        <div id="calMonths"></div>
+      </div>
+    </div>
+  </section>
 </div>
 </div>
 
@@ -214,6 +329,7 @@
   document.querySelectorAll(".actions").forEach(a => {
     a.innerHTML = ACTIONS.map(([l, src, x, dot]) =>
       `<button type="button" aria-label="${l}" style="left:${x}px;top:calc(var(--pt) + 3px)"><img src="img/${src}" width="30" height="30" alt="">${dot ? "<i></i>" : ""}</button>`).join("");
+    a.querySelector('[aria-label="톡서랍"]').addEventListener("click", () => window.openMedia());
   });
 
   // 화면 맞춤
@@ -233,6 +349,7 @@
     const fg = fgOf(r);
     fg.classList.toggle("snap", !!anim);
     fg.style.transform = x ? `translateX(${x}px)` : "";
+    fg.style.setProperty("--p", Math.min(1, Math.max(0, x / OPEN)));
     r._x = x;
   };
   const close = r => { if (r) setX(r, 0, true); if (open === r) open = null; };
@@ -288,5 +405,7 @@
   });
 })();
 </script>
+<script src="media-data.js"></script>
+<script src="media.js"></script>
 </body>
 </html>
