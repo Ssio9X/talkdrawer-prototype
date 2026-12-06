@@ -132,7 +132,23 @@
     requestAnimationFrame(() => chat.classList.remove("instant"));
     lock.classList.add("off");
   });
-  if (!location.hash) $("#lockNoti").addEventListener("click", () => {
+  // A 시작 조건: 톡클라우드 알림이 왔지만 옆으로 밀어 넘김(평소처럼 무시) → 강팀장님 메시지로 들어감
+  const cloud = $("#lockNoti");
+  let sx = null, dx = 0, swiped = false;
+  cloud.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; swiped = false; cloud.classList.remove("back"); cloud.setPointerCapture(e.pointerId); });
+  cloud.addEventListener("pointermove", e => {
+    if (sx === null) return; dx = e.clientX - sx;
+    if (Math.abs(dx) > 6) swiped = true;
+    cloud.style.transform = `translateX(${dx}px)`; cloud.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 300));
+  });
+  const release = () => {
+    if (sx === null) return; sx = null; cloud.classList.add("back");
+    if (Math.abs(dx) > 90) { cloud.style.transform = `translateX(${dx > 0 ? 420 : -420}px)`; cloud.style.opacity = "0"; setTimeout(() => cloud.classList.add("gone"), 250); }
+    else { cloud.style.transform = ""; cloud.style.opacity = ""; }
+  };
+  cloud.addEventListener("pointerup", release); cloud.addEventListener("pointercancel", release);
+  if (!location.hash) cloud.addEventListener("click", () => {
+    if (swiped) return;   // 밀다가 놓은 건 탭이 아님
     chat.classList.add("instant"); NAV.push(chat); toBottom();
     keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant");
     requestAnimationFrame(() => chat.classList.remove("instant"));

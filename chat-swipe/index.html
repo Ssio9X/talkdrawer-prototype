@@ -45,12 +45,16 @@
 
   /* 상태바 (iPhone 18 Pro) */
   /* 잠금 화면 (Figma 839:53002): 처음 시작 화면. 톡클라우드 알림을 누르면 곧 사라지는 8개 팝업 */
-  .lock { position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 30; background: #ddd url(img/lock/lock.png) 0 0 / 402px 874px no-repeat; transition: opacity .35s, transform .35s; }
+  .lock { position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 30; background: #ddd url(img/lock/lock-a-base.png) 0 0 / 402px 874px no-repeat; transition: opacity .35s, transform .35s; }
   .lock.off { opacity: 0; transform: translateY(-60px); pointer-events: none; }
   .lk-date { position: absolute; left: 0; right: 0; top: 76px; text-align: center; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.3px; color: rgba(255,255,255,.92); }
   .lk-noti { position: absolute; left: 14px; top: 516px; width: 374px; height: 67px; border: 0; padding: 0; border-radius: 24px; background: transparent; cursor: pointer; }
   .lk-noti:active { background: rgba(255,255,255,.18); }
   .lk-msg { top: 590px; height: 72px; }
+  /* A: 맨 위 톡클라우드 알림 카드 — 옆으로 밀면 넘어감(무시), 누르면 열림 */
+  .lk-noti#lockNoti { left: 13px; top: 515px; width: 376px; height: 68px; border-radius: 24px; background: url(img/lock/noti-cloud.png) 0 0 / 376px 68px no-repeat; touch-action: pan-y; will-change: transform; }
+  .lk-noti#lockNoti.back { transition: transform .25s, opacity .25s; }
+  .lk-noti#lockNoti.gone { pointer-events: none; opacity: 0; }
   /* B 그룹(?ab=B): 경고 없음 — 톡클라우드 알림·채팅방 알림·탭 아래 알림 줄 없이, 날짜 옆 D-1 표시로만 */
   html.ab-b .lock { background-image: url(img/lock/lock-b.png); }
   html.ab-b #lockNoti, html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
@@ -874,10 +878,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=21"></script>
-<script src="files-data.js?v=21"></script>
-<script src="chat-data.js?v=21"></script>
-<script src="nav.js?v=21"></script>
-<script src="media.js?v=21"></script>
+<script src="media-data.js?v=22"></script>
+<script src="files-data.js?v=22"></script>
+<script src="chat-data.js?v=22"></script>
+<script src="nav.js?v=22"></script>
+<script src="media.js?v=22"></script>
 </body>
 </html>
