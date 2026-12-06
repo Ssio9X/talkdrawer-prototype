@@ -411,6 +411,18 @@
   };
   tabs.forEach((t, i) => t.addEventListener("click", () => setTab(i)));
 
+  // A: 탭 아래 알림 줄의 글자·사진을 누르면 → 곧 사라지는 날짜로 이동 ([알아보기]는 곧 사라지는 8개 창)
+  window.goSoonPlace = () => {
+    if (tab === 2) setTab(0);                   // 링크 탭엔 사라지는 게 없어 사진 탭으로
+    if (tab === 0) {
+      const g = groups.find(g => g.head.querySelector(".db"));
+      if (g) { sc.scrollTo({ top: Math.min(g.head._y, maxScroll()), behavior: "smooth" }); setTimeout(() => { onScroll(); show(); }, 450); }
+    } else {
+      const head = $("#mFiles").querySelector(".p-date .db");
+      if (head) { const h = head.parentElement, panel = $("#mFiles"); panel.scrollTo({ top: Math.min(h.offsetTop, panel.scrollHeight - panel.clientHeight), behavior: "smooth" }); }
+    }
+  };
+
   // ───────── 화면 열기·닫기 ─────────
   // 열기: 톡클라우드 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
   window.openMedia = (i = 0, title = "톡클라우드") => {

@@ -101,7 +101,10 @@
   $("#keepBack").addEventListener("click", () => { sheet(false); NAV.pop(); });
   // 톡클라우드(사진/동영상) 아래 [만료 예정 데이터 확인] → 같은 화면을 아래에서 올라오는 팝업으로
   keep.addEventListener("transitionend", e => { if (e.target === keep && !keep.classList.contains("on")) keep.classList.remove("pop"); });
-  $("#mSoon").addEventListener("click", () => { keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant"); goSoon(); });
+  $("#mSoon").addEventListener("click", e => {
+    if (!e.target.closest(".go")) { window.goSoonPlace(); return; }   // 글자·사진 → 그 위치로 이동
+    keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant"); goSoon();   // [알아보기] → 곧 사라지는 8개
+  });
   // 아래에서 올라오는 곧 사라지는 8개 (사진 뷰어 [영구 보관하기]에서도)
   window.openKeepPop = () => { keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant"); goSoon(); };
   $("#chatBanner").addEventListener("click", e => {
