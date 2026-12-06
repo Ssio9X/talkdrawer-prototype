@@ -271,23 +271,37 @@
   const THUMBS = { "2026. 10. 1": "cal-1001.png", "2026. 10. 6": "cal-1006.png", "2026. 10. 7": "cal-1007.png", "2026. 10. 8": "cal-1008.png",
     "2026. 10. 13": "cal-1013.png", "2026. 10. 19": "cal-1019.png", "2026. 10. 21": "cal-1021.png", "2026. 10. 30": "cal-1030.png", "2026. 11. 3": "p3.png" };
   const EXPIRED = new Set(MEDIA.filter(([, ts]) => ts.every(t => t[1])).map(([d]) => d));
-  const monthHTML = (y, m) => {
+  // 탭마다 그 날 표시: 사진=그날 사진, 파일=회색 원(만료는 흐리게), 링크=링크 썸네일
+  const FILE_DAYS = new Map(FILES.map(([d, fs]) => [d, fs.every(f => f[3])]));
+  const LINK_DAYS = new Map(LINKS.map(([d, , , , th]) => [d, th]));
+  const dayInfo = (tab, key) => {
+    if (tab === 0) return THUMBS[key] && { img: THUMBS[key], exp: EXPIRED.has(key) };
+    if (tab === 1) return FILE_DAYS.has(key) && { file: 1, exp: FILE_DAYS.get(key) };
+    const th = LINK_DAYS.get(key);
+    return th && (Array.isArray(th) ? { bg: th[1], file: th[1] === "#e9ecf0" } : { img: th });   // 밝은 폴더 칸은 검은 숫자
+  };
+  const monthHTML = (tab, y, m) => {
     const first = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
     let cells = "";
     for (let i = 0; i < first; i++) cells += `<div class="c-day"></div>`;
     for (let d = 1; d <= days; d++) {
-      const key = `${y}. ${m}. ${d}`, th = THUMBS[key];
-      cells += th
-        ? `<button class="c-day photo${EXPIRED.has(key) ? " exp" : ""}" data-date="${key}"><img class="th" src="${IMG}${th}" alt=""><i class="dim"></i><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt=""></button>`
+      const key = `${y}. ${m}. ${d}`, info = dayInfo(tab, key);
+      const face = !info ? "" : info.img ? `<img class="th" src="${IMG}${info.img}" alt="">` : `<i class="th" style="background:${info.bg || "#e9ebef"}"></i>`;
+      cells += info
+        ? `<button class="c-day photo${info.file ? " file" : ""}${info.exp ? " exp" : ""}" data-date="${key}">${face}<i class="dim"></i><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt=""></button>`
         : `<div class="c-day"><span>${d}</span></div>`;
     }
     for (let i = (first + days) % 7; i && i < 7; i++) cells += `<div class="c-day"></div>`;
     return `<div class="c-month"><div class="c-title">${y}년 ${m}월</div><div class="c-grid">${cells}</div></div>`;
   };
-  $("#calMonths").innerHTML = monthHTML(2026, 11) + monthHTML(2026, 10);   // 최근 달(11월)이 먼저
+  let tab = 0;
+  const renderCal = () => { $("#calMonths").innerHTML = monthHTML(tab, 2026, 11) + monthHTML(tab, 2026, 10); };   // 최근 달(11월)이 먼저
+  renderCal();
 
   const dim = $("#calDim");
   function openCal() {
+    renderCal();
+    cal.querySelector(".cal-body").scrollTop = 0;
     cal.classList.remove("sheet", "closing", "drag");
     cal.style.transform = "";
     cal.querySelectorAll(".c-day.sel").forEach(d => d.classList.remove("sel"));
@@ -329,9 +343,15 @@
     day.classList.add("sel");
     cal.classList.add("closing");
     setTimeout(() => {
-      const g = groups.find(g => g.date === day.dataset.date);
-      sc.scrollTop = Math.min(g.head._y, maxScroll());
-      onScroll(); show();                       // 이동한 날짜를 말풍선으로 잠깐 보여 줌
+      if (tab === 0) {
+        const g = groups.find(g => g.date === day.dataset.date);
+        sc.scrollTop = Math.min(g.head._y, maxScroll());
+        onScroll(); show();                     // 이동한 날짜를 말풍선으로 잠깐 보여 줌
+      } else {                                  // 파일·링크: 그 날짜 제목으로 이동
+        const panel = $(tab === 1 ? "#mFiles" : "#mLinks");
+        const head = [...panel.querySelectorAll(".p-date")].find(h => h.textContent === day.dataset.date);
+        panel.scrollTop = Math.min(head.offsetTop, panel.scrollHeight - panel.clientHeight);
+      }
       cal.classList.add("sheet");
       requestAnimationFrame(() => requestAnimationFrame(() => { cal.classList.remove("open"); dim.classList.remove("on"); }));
       setTimeout(() => cal.classList.remove("sheet", "closing"), 700);
@@ -347,29 +367,30 @@
     LINKS.map(([d, title, desc, host, th]) => `<div class="p-date">${d}</div><div class="l-row"><div class="l-card"><div class="l-th"${Array.isArray(th) ? ` style="background:${th[1]}"` : ""}>${Array.isArray(th)
       ? `<img src="${IMG}${th[0]}" width="${th[2]}" height="${th[3]}" alt="">` : `<img class="cover" src="${IMG}${th}" alt="">`}</div><div class="l-body"><b>${esc(title)}</b><span>${esc(desc)}</span><span>${host}</span></div></div></div>`).join("");
   const tabs = [...media.querySelectorAll(".m-tabs div")];
-  tabs.forEach((t, i) => t.addEventListener("click", () => {
-    tabs.forEach(x => x.classList.toggle("on", x === t));
+  const setTab = i => {
+    tab = i;
+    tabs.forEach((x, j) => x.classList.toggle("on", j === i));
     media.classList.toggle("t-files", i === 1);
     media.classList.toggle("t-links", i === 2);
     fast.classList.remove("on");
-  }));
+  };
+  tabs.forEach((t, i) => t.addEventListener("click", () => setTab(i)));
 
   // ───────── 화면 열기·닫기 ─────────
-  window.openMedia = () => {
-    media.classList.add("on");
-    document.getElementById("phone").classList.add("pushed");
+  // 열기: 톡서랍 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
+  window.openMedia = (i = 0, title = "kanana") => {
+    setTab(i);
+    media.querySelector(".m-title").textContent = title;
+    sc.scrollTop = 0; $("#mFiles").scrollTop = 0; $("#mLinks").scrollTop = 0; onScroll();
+    NAV.push(media);
   };
-  const closeMedia = () => {
-    media.classList.remove("on");
-    document.getElementById("phone").classList.remove("pushed");
-    fast.classList.remove("on");
-  };
+  const closeMedia = () => { closeCal(); NAV.pop(); fast.classList.remove("on"); };
   $("#mBack").addEventListener("click", closeMedia);
 
   onScroll();
   // 확인용 주소: #media(미디어 화면), #cal(캘린더), #cols5 등
   const h = location.hash;
-  if (h.startsWith("#media") || h === "#cal") { media.classList.add("on", "instant"); document.getElementById("phone").classList.add("pushed"); requestAnimationFrame(() => media.classList.remove("instant")); }
+  if (h.startsWith("#media") || h === "#cal") { media.classList.add("instant"); NAV.push(media); requestAnimationFrame(() => media.classList.remove("instant")); }
   const mc = h.match(/cols(\d)/); if (mc) layout(+mc[1]);
   if (h === "#cal") { dim.classList.add("on"); cal.classList.add("open", "instant"); requestAnimationFrame(() => cal.classList.remove("instant")); }
 })();

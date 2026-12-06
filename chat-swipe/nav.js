@@ -1,0 +1,79 @@
+// 화면 쌓기(목록 → 채팅방 → 메뉴 → 사진·파일·링크)와 채팅방(Figma 805:28166)·메뉴(800:19212) 그리기
+(() => {
+  const $ = s => document.querySelector(s);
+  const IMG = "img/chat/";
+  const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // ───────── 화면 쌓기: 새 화면은 오른쪽에서 들어오고, 아래 화면은 왼쪽으로 30% 밀림 ─────────
+  const stack = [$("#home")];
+  window.NAV = {
+    push(el) {
+      if (stack.includes(el)) return;
+      stack.at(-1).classList.add("under");
+      el.style.zIndex = 5 + stack.length;
+      el.classList.add("on");
+      stack.push(el);
+    },
+    pop() {
+      if (stack.length < 2) return;
+      const el = stack.pop();
+      el.classList.remove("on");
+      stack.at(-1).classList.remove("under");
+    },
+  };
+
+  // ───────── 채팅방 ─────────
+  const AV = { kang: "강팀장님", seo: "서연님", min: "민수님", yoon: "윤차장님" };
+  const avatar = (k, size) => `<div class="av av-${k}" style="--s:${size / 36}"><img src="${IMG}av-${k}.png" alt=""></div>`;
+  const tile = ([src, crop, dim]) => `<div class="c-tile">${crop
+    ? `<img class="crop" src="${IMG}${src}.png" style="left:${crop[0]}%;top:${crop[1]}%" alt="">`
+    : `<img src="${IMG}${src}.png" alt="">`}${dim ? "<i></i>" : ""}</div>`;
+  const content = r => {
+    if (r.text != null) return `<div class="bub${r.me ? " me" : ""}"><p>${esc(r.text)}</p>${r.tail ? `<img class="tail" src="${IMG}tail-${r.me ? "me" : "other"}.svg" alt="">` : ""}</div>`;
+    if (r.file) return `<div class="c-file"><div class="i"><b>${esc(r.file[0])}</b><i></i><div><span>유효기간</span><em>${r.file[2]}</em></div><div><span>용량</span><em>${r.file[1]}</em></div></div><img src="${IMG}download.svg" alt=""></div>`;
+    if (r.link) return `<div class="c-link"><div class="t"><img src="${IMG}link.svg" alt=""></div><div class="b"><b>${esc(r.link[0])}</b><u>${esc(r.link[1])}</u></div></div>`;
+    const ts = r.photos;
+    let html = "";
+    for (let i = 0; i < ts.length; i += 2) {
+      html += `<div class="row">${ts.slice(i, i + 2).map((t, j) => {
+        const last = r.more && i + j === ts.length - 1;
+        return last ? `<div class="c-more">${tile(t)}<i></i><b>${r.more}</b></div>` : tile(t);
+      }).join("")}</div>`;
+    }
+    return `<div class="c-photos">${html}</div>`;
+  };
+  const side = r => r.share
+    ? `<div class="side${r.me ? " me" : ""}"><i></i><span class="share"><img src="${IMG}share.svg" alt=""></span>${r.time ? `<time>${r.time}</time>` : ""}</div>`
+    : r.time ? `<time>${r.time}</time>` : "";
+  $("#chatLog").innerHTML = CHAT.map(r => {
+    if (Array.isArray(r)) return `<div class="c-day-pill"><span>${r[1]}<i>›</i></span></div>`;
+    const line = r.me ? `<div class="line">${side(r)}${content(r)}</div>` : `<div class="line">${content(r)}${side(r)}</div>`;
+    if (r.me) return `<div class="msg me" style="padding-top:${r.pt}px">${line}</div>`;
+    if (r.av) return `<div class="msg head" style="padding-top:${r.pt}px">${avatar(r.av, 36)}<div class="col"><b class="who">${r.name}</b>${line}</div></div>`;
+    return `<div class="msg cont" style="padding-top:${r.pt}px">${line}</div>`;
+  }).join("");
+
+  const chat = $("#chat"), log = $("#chatScroll");
+  const toBottom = () => { log.scrollTop = log.scrollHeight; };
+  window.openChat = () => { toBottom(); NAV.push(chat); };
+  $("#chatBack").addEventListener("click", () => NAV.pop());
+  $("#chatMenu").addEventListener("click", () => NAV.push(menu));
+
+  // ───────── 메뉴 ─────────
+  const menu = $("#menu");
+  $("#menuHero").innerHTML = `<div class="grp"><div>${avatar("kang", 44)}${avatar("yoon", 44)}</div><div>${avatar("min", 44)}${avatar("seo", 44)}</div></div><b>Deasign Team 5</b>`;
+  $("#menuStrip").innerHTML = Array.from({ length: 19 }, (_, i) => `<div class="ms${i >= 5 ? " exp" : ""}"><img src="${IMG}ms${i}.png" alt=""></div>`).join("");
+  $("#menuMembers").innerHTML = `<div class="mh"><span>대화상대</span><span>5</span></div>
+    <div class="mem"><div class="me-av"><img src="${IMG}av-me.png" alt=""></div><div class="nm"><i class="me-tag">나</i><b>지현님</b></div><span class="prof">프로필 <b>1</b></span></div>` +
+    ["kang", "yoon", "min", "seo"].map(k => `<div class="mem"><div class="avw">${avatar(k, 40)}${k === "kang" ? `<i class="crown"><img src="${IMG}m-crown.svg" alt=""></i>` : ""}</div><div class="nm">${AV[k]}</div></div>`).join("");
+  $("#menuBack").addEventListener("click", () => NAV.pop());
+  // 사진/동영상(사진 줄 포함)·파일·링크 → 그 탭으로
+  menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "Deasign Team 5")));
+
+  // 확인용 주소: #chat, #menu
+  if (location.hash === "#chat" || location.hash === "#menu") {
+    for (const el of [chat, menu].slice(0, location.hash === "#menu" ? 2 : 1)) { el.classList.add("instant"); NAV.push(el); }
+    toBottom();
+    requestAnimationFrame(() => document.querySelectorAll(".scr.instant").forEach(e => e.classList.remove("instant")));
+  }
+})();
