@@ -63,13 +63,12 @@
   const shot = ([img, cx, cy]) => `<img src="${M}${img}.png" alt=""${cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ""}>`;
   const SOON_LABEL = "11월 16일 끝나요";
   $("#kList").innerHTML = `<div class="lb">${SOON_LABEL}</div><div class="k-shots">${GAMRI.map(g => `<span>${shot(g)}</span>`).join("")}</div>`
-    + `<div class="k-row"><div class="k-th">${shot(GAMRI[0])}</div><div class="k-tx"><b>오름커피 인쇄 감리 사진 7장</b><span>나 · 10월 7일 오전 10:40</span></div><button type="button" class="k-save" aria-label="감리 사진 7장 내 휴대폰에 저장">저장</button></div>`
-    + '<div class="tip">[저장]을 누르면 내 휴대폰에 무료로 저장돼요</div>';
+    + `<div class="k-row"><div class="k-th">${shot(GAMRI[0])}</div><div class="k-tx"><b>오름커피 인쇄 감리 사진 7장</b><span>나 · 10월 7일 오전 10:40</span></div><button type="button" class="k-save" aria-label="감리 사진 7장 내 휴대폰에 저장">저장</button></div>`;
   keep.querySelectorAll(".k-save").forEach(b => b.addEventListener("click", () => { b.textContent = "✓ 저장됨"; b.classList.add("on"); b.disabled = true; }));
   const setDone = done => {
     keep.classList.toggle("done", done);
     $("#kTitle").innerHTML = done ? "감리 사진 7장이<br><em>계속 보관돼요</em>" : "Deasign Team 5에 보낸<br><em>감리 사진 7장</em>의 보관 기간이 곧 끝나요";
-    $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요";
+    $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요<br>[저장]을 누르면 내 휴대폰에 무료로 저장돼요";
     keep.querySelector("#kList .lb").textContent = done ? "✓ 계속 보관돼요" : SOON_LABEL;
     $("#keepBtn").textContent = done ? "확인" : "50GB로 시작하기";
     if (done) { $("#chatBanner").classList.add("hide"); }
