@@ -100,7 +100,7 @@
 
   .below { left: 0; top: calc(var(--st, 62px) + 416px); width: 402px; height: 209px; }
   .below > img { width: 100%; height: 416.27%; left: 0; top: -264.11%; }
-  .tabbar { left: 0; bottom: 0; width: 402px; height: 84px; }
+  .tabbar { left: 0; bottom: var(--sb, 0px); width: 402px; height: 84px; }
   .tabbar > img { width: 100%; height: 1037.7%; left: 0; top: -937.7%; }
 
   /* 화면 전환 */
@@ -353,7 +353,7 @@
   // PC: 아이폰 18 Pro(402×874) 프레임을 화면 가운데에 보여 줌
   // 휴대폰: 가짜 상태바를 빼고, 실제로 보이는 화면(Safari 주소창 제외, 홈 화면 앱이면 전체)에 꽉 맞춤
   const stage = document.getElementById("stage"), root = document.documentElement;
-  const isMobile = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 500;
+  const isMobile = () => /iPhone|iPod|Android.*Mobile/.test(navigator.userAgent) || (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 500);
   const fit = () => {
     if (isMobile()) {
       root.classList.add("mobile");
@@ -361,11 +361,13 @@
       const s = vw / 402, probe = getComputedStyle(document.getElementById("safeProbe"));
       root.style.setProperty("--ph", vh / s + "px");
       root.style.setProperty("--st", parseFloat(probe.paddingTop) / s + "px");
+      // 아래 안전 영역(Safari 떠 있는 툴바 포함)이 홈 바(34px)보다 크면 그만큼 탭바를 올림
+      root.style.setProperty("--sb", Math.max(0, parseFloat(probe.paddingBottom) - 34) / s + "px");
       stage.style.transform = `scale(${s})`;
       return;
     }
     root.classList.remove("mobile");
-    root.style.removeProperty("--ph"); root.style.removeProperty("--st");
+    root.style.removeProperty("--ph"); root.style.removeProperty("--st"); root.style.removeProperty("--sb");
     if (innerWidth <= 440) { stage.style.transform = `scale(${innerWidth / 402})`; stage.style.transformOrigin = "top left"; return; }
     const s = Math.min(1, (innerHeight - 48) / 874, (innerWidth - 48) / 402);
     stage.style.transform = `scale(${s})`; stage.style.transformOrigin = "center center";
