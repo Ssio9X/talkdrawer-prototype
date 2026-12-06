@@ -53,8 +53,6 @@
     return `<div class="msg cont" style="padding-top:${r.pt}px">${line}</div>`;
   }).join("");
 
-  // 맨 아래 안내: 누르면 톡클라우드 파일 탭의 만료 예정 날짜로
-  $("#chatLog").insertAdjacentHTML("beforeend", `<div class="c-notice"><button id="chatNotice">11월 16일에 사진·파일 4개 보관이 끝나요<i>›</i></button></div>`);
 
   const chat = $("#chat"), log = $("#chatScroll");
 
@@ -74,7 +72,7 @@
     $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요";
     keep.querySelectorAll(".k-card .lb").forEach((l, i) => { if (SOON[i]) l.textContent = done ? "✓ 계속 보관돼요" : SOON[i][0]; });
     $("#keepBtn").textContent = done ? "확인" : "50GB로 시작하기";
-    if (done) { $("#chatBanner").classList.add("hide"); $("#chatNotice").parentElement.style.display = "none"; }
+    if (done) { $("#chatBanner").classList.add("hide"); }
   };
   // 약관 동의 시트 (Figma 839:51129): 항목을 누르면 체크 해제/선택, 셋 다 체크돼야 구독 가능
   const terms = [...keep.querySelectorAll(".k-term")];
@@ -102,7 +100,6 @@
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
     goSoon();
   });
-  $("#chatNotice").addEventListener("click", goSoon);
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
   window.openChat = () => { toBottom(); NAV.push(chat); };
   $("#chatBack").addEventListener("click", () => NAV.pop());
