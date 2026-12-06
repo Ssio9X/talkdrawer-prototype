@@ -52,9 +52,10 @@
   // ───────── 빠른 스크롤 (날짜 말풍선) ─────────
   const TRACK_T = 8, TRACK_B = 8, THUMB_H = 44;
   let hideT = 0, dragging = false;
-  const dateAt = st => {
+  // 말풍선이 가리키는 높이(격자 좌표)에 있는 날짜: 날짜 제목이 말풍선에 닿는 순간 바뀜
+  const dateAt = y => {
     let d = groups[0].date;
-    for (const g of groups) { if (g.head._y <= st + 24) d = g.date; else break; }
+    for (const g of groups) { if (g.head._y <= y) d = g.date; else break; }
     return d;
   };
   const maxScroll = () => Math.max(1, layoutH - VIEW_H());
@@ -67,7 +68,7 @@
     const f = Math.min(1, Math.max(0, sc.scrollTop / maxScroll()));
     const y = TRACK_T + f * (VIEW_H() - TRACK_T - TRACK_B - THUMB_H);
     fast.style.transform = `translateY(${y}px)`;
-    pill.textContent = dateAt(sc.scrollTop);
+    pill.textContent = dateAt(sc.scrollTop + y + THUMB_H / 2);
   }
   sc.addEventListener("scroll", () => { if (G) return; onScroll(); if (media.classList.contains("on")) show(); }, { passive: true });
 
@@ -113,11 +114,12 @@
     const k = G.S / sizeOf(cols), t = tFor(k);
     G.k = k; G.t = t;
     content.style.transform = `translate(${t[0]}px, ${t[1]}px) scale(${k})`;
-    // 날짜 말풍선: 화면 맨 위에 보이는 날짜
+    // 날짜 말풍선: 말풍선이 닿아 있는 높이의 날짜
     const topY = (G.st - t[1]) / k;
-    pill.textContent = dateAt(topY);
     const f = Math.min(1, Math.max(0, topY / Math.max(1, layoutH - VIEW_H())));
-    fast.style.transform = `translateY(${TRACK_T + f * (VIEW_H() - TRACK_T - TRACK_B - THUMB_H)}px)`;
+    const py = TRACK_T + f * (VIEW_H() - TRACK_T - TRACK_B - THUMB_H);
+    fast.style.transform = `translateY(${py}px)`;
+    pill.textContent = dateAt((G.st + py + THUMB_H / 2 - t[1]) / k);
   };
   const switchLevel = n => {
     const old = new Map(all.map(e => [e, [e._x, e._y, e._w]]));
@@ -265,8 +267,10 @@
   $("#mCalBtn").addEventListener("click", () => openCal());
 
   // ───────── 캘린더 ─────────
-  const THUMBS = { "2026. 10. 1": "cal-1001", "2026. 10. 6": "cal-1006", "2026. 10. 7": "cal-1007", "2026. 10. 8": "cal-1008",
-    "2026. 10. 13": "cal-1013", "2026. 10. 19": "cal-1019", "2026. 10. 21": "cal-1021", "2026. 10. 30": "cal-1030", "2026. 11. 3": "cal-1103" };
+  // 만료 안 된 날은 그날 사진을 그대로, 만료된 날은 Figma 썸네일 위에 어둡게
+  const THUMBS = { "2026. 10. 1": "cal-1001.png", "2026. 10. 6": "cal-1006.png", "2026. 10. 7": "cal-1007.png", "2026. 10. 8": "cal-1008.png",
+    "2026. 10. 13": "cal-1013.png", "2026. 10. 19": "cal-1019.png", "2026. 10. 21": "cal-1021.png", "2026. 10. 30": "cal-1030.png", "2026. 11. 3": "p3.png" };
+  const EXPIRED = new Set(MEDIA.filter(([, ts]) => ts.every(t => t[1])).map(([d]) => d));
   const monthHTML = (y, m) => {
     const first = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
     let cells = "";
@@ -274,13 +278,13 @@
     for (let d = 1; d <= days; d++) {
       const key = `${y}. ${m}. ${d}`, th = THUMBS[key];
       cells += th
-        ? `<button class="c-day photo" data-date="${key}"><img class="th" src="${IMG}${th}.png" alt=""><img class="th" src="${IMG}cal-scrim.svg" alt=""><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt=""></button>`
+        ? `<button class="c-day photo${EXPIRED.has(key) ? " exp" : ""}" data-date="${key}"><img class="th" src="${IMG}${th}" alt=""><i class="dim"></i><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt=""></button>`
         : `<div class="c-day"><span>${d}</span></div>`;
     }
     for (let i = (first + days) % 7; i && i < 7; i++) cells += `<div class="c-day"></div>`;
     return `<div class="c-month"><div class="c-title">${y}년 ${m}월</div><div class="c-grid">${cells}</div></div>`;
   };
-  $("#calMonths").innerHTML = monthHTML(2026, 10) + monthHTML(2026, 11);
+  $("#calMonths").innerHTML = monthHTML(2026, 11) + monthHTML(2026, 10);   // 최근 달(11월)이 먼저
 
   const dim = $("#calDim");
   function openCal() {
@@ -333,6 +337,22 @@
       setTimeout(() => cal.classList.remove("sheet", "closing"), 700);
     }, 380);
   });
+
+  // ───────── 파일·링크 탭 ─────────
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  $("#mFiles").innerHTML = `<div class="p-info">${FILES.reduce((n, [, fs]) => n + fs.length, 0)}개 / 1.46 GB</div>` +
+    FILES.map(([d, fs]) => `<div class="p-date">${d}</div>` + fs.map(([name, ic, meta, exp]) =>
+      `<div class="f-row${exp ? " exp" : ""}"><div class="f-ic"><img src="${IMG}f-${ic}.svg" alt=""></div><div class="f-txt"><b>${esc(name)}</b><span>${meta}</span></div><div class="f-dl"><img src="${IMG}f-download.svg" alt=""></div></div>`).join("")).join("");
+  $("#mLinks").innerHTML = `<div class="p-info">${LINKS.length}개</div>` +
+    LINKS.map(([d, title, desc, host, th]) => `<div class="p-date">${d}</div><div class="l-row"><div class="l-card"><div class="l-th"${Array.isArray(th) ? ` style="background:${th[1]}"` : ""}>${Array.isArray(th)
+      ? `<img src="${IMG}${th[0]}" width="${th[2]}" height="${th[3]}" alt="">` : `<img class="cover" src="${IMG}${th}" alt="">`}</div><div class="l-body"><b>${esc(title)}</b><span>${esc(desc)}</span><span>${host}</span></div></div></div>`).join("");
+  const tabs = [...media.querySelectorAll(".m-tabs div")];
+  tabs.forEach((t, i) => t.addEventListener("click", () => {
+    tabs.forEach(x => x.classList.toggle("on", x === t));
+    media.classList.toggle("t-files", i === 1);
+    media.classList.toggle("t-links", i === 2);
+    fast.classList.remove("on");
+  }));
 
   // ───────── 화면 열기·닫기 ─────────
   window.openMedia = () => {
