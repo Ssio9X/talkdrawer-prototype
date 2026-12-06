@@ -50,11 +50,9 @@
   .list { position: absolute; left: 0; top: 158px; width: 402px; }
   .row { position: relative; width: 402px; overflow: hidden; touch-action: pan-y; }
   .row .actions { position: absolute; left: 0; top: 0; width: 249px; height: 100%; }
-  .row .actions .shot { left: 0; width: 187px; height: 59px; }
-  .row .actions .shot > img { width: 215.72%; height: 1479.66%; left: -0.11%; top: -579.66%; }
-  .row .actions .cloud { position: absolute; left: 196px; width: 52px; height: 52px; border-radius: 26px; background: #7babe7; display: flex; align-items: center; justify-content: center; }
-  .row .actions .cloud i { position: absolute; left: 29.87px; top: 19px; width: 6px; height: 6px; border-radius: 37.391px; background: #ebdc03; border: 1px solid #7babe7; box-sizing: content-box; margin: -1px 0 0 -1px; }
-  .row .actions button { position: absolute; width: 52px; height: 52px; border-radius: 26px; border: 0; background: transparent; cursor: pointer; }
+  .row .actions button { position: absolute; width: 52px; height: 52px; border-radius: 26px; border: 0; padding: 0; background: #7babe7; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .row .actions button img { width: 30px; height: 30px; display: block; }
+  .row .actions button i { position: absolute; left: 29.87px; top: 19px; width: 6px; height: 6px; border-radius: 37.391px; background: #ebdc03; border: 1px solid #7babe7; box-sizing: content-box; margin: -1px 0 0 -1px; }
   .row .fg {
     position: relative; background: #fff; width: 402px; display: flex; align-items: flex-start; justify-content: space-between; padding: 16px;
     will-change: transform; cursor: grab;
@@ -208,13 +206,14 @@
     </div>`;
   document.querySelectorAll("[data-group]").forEach(g => g.innerHTML = GROUP);
 
-  // 왼쪽 버튼 4개 (Figma: 캡처 3개 187×59 + 클라우드 버튼 52)
-  const LABELS = ["읽음", "알림 끄기", "고정", "톡서랍"];
+  // 왼쪽 버튼 4개 (Figma: 52px 원, x 10·72·134·196)
+  const ACTIONS = [
+    ["읽음", "act-read.svg", 10], ["알림 끄기", "act-mute.svg", 72],
+    ["고정", "act-pin.svg", 134], ["톡서랍", "cloud.svg", 196, true],
+  ];
   document.querySelectorAll(".actions").forEach(a => {
-    a.innerHTML = `
-      <div class="crop shot" style="top:var(--pt)"><img src="img/actions-6938.png" alt=""></div>
-      <div class="cloud" style="top:calc(var(--pt) + 3px)"><img src="img/cloud.svg" width="30" height="30" alt=""><i></i></div>
-      ${LABELS.map((l, i) => `<button type="button" aria-label="${l}" style="left:${[0, 67, 134, 196][i]}px;top:calc(var(--pt) + 3px)"></button>`).join("")}`;
+    a.innerHTML = ACTIONS.map(([l, src, x, dot]) =>
+      `<button type="button" aria-label="${l}" style="left:${x}px;top:calc(var(--pt) + 3px)"><img src="img/${src}" width="30" height="30" alt="">${dot ? "<i></i>" : ""}</button>`).join("");
   });
 
   // 화면 맞춤
