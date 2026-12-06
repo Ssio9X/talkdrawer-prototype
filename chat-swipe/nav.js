@@ -53,7 +53,30 @@
     return `<div class="msg cont" style="padding-top:${r.pt}px">${line}</div>`;
   }).join("");
 
+  // 맨 아래 안내: 누르면 톡서랍 파일 탭의 만료 예정 날짜로
+  $("#chatLog").insertAdjacentHTML("beforeend", `<div class="c-notice"><button id="chatNotice">11월 16일에 파일 3개 보관이 끝나요<i>›</i></button></div>`);
+
   const chat = $("#chat"), log = $("#chatScroll");
+
+  // 띠 배너: 누를 때마다 곧 만료(11.13~11.16)되는 파일 말풍선으로 차례로 이동
+  const soon = [], fileEls = [...document.querySelectorAll("#chatLog .c-file")];
+  CHAT.filter(r => !Array.isArray(r) && r.file).forEach((r, i) => { if (r.file[2] >= "~2026. 11. 13." && r.file[2] <= "~2026. 11. 16.") soon.push(fileEls[i]); });
+  $("#soonN").textContent = soon.length;
+  let soonAt = -1;
+  $("#chatBanner").addEventListener("click", e => {
+    if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
+    soonAt = (soonAt + 1) % soon.length;
+    const el = soon[soonAt], msg = el.closest(".msg");
+    const top = msg.offsetTop - ($("#chatBanner").getBoundingClientRect().bottom - chat.getBoundingClientRect().top) - 16;
+    log.scrollTo({ top, behavior: "smooth" });
+    soon.forEach(x => x.classList.remove("flash")); void el.offsetWidth; el.classList.add("flash");
+    $("#soonGo").textContent = `${soonAt + 1}/${soon.length}`;
+  });
+  $("#chatNotice").addEventListener("click", () => {
+    window.openMedia(1, "Deasign Team 5");
+    const panel = $("#mFiles"), head = [...panel.querySelectorAll(".p-date")].find(h => h.textContent === "2026. 10. 30");
+    if (head) panel.scrollTop = head.offsetTop;
+  });
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
   window.openChat = () => { toBottom(); NAV.push(chat); };
   $("#chatBack").addEventListener("click", () => NAV.pop());

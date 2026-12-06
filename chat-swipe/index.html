@@ -65,7 +65,7 @@
   .row .actions { position: absolute; left: 0; top: 0; width: 249px; height: 100%; }
   .row .actions button { position: absolute; width: 52px; height: 52px; border-radius: 26px; border: 0; padding: 0; background: #7babe7; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .row .actions button img { width: 30px; height: 30px; display: block; }
-  .row .actions button i { position: absolute; left: 29.87px; top: 19px; width: 6px; height: 6px; border-radius: 37.391px; background: #ebdc03; border: 1px solid #7babe7; box-sizing: content-box; margin: -1px 0 0 -1px; }
+  .row .actions button i { position: absolute; left: 29.87px; top: 19px; width: 6px; height: 6px; border-radius: 37.391px; background: #fd9b39; border: 1px solid #7babe7; box-sizing: content-box; margin: -1px 0 0 -1px; }
   .row .fg {
     position: relative; background: #fff; width: 402px; display: flex; align-items: flex-start; justify-content: space-between; padding: 16px;
     will-change: transform; cursor: grab;
@@ -79,7 +79,7 @@
   .left.fixed .text { flex: 1 0 0; min-width: 1px; }
   .left.fixed .inner { flex: 1 0 0; min-width: 1px; display: flex; gap: 12px; align-items: center; }
   /* 노란 점 = 4번째(톡서랍) 버튼 표시. 밀수록 접혀서 사라짐 (Figma 800:19530 → 800:19155) */
-  .tdot { flex: none; width: calc(12px * (1 - var(--p, 0))); height: 12px; margin-right: calc(8px * (1 - var(--p, 0))); opacity: calc(1 - var(--p, 0)); border-radius: 37.391px; background: #ebdc03; }
+  .tdot { flex: none; width: calc(12px * (1 - var(--p, 0))); height: 12px; margin-right: calc(8px * (1 - var(--p, 0))); opacity: calc(1 - var(--p, 0)); border-radius: 37.391px; background: #fd9b39; }
   .msg.cut::after { content: "…"; }
   .text { display: flex; flex-direction: column; gap: 4px; justify-content: center; white-space: nowrap; }
   .name { display: flex; gap: 4px; align-items: center; font-size: 17px; font-weight: 590; line-height: 18px; color: #000; }
@@ -175,7 +175,26 @@
   .c-bar b { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); font-size: 18px; font-weight: 590; line-height: 20px; letter-spacing: -.23px; color: #1a1a1a; white-space: nowrap; }
   .burger { position: relative; width: 18px; height: 17px; }
   .burger i { position: absolute; left: 0; width: 18px; height: 3px; border-radius: 22px; background: #2e2e2e; }
-  .burger i:nth-child(1) { top: 0; } .burger i:nth-child(2) { top: 7px; } .burger i:nth-child(3) { top: 14px; }
+  .burger i:nth-child(1) { top: 0; }
+  .gbtn .mdot { position: absolute; left: 26.7px; top: 13.4px; width: 4.2px; height: 4.2px; border-radius: 50%; background: #fd9b39; }
+  .burger.has-dot i:nth-child(1) { width: 12px; }
+  /* 보관 만료 띠 배너 (Figma 823:21358) */
+  .c-banner { position: absolute; left: 16px; top: calc(var(--st, 62px) + 58px); width: 370px; display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 4px 12px rgba(0,0,0,.08); cursor: pointer; transition: opacity .25s, transform .25s; }
+  .c-banner.hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  .c-banner .ic { width: 28px; height: 28px; border-radius: 14px; background: rgba(253,155,57,.16); color: #fd9b39; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .c-banner .tx { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .c-banner .tx b { font-size: 14px; font-weight: 590; line-height: 18px; color: #1a1a1a; }
+  .c-banner .tx span { font-size: 12px; line-height: 15px; color: #8a8a8a; }
+  .c-banner .go { font-size: 13px; font-weight: 590; color: #fd9b39; white-space: nowrap; }
+  .c-banner .x { width: 28px; height: 28px; border: 0; padding: 0; background: none; color: #9e9ea3; font-size: 13px; cursor: pointer; flex: none; }
+  /* 맨 아래 안내 (Figma 823:21368) */
+  .c-notice { display: flex; justify-content: center; padding: 20px 0 4px; }
+  .c-notice button { border: 0; display: flex; align-items: center; gap: 5px; padding: 6px 12px 6px 14px; border-radius: 44px; background: rgba(255,255,255,.6); font: inherit; font-size: 11px; font-weight: 510; color: #3d3c3c; cursor: pointer; }
+  .c-notice button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fd9b39; }
+  .c-notice i { font-style: normal; font-weight: 590; }
+  /* 배너로 이동한 파일 깜빡임 */
+  .c-file.flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px #fd9b39; } 100% { box-shadow: 0 0 0 3px rgba(253,155,57,0); } } .burger i:nth-child(2) { top: 7px; } .burger i:nth-child(3) { top: 14px; }
   .c-input { position: absolute; left: 16px; bottom: calc(24px + var(--sb, 0px)); height: 52px; padding: 8px; display: flex; gap: 8px; align-items: center; border-radius: 26px; background: rgba(237,245,255,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); filter: drop-shadow(0 4px 8px rgba(0,0,0,.08)); }
   .c-input .cb { width: 36px; height: 36px; border-radius: 18px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
   .c-input img { width: 20px; height: 20px; }
@@ -363,7 +382,7 @@
     </div>
     <div class="chips">
       <div class="chip on">전체</div>
-      <div class="chip">안읽음<span class="dot" style="width:16px;height:16px;font-size:10px;line-height:12.522px;padding-right:.696px">1</span></div>
+      <div class="chip">데이터<span class="dot" style="width:16px;height:16px;font-size:10px;line-height:12.522px;padding-right:.696px;background:#fd9b39">1</span></div>
       <div class="chip">ChatGPT</div>
       <div class="chip">통화</div>
       <div class="chip icon"><div class="crop" style="position:relative;width:26px;height:26px"><img src="img/list-6754.png" alt="" style="width:1546.21%;height:3346.15%;left:-1303.87%;top:-442.23%"></div></div>
@@ -455,7 +474,13 @@
     <div class="c-bar">
       <button class="gbtn glass l" id="chatBack" aria-label="뒤로"><img src="img/media/icon-back.svg" alt=""></button>
       <b>Deasign Team 5</b>
-      <button class="gbtn glass r" id="chatMenu" aria-label="메뉴"><span class="burger"><i></i><i></i><i></i></span></button>
+      <button class="gbtn glass r" id="chatMenu" aria-label="메뉴"><span class="burger has-dot"><i></i><i></i><i></i></span><i class="mdot"></i></button>
+    </div>
+    <div class="c-banner" id="chatBanner" role="button" aria-label="곧 보관이 끝나는 파일로 이동">
+      <span class="ic">!</span>
+      <div class="tx"><b>곧 보관이 끝나는 파일 <em id="soonN" style="font-style:normal">3</em>개</b><span>11월 16일까지 · 눌러서 파일 위치로 이동</span></div>
+      <span class="go" id="soonGo">보기</span>
+      <button class="x" id="bannerX" aria-label="닫기">✕</button>
     </div>
     <div class="c-input">
       <span class="cb"><img src="img/chat/in-plus.svg" alt=""></span>
@@ -470,7 +495,7 @@
     <div class="mn-scroll"><div class="mn">
       <div class="mn-hero" id="menuHero"></div>
       <div class="card">
-        <div class="it" data-tab="0"><img src="img/chat/m-photo.svg" alt="">사진/동영상</div>
+        <div class="it" data-tab="0"><img src="img/chat/m-photo.svg" alt="">사진/동영상<i style="width:10px;height:10px;border-radius:50%;background:#fd9b39;margin-left:-4px"></i></div>
         <div class="mn-strip" id="menuStrip" data-tab="0"></div>
         <div class="it" data-tab="1"><img src="img/chat/m-file.svg" alt="">파일</div>
         <div class="it" data-tab="2"><img src="img/chat/m-link.svg" alt="">링크</div>
