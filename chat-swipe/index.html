@@ -116,7 +116,8 @@
   /* 사진 격자 */
   .m-scroll { position: absolute; left: 0; top: 161.05px; width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
   .m-scroll::-webkit-scrollbar { display: none; }
-  .m-content { position: relative; width: 402px; }
+  .m-content { position: relative; width: 402px; transform-origin: 0 0; will-change: transform; }
+  .m-spacer { position: absolute; left: 0; top: 0; width: 1px; pointer-events: none; }
   .m-info { position: absolute; left: 0; top: 0; width: 402px; display: flex; justify-content: space-between; padding: 12.628px 12.628px 0; font-size: 12.628px; letter-spacing: -.1684px; color: #888; line-height: 15px; }
   .m-date, .m-tile { position: absolute; transform-origin: 0 0; transition: transform .34s cubic-bezier(.2,.8,.2,1); }
   .m-date { width: 402px; height: 43.361px; padding: 18.942px 12.628px 0; font-size: 13.681px; line-height: 16px; letter-spacing: -.1684px; color: #8a8a8a; }
@@ -139,7 +140,8 @@
   /* 캘린더 (Figma 803:21232 · 시트 803:21408) */
   .cal { position: absolute; left: 0; top: 0; width: 402px; height: 874px; background: #fff; z-index: 12; transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
   .cal.open { transform: none; }
-  .cal.sheet { top: 75px; height: 799px; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .6s cubic-bezier(.4,0,.2,1); }
+  .cal.sheet { top: 75px; height: 799px; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .5s cubic-bezier(.5,0,.2,1), filter .5s; }
+  .cal.sheet:not(.open) .cal-body { filter: blur(3px); transition: filter .25s .05s; }  /* 영상처럼 빠르게 내려가며 흐려짐 */
   .cal-head { position: absolute; left: 0; top: 62px; width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; transition: opacity .2s; }
   .cal-head button { width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .cal-head img { width: 22px; height: 22px; }

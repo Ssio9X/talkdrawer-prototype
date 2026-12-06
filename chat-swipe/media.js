@@ -34,7 +34,7 @@
     el.style.left = x + "px"; el.style.top = y + "px";
     if (h !== undefined) { el.style.width = w + "px"; el.style.height = h + "px"; }
   };
-  const layout = n => {
+  let layout = n => {
     cols = n;
     const s = (W - (n - 1) * GAP) / n;
     content.style.setProperty("--ic", Math.max(13.68, s * 0.2057) + "px");
@@ -49,92 +49,6 @@
   };
   layout(3);
 
-  // 열 수 바꾸기: 손가락 아래 사진을 붙잡고 FLIP으로 제자리에서 커지거나 작아짐
-  const VIEW_H = () => sc.clientHeight;
-  const setCols = (n, ax = W / 2, ay = VIEW_H() / 2) => {
-    if (n === cols) return;
-    const st = sc.scrollTop, vh = VIEW_H();
-    const old = new Map(all.map(e => [e, [e._x, e._y, e._w]]));
-    // 기준 사진: 손가락 위치에 있는 칸(없으면 가장 가까운 칸)
-    let anchor = null, best = 1e9;
-    for (const g of groups) for (const t of g.els) {
-      const cx = t._x + t._w / 2, cy = t._y - st + t._w / 2;
-      const d = Math.hypot(cx - ax, cy - ay);
-      if (d < best) { best = d; anchor = t; }
-    }
-    const fy = (ay - (anchor._y - st)) / anchor._w;   // 칸 안에서 손가락의 세로 비율
-    layout(n);
-    let nst = anchor._y + fy * anchor._w - ay;
-    nst = Math.max(0, Math.min(nst, content.offsetHeight - vh));
-    sc.scrollTop = nst;
-    const moved = [];
-    for (const e of all) {
-      const [ox, oy, ow] = old.get(e);
-      const visOld = oy - st < vh && oy - st + ow > 0, visNew = e._y - nst < vh && e._y - nst + e._w > 0;
-      if (!visOld && !visNew) continue;
-      const k = e.classList.contains("m-date") ? 1 : ow / e._w;
-      e.style.transition = "none";
-      e.style.transform = `translate(${ox - e._x}px, ${(oy - st) - (e._y - nst)}px) scale(${k})`;
-      moved.push(e);
-    }
-    content.offsetHeight;
-    for (const e of moved) { e.style.transition = ""; e.style.transform = ""; }
-    onScroll();
-  };
-  const step = (dir, ax, ay) => {           // dir +1: 열 늘림(축소) · -1: 열 줄임(확대)
-    const i = LEVELS.indexOf(cols) + dir;
-    if (i >= 0 && i < LEVELS.length) setCols(LEVELS[i], ax, ay);
-  };
-
-  // ───────── 핀치 ─────────
-  const local = (x, y) => {                 // 화면 좌표 → 스크롤 영역 좌표(휴대폰 배율 반영)
-    const r = sc.getBoundingClientRect(), k = r.width / W;
-    return [(x - r.left) / k, (y - r.top) / k];
-  };
-  let pinch = null;
-  sc.addEventListener("touchstart", e => {
-    if (e.touches.length === 2) {
-      const [a, b] = e.touches;
-      pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
-    }
-  }, { passive: true });
-  sc.addEventListener("touchmove", e => {
-    if (!pinch || e.touches.length !== 2) return;
-    e.preventDefault();
-    const [a, b] = e.touches;
-    const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = d / pinch.d;
-    const [mx, my] = local((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
-    if (r < 0.8) { step(+1, mx, my); pinch.d = d; }
-    else if (r > 1.25) { step(-1, mx, my); pinch.d = d; }
-  }, { passive: false });
-  sc.addEventListener("touchend", e => { if (e.touches.length < 2) pinch = null; });
-
-  // 트랙패드 핀치 (Chrome·Edge: ctrl+휠, Safari: gesture 이벤트)
-  let wheelAcc = 0, wheelT = 0;
-  sc.addEventListener("wheel", e => {
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    if (e.timeStamp - wheelT > 250) wheelAcc = 0;
-    wheelT = e.timeStamp; wheelAcc += e.deltaY;
-    const [mx, my] = local(e.clientX, e.clientY);
-    if (wheelAcc > 30) { step(+1, mx, my); wheelAcc = -40; }
-    else if (wheelAcc < -30) { step(-1, mx, my); wheelAcc = 40; }
-  }, { passive: false });
-  let gBase = 1, gPt = null;
-  sc.addEventListener("gesturestart", e => { e.preventDefault(); gBase = 1; gPt = local(e.clientX, e.clientY); });
-  sc.addEventListener("gesturechange", e => {
-    e.preventDefault();
-    const r = e.scale / gBase;
-    if (r < 0.8) { step(+1, ...gPt); gBase = e.scale; }
-    else if (r > 1.25) { step(-1, ...gPt); gBase = e.scale; }
-  });
-  // 키보드: - / + 로도 바꿀 수 있게
-  addEventListener("keydown", e => {
-    if (!media.classList.contains("on") || cal.classList.contains("open")) return;
-    if (e.key === "-" ) step(+1);
-    if (e.key === "=" || e.key === "+") step(-1);
-  });
-
   // ───────── 빠른 스크롤 (날짜 말풍선) ─────────
   const TRACK_T = 8, TRACK_B = 8, THUMB_H = 44;
   let hideT = 0, dragging = false;
@@ -143,7 +57,7 @@
     for (const g of groups) { if (g.head._y <= st + 24) d = g.date; else break; }
     return d;
   };
-  const maxScroll = () => Math.max(1, content.offsetHeight - VIEW_H());
+  const maxScroll = () => Math.max(1, layoutH - VIEW_H());
   const show = () => {
     fast.classList.add("on");
     clearTimeout(hideT);
@@ -155,7 +69,158 @@
     fast.style.transform = `translateY(${y}px)`;
     pill.textContent = dateAt(sc.scrollTop);
   }
-  sc.addEventListener("scroll", () => { onScroll(); if (media.classList.contains("on")) show(); }, { passive: true });
+  sc.addEventListener("scroll", () => { if (G) return; onScroll(); if (media.classList.contains("on")) show(); }, { passive: true });
+
+  // ───────── 핀치: 손가락을 따라 크기가 계속 변함 ─────────
+  // 격자 전체를 손가락 사이 거리만큼 실시간으로 키우고 줄이며, 손가락 아래 사진은 손가락에 붙어 다님.
+  // 크기가 다음 열 수(3·4·5·7)에 더 가까워지는 순간 그 배치로 넘어가고, 칸들은 보이던 자리에서 새 자리로 미끄러짐.
+  // 손을 떼면 가장 가까운 열 수의 원래 크기로 돌아감.
+  const VIEW_H = () => sc.clientHeight;
+  const SIZES = LEVELS.map(n => (W - (n - 1) * GAP) / n);
+  const sizeOf = n => SIZES[LEVELS.indexOf(n)];
+  const spacer = document.createElement("div");
+  spacer.className = "m-spacer"; sc.appendChild(spacer);
+  let layoutH = 0;
+  const _layout = layout;
+  layout = n => { _layout(n); layoutH = parseFloat(content.style.height); spacer.style.height = layoutH + "px"; };
+  layout(cols);
+
+  const local = (x, y) => {                 // 화면 좌표 → 스크롤 영역 좌표(휴대폰 배율 반영)
+    const r = sc.getBoundingClientRect(), k = r.width / W;
+    return [(x - r.left) / k, (y - r.top) / k];
+  };
+  const nearestTile = (px, py) => {
+    let best = null, bd = 1e12;
+    for (const g of groups) for (const t of g.els) {
+      const d = Math.hypot(t._x + t._w / 2 - px, t._y + t._w / 2 - py);
+      if (d < bd) { bd = d; best = t; }
+    }
+    return best;
+  };
+
+  let G = null;                             // 진행 중인 핀치
+  const anchorPt = () => [G.tile._x + G.fx * G.tile._w, G.tile._y + G.fy * G.tile._w];
+  // 세로는 손가락 아래 사진을 붙잡고, 가로는 손가락 위치를 중심으로만 확대·축소(격자가 옆으로 밀려 빈칸이 생기지 않게)
+  const tFor = k => {
+    const [, ay] = anchorPt();
+    let ty = G.m[1] + G.st - k * ay;
+    // 격자 윗면이 탭 아래로 떨어지거나, 아랫면이 화면 위로 올라가 빈칸이 생기지 않게
+    const h = k * layoutH, vh = VIEW_H();
+    ty = h > vh ? Math.min(G.st, Math.max(G.st + vh - h, ty)) : G.st;
+    return [G.m[0] * (1 - k), ty];
+  };
+  const paint = () => {
+    const k = G.S / sizeOf(cols), t = tFor(k);
+    G.k = k; G.t = t;
+    content.style.transform = `translate(${t[0]}px, ${t[1]}px) scale(${k})`;
+    // 날짜 말풍선: 화면 맨 위에 보이는 날짜
+    const topY = (G.st - t[1]) / k;
+    pill.textContent = dateAt(topY);
+    const f = Math.min(1, Math.max(0, topY / Math.max(1, layoutH - VIEW_H())));
+    fast.style.transform = `translateY(${TRACK_T + f * (VIEW_H() - TRACK_T - TRACK_B - THUMB_H)}px)`;
+  };
+  const switchLevel = n => {
+    const old = new Map(all.map(e => [e, [e._x, e._y, e._w]]));
+    const k0 = G.k, t0 = G.t;
+    layout(n);
+    spacer.style.height = Math.max(layoutH, G.st + VIEW_H()) + "px";   // 핀치 중 스크롤 위치가 밀리지 않게
+    const k1 = G.S / sizeOf(n), t1 = tFor(k1);
+    for (const e of all) {
+      const [ox, oy, ow] = old.get(e);
+      const dx = (t0[0] + k0 * ox - (t1[0] + k1 * e._x)) / k1;
+      const dy = (t0[1] + k0 * oy - (t1[1] + k1 * e._y)) / k1;
+      e.style.transition = "none";
+      e.style.transform = `translate(${dx}px, ${dy}px) scale(${(k0 * ow) / (k1 * e._w)})`;
+    }
+    content.offsetHeight;
+    for (const e of all) { e.style.transition = "transform .26s cubic-bezier(.2,.8,.2,1)"; e.style.transform = ""; }
+  };
+  const gStart = (mx, my) => {
+    if (G) return;
+    const st = sc.scrollTop, tile = nearestTile(mx, my + st);
+    G = { st, tile, fx: (mx - tile._x) / tile._w, fy: (my + st - tile._y) / tile._w, m: [mx, my], S: sizeOf(cols), k: 1, t: [0, 0] };
+    G.S0 = G.S;
+    content.style.transition = "none";
+    spacer.style.height = Math.max(layoutH, st + VIEW_H()) + "px";
+    fast.classList.add("on"); clearTimeout(hideT);
+  };
+  const gMove = (S, mx, my) => {
+    if (!G) return;
+    const lo = SIZES[SIZES.length - 1], hi = SIZES[0];
+    if (S < lo) S = lo * Math.pow(S / lo, 0.3);          // 끝에서는 고무줄처럼 덜 따라옴
+    if (S > hi) S = hi * Math.pow(S / hi, 0.3);
+    G.S = S; G.m = [mx, my];
+    let n = cols, bd = 1e9;
+    LEVELS.forEach((lv, i) => { const d = Math.abs(Math.log(SIZES[i] / S)); if (d < bd) { bd = d; n = lv; } });
+    if (n !== cols) switchLevel(n);
+    paint();
+  };
+  const gEnd = () => {
+    if (!G) return;
+    const py = (G.m[1] + G.st - G.t[1]) / G.k;           // 지금 손가락 아래에 있는 격자 위치
+    const atTop = Math.abs(G.t[1] - G.st) < 0.5;            // 맨 위에 붙어 있었으면 그대로 맨 위
+    const st2 = atTop ? 0 : Math.max(0, Math.min(py - G.m[1], layoutH - VIEW_H()));
+    const t2 = [G.t[0], G.t[1] + (st2 - G.st)];
+    sc.scrollTop = st2;
+    content.style.transform = `translate(${t2[0]}px, ${t2[1]}px) scale(${G.k})`;
+    content.offsetHeight;
+    content.style.transition = "transform .32s cubic-bezier(.2,.8,.2,1)";
+    content.style.transform = "";
+    G = null;
+    setTimeout(() => { spacer.style.height = layoutH + "px"; }, 340);
+    onScroll(); show();
+  };
+
+  // 터치(휴대폰): 두 손가락
+  let pinchD0 = 0;
+  const two = e => { const [a, b] = e.touches; return [Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), ...local((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2)]; };
+  sc.addEventListener("touchstart", e => {
+    if (e.touches.length !== 2) return;
+    const [d, mx, my] = two(e);
+    gStart(mx, my); pinchD0 = d; G.S0 = G.S;
+  }, { passive: true });
+  sc.addEventListener("touchmove", e => {
+    if (!G || e.touches.length !== 2) return;
+    e.preventDefault();
+    const [d, mx, my] = two(e);
+    gMove(G.S0 * d / pinchD0, mx, my);
+  }, { passive: false });
+  sc.addEventListener("touchend", e => { if (G && e.touches.length < 2) gEnd(); });
+  sc.addEventListener("touchcancel", () => gEnd());
+
+  // 트랙패드(Chrome·Edge): ctrl+휠이 연속으로 들어옴
+  let wheelEnd = 0;
+  sc.addEventListener("wheel", e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const [mx, my] = local(e.clientX, e.clientY);
+    if (!G) gStart(mx, my);
+    gMove(G.S * Math.exp(-e.deltaY * 0.012), mx, my);
+    clearTimeout(wheelEnd); wheelEnd = setTimeout(gEnd, 160);
+  }, { passive: false });
+  // Safari 트랙패드: gesture 이벤트
+  sc.addEventListener("gesturestart", e => { e.preventDefault(); const [mx, my] = local(e.clientX, e.clientY); gStart(mx, my); G.S0 = G.S; });
+  sc.addEventListener("gesturechange", e => { e.preventDefault(); if (G) { const [mx, my] = local(e.clientX, e.clientY); gMove(G.S0 * e.scale, mx, my); } });
+  sc.addEventListener("gestureend", e => { e.preventDefault(); gEnd(); });
+
+  // 키보드: - / + 로도 한 단계씩 (손가락 대신 화면 가운데 기준)
+  const step = dir => {
+    const i = LEVELS.indexOf(cols) + dir;
+    if (i < 0 || i >= LEVELS.length) return;
+    gStart(W / 2, VIEW_H() / 2);
+    const target = SIZES[i], from = G.S, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / 260), e = 1 - Math.pow(1 - p, 3);
+      gMove(from * Math.pow(target / from, e), W / 2, VIEW_H() / 2);
+      if (p < 1) requestAnimationFrame(tick); else { content.style.transform = ""; gEnd(); }
+    };
+    requestAnimationFrame(tick);
+  };
+  addEventListener("keydown", e => {
+    if (!media.classList.contains("on") || cal.classList.contains("open") || G) return;
+    if (e.key === "-") step(+1);
+    if (e.key === "=" || e.key === "+") step(-1);
+  });
 
   const seek = clientY => {
     const [, y] = local(0, clientY);
@@ -211,7 +276,7 @@
     setTimeout(() => {
       const g = groups.find(g => g.date === day.dataset.date);
       sc.scrollTop = Math.min(g.head._y, maxScroll());
-      onScroll(); fast.classList.remove("on");
+      onScroll(); show();                       // 이동한 날짜를 말풍선으로 잠깐 보여 줌
       cal.classList.add("sheet");
       requestAnimationFrame(() => requestAnimationFrame(() => cal.classList.remove("open")));
       setTimeout(() => cal.classList.remove("sheet", "closing"), 700);
