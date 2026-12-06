@@ -58,25 +58,28 @@
 
   const chat = $("#chat"), log = $("#chatScroll");
 
-  // 띠 배너: 누를 때마다 곧 만료(11.13~11.16)되는 파일 말풍선으로 차례로 이동
-  const soon = [], fileEls = [...document.querySelectorAll("#chatLog .c-file")];
-  CHAT.filter(r => !Array.isArray(r) && r.file).forEach((r, i) => { if (r.file[2] >= "~2026. 11. 13." && r.file[2] <= "~2026. 11. 16.") soon.push(fileEls[i]); });
-  $("#soonN").textContent = soon.length;
-  let soonAt = -1;
+  // 곧 만료(11.13~11.16)되는 파일: 배너·안내 줄을 누르면 톡서랍 파일 탭에서 보여 줌
+  const SOON = CHAT.filter(r => !Array.isArray(r) && r.file && r.file[2] >= "~2026. 11. 13." && r.file[2] <= "~2026. 11. 16.")
+    .map(r => [r.file[0], r.file[2].replace(/~2026\. 0?(\d+)\. 0?(\d+)\./, "$1.$2")]);
+  $("#soonN").textContent = SOON.length;
+  const goSoon = () => {
+    window.openMedia(1, "Deasign Team 5");
+    const panel = $("#mFiles");
+    const rows = [...panel.querySelectorAll(".f-row")].filter(r => SOON.some(([n]) => n === r.querySelector("b").textContent));
+    rows.forEach(r => {
+      const exp = SOON.find(([n]) => n === r.querySelector("b").textContent)[1], sp = r.querySelector("span");
+      if (!r.classList.contains("soon")) { r.classList.add("soon"); sp.innerHTML = `${sp.textContent} · <em>${exp} 만료 예정</em>`; }
+      r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash");
+    });
+    // 만료 예정 파일의 첫 날짜 제목부터 보이게
+    let h0 = rows[0]; while (h0 && !h0.classList.contains("p-date")) h0 = h0.previousElementSibling;
+    panel.scrollTop = Math.max(0, h0.offsetTop - 8);
+  };
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
-    soonAt = (soonAt + 1) % soon.length;
-    const el = soon[soonAt], msg = el.closest(".msg");
-    const top = msg.offsetTop - ($("#chatBanner").getBoundingClientRect().bottom - chat.getBoundingClientRect().top) - 16;
-    log.scrollTo({ top, behavior: "smooth" });
-    soon.forEach(x => x.classList.remove("flash")); void el.offsetWidth; el.classList.add("flash");
-    $("#soonGo").textContent = `${soonAt + 1}/${soon.length}`;
+    goSoon();
   });
-  $("#chatNotice").addEventListener("click", () => {
-    window.openMedia(1, "Deasign Team 5");
-    const panel = $("#mFiles"), head = [...panel.querySelectorAll(".p-date")].find(h => h.textContent === "2026. 10. 30");
-    if (head) panel.scrollTop = head.offsetTop;
-  });
+  $("#chatNotice").addEventListener("click", goSoon);
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
   window.openChat = () => { toBottom(); NAV.push(chat); };
   $("#chatBack").addEventListener("click", () => NAV.pop());

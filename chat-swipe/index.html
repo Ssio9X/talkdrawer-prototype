@@ -192,9 +192,6 @@
   .c-notice button { border: 0; display: flex; align-items: center; gap: 5px; padding: 6px 12px 6px 14px; border-radius: 44px; background: rgba(255,255,255,.6); font: inherit; font-size: 11px; font-weight: 510; color: #3d3c3c; cursor: pointer; }
   .c-notice button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fd9b39; }
   .c-notice i { font-style: normal; font-weight: 590; }
-  /* 배너로 이동한 파일 깜빡임 */
-  .c-file.flash { animation: flash 1.6s ease; }
-  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px #fd9b39; } 100% { box-shadow: 0 0 0 3px rgba(253,155,57,0); } } .burger i:nth-child(2) { top: 7px; } .burger i:nth-child(3) { top: 14px; }
   .c-input { position: absolute; left: 16px; bottom: calc(24px + var(--sb, 0px)); height: 52px; padding: 8px; display: flex; gap: 8px; align-items: center; border-radius: 26px; background: rgba(237,245,255,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); filter: drop-shadow(0 4px 8px rgba(0,0,0,.08)); }
   .c-input .cb { width: 36px; height: 36px; border-radius: 18px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
   .c-input img { width: 20px; height: 20px; }
@@ -308,6 +305,11 @@
   .f-dl { flex: none; width: 42px; height: 42px; border-radius: 21px; background: #f3f3f4; display: flex; align-items: center; justify-content: center; }
   .f-dl img { width: 20px; height: 20px; }
   .f-row.exp .f-ic { opacity: .4; }
+  /* 곧 만료되는 파일 (채팅방 배너에서 들어왔을 때) */
+  .f-row.soon { background: rgba(253,155,57,.08); }
+  .f-row.soon em { font-style: normal; font-weight: 590; color: #f07a2e; }
+  .f-row.flash { animation: fflash 1.8s ease; }
+  @keyframes fflash { 0%, 50% { background: rgba(253,155,57,.28); } 100% { background: rgba(253,155,57,.08); } }
   .f-row.exp .f-txt b { color: #878787; }
   .f-row.exp .f-txt span { color: #87878c; }
   .f-row.exp .f-dl { opacity: .3; }
@@ -478,7 +480,7 @@
     </div>
     <div class="c-banner" id="chatBanner" role="button" aria-label="곧 보관이 끝나는 파일로 이동">
       <span class="ic">!</span>
-      <div class="tx"><b>곧 보관이 끝나는 파일 <em id="soonN" style="font-style:normal">3</em>개</b><span>11월 16일까지 · 눌러서 파일 위치로 이동</span></div>
+      <div class="tx"><b>곧 보관이 끝나는 파일 <em id="soonN" style="font-style:normal">3</em>개</b><span>11월 16일까지 · 톡서랍에서 확인하기</span></div>
       <span class="go" id="soonGo">보기</span>
       <button class="x" id="bannerX" aria-label="닫기">✕</button>
     </div>
