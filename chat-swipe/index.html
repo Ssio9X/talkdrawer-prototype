@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- 홈 화면에 추가하면 주소창·툴바 없이 전체 화면(앱처럼) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="톡서랍">
+<meta name="theme-color" content="#ffffff">
 <title>톡서랍 · 채팅 목록 스와이프</title>
 <!-- Figma: Phi - 작업장 / 목록 800:19530(첫 화면)·800:19155(밀었을 때) · 미디어 811:21350 · 움직임 800:19648 (iPhone 18 Pro, 402×874) -->
 <style>
@@ -15,9 +21,9 @@
     overflow: hidden; -webkit-font-smoothing: antialiased;
   }
   /* 휴대폰 */
-  .stage { width: 402px; height: 874px; transform-origin: center center; flex: none; }
+  .stage { width: 402px; height: var(--ph, 874px); transform-origin: center center; flex: none; }
   .phone {
-    position: relative; width: 402px; height: 874px; background: #fff; overflow: hidden;
+    position: relative; width: 402px; height: var(--ph, 874px); background: #fff; overflow: hidden;
     border-radius: 56px; box-shadow: 0 0 0 10px #111, 0 30px 70px rgba(0,0,0,.25);
     user-select: none; -webkit-user-select: none;
   }
@@ -25,6 +31,13 @@
     body { background: #fff; align-items: flex-start; }
     .phone { border-radius: 0; box-shadow: none; }
   }
+  /* 휴대폰으로 열었을 때: 가짜 상태바를 숨기고, 실제로 보이는 화면 높이에 맞춤 */
+  html.mobile, html.mobile body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; background: #fff; }
+  html.mobile body { display: block; }
+  html.mobile .stage { position: absolute; left: 0; top: 0; transform-origin: top left; }
+  html.mobile .phone { border-radius: 0; box-shadow: none; }
+  html.mobile .status { display: none; }
+  .safe-probe { position: fixed; left: 0; top: 0; width: 0; visibility: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 
   /* 이미지 조각(Figma 크롭 그대로) */
   .crop { position: absolute; overflow: hidden; pointer-events: none; }
@@ -37,7 +50,7 @@
   .status .right { position: absolute; right: 0; width: 140px; top: 25px; display: flex; gap: 7px; justify-content: center; align-items: center; }
 
   /* 헤더 */
-  .header { position: absolute; left: 0; top: 62px; width: 403px; background: #fff; z-index: 4; }
+  .header { position: absolute; left: 0; top: var(--st, 62px); width: 403px; background: #fff; z-index: 4; }
   .header .title-row { display: flex; gap: 8px; height: 42px; align-items: center; padding-left: 16px; }
   .header h1 { flex: 1 0 0; font-size: 24px; font-weight: 700; line-height: 1; color: #000; }
   .header .chips { display: flex; height: 54px; align-items: center; padding-left: 16px; gap: 6px; }
@@ -47,7 +60,7 @@
   .dot { background: #ff4c4c; color: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; text-align: center; flex: none; }
 
   /* 채팅 목록 */
-  .list { position: absolute; left: 0; top: 158px; width: 402px; }
+  .list { position: absolute; left: 0; top: calc(var(--st, 62px) + 96px); width: 402px; }
   .row { position: relative; width: 402px; overflow: hidden; touch-action: pan-y; }
   .row .actions { position: absolute; left: 0; top: 0; width: 249px; height: 100%; }
   .row .actions button { position: absolute; width: 52px; height: 52px; border-radius: 26px; border: 0; padding: 0; background: #7babe7; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -85,7 +98,7 @@
   .ga .box { position: absolute; }
   .ga .box > img { position: absolute; max-width: none; }
 
-  .below { left: 0; top: 478px; width: 402px; height: 209px; }
+  .below { left: 0; top: calc(var(--st, 62px) + 416px); width: 402px; height: 209px; }
   .below > img { width: 100%; height: 416.27%; left: 0; top: -264.11%; }
   .tabbar { left: 0; bottom: 0; width: 402px; height: 84px; }
   .tabbar > img { width: 100%; height: 1037.7%; left: 0; top: -937.7%; }
@@ -100,7 +113,7 @@
 
   /* 미디어 헤더 (Figma 805:24598) */
   .glass { background: #fafafa; border-radius: 1000px; box-shadow: 1.25px 0 0 -.75px #d0d0d0, -1.25px 0 0 -.75px #d0d0d0, 0 0 0 .5px #e8e8e8, 0 8px 15px rgba(0,0,0,.02); }
-  .m-nav { position: absolute; left: 0; top: 62px; width: 402px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 3; }
+  .m-nav { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 3; }
   .m-nav button { border: 0; padding: 0; background: none; cursor: pointer; }
   .m-back { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
   .m-back img { width: 24px; height: 24px; }
@@ -108,13 +121,13 @@
   .m-tools { height: 44px; display: flex; align-items: center; padding: 0 4px; }
   .m-tools button { position: relative; width: 40px; height: 44px; }
   .m-tools img { position: absolute; left: 8px; top: 10px; width: 24px; height: 24px; }
-  .m-tabs { position: absolute; left: 0; top: 120px; width: 402px; display: flex; background: #fff; border-bottom: 1.052px solid rgba(18,18,18,.1); z-index: 3; }
+  .m-tabs { position: absolute; left: 0; top: calc(var(--st, 62px) + 58px); width: 402px; display: flex; background: #fff; border-bottom: 1.052px solid rgba(18,18,18,.1); z-index: 3; }
   .m-tabs div { position: relative; flex: 1 0 0; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 14.733px; letter-spacing: -.1684px; color: #888; }
   .m-tabs div.on { color: #121212; }
   .m-tabs div.on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 116px; height: 1px; margin-left: -58px; background: #121212; }
 
   /* 사진 격자 */
-  .m-scroll { position: absolute; left: 0; top: 161.05px; width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
+  .m-scroll { position: absolute; left: 0; top: calc(var(--st, 62px) + 99.05px); width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
   .m-scroll::-webkit-scrollbar { display: none; }
   .m-content { position: relative; width: 402px; transform-origin: 0 0; will-change: transform; }
   .m-spacer { position: absolute; left: 0; top: 0; width: 1px; pointer-events: none; }
@@ -129,20 +142,20 @@
   .m-tile .ic { left: 50%; top: 50%; width: var(--ic); height: var(--ic); transform: translate(-50%, -50%); }
 
   /* 빠른 스크롤 (Figma Phi/FastScroll 802:24571) */
-  .m-fast { position: absolute; right: 4px; top: 161.05px; display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .m-fast { position: absolute; right: 4px; top: calc(var(--st, 62px) + 99.05px); display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
   .m-fast.on { opacity: 1; }
   .m-pill { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 510; color: #121212; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
   .m-fast.on .m-pill { pointer-events: auto; }
   .m-fast.drag .m-pill { transform: scale(1.04); }
   .m-thumb { width: 4px; height: 44px; border-radius: 2px; background: rgba(18,18,18,.4); }
-  .m-zone { position: absolute; right: 0; top: 161.05px; bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
+  .m-zone { position: absolute; right: 0; top: calc(var(--st, 62px) + 99.05px); bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
 
   /* 캘린더 (Figma 803:21232 · 시트 803:21408) */
-  .cal { position: absolute; left: 0; top: 0; width: 402px; height: 874px; background: #fff; z-index: 12; transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+  .cal { position: absolute; left: 0; top: 0; width: 402px; height: 100%; background: #fff; z-index: 12; transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
   .cal.open { transform: none; }
-  .cal.sheet { top: 75px; height: 799px; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .5s cubic-bezier(.5,0,.2,1), filter .5s; }
+  .cal.sheet { top: calc(var(--st, 62px) + 13px); height: calc(100% - var(--st, 62px) - 13px); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .5s cubic-bezier(.5,0,.2,1), filter .5s; }
   .cal.sheet:not(.open) .cal-body { filter: blur(3px); transition: filter .25s .05s; }  /* 영상처럼 빠르게 내려가며 흐려짐 */
-  .cal-head { position: absolute; left: 0; top: 62px; width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; transition: opacity .2s; }
+  .cal-head { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; transition: opacity .2s; }
   .cal-head button { width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .cal-head img { width: 22px; height: 22px; }
   .cal-head b, .cal-grab b { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 700; color: #121212; }
@@ -152,7 +165,8 @@
   .cal-grab b { top: 19px; font-size: 17px; line-height: 20px; }
   .cal.sheet .cal-head { opacity: 0; }
   .cal.sheet .cal-grab { opacity: 1; }
-  .cal-body { position: absolute; left: 0; top: 120px; width: 402px; }
+  .cal-body { position: absolute; left: 0; top: calc(var(--st, 62px) + 58px); bottom: 0; width: 402px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .cal-body::-webkit-scrollbar { display: none; }
   .cal.sheet .cal-body { top: 45px; }
   .c-week { display: flex; padding: 8px 0; font-size: 12px; line-height: 14px; color: #888; text-align: center; }
   .c-week span { width: 57.429px; }
@@ -169,6 +183,7 @@
 </style>
 </head>
 <body>
+<div class="safe-probe" id="safeProbe"></div>
 <div class="stage" id="stage">
 <div class="phone" id="phone">
 
@@ -335,13 +350,29 @@
   });
 
   // 화면 맞춤
-  const stage = document.getElementById("stage");
+  // PC: 아이폰 18 Pro(402×874) 프레임을 화면 가운데에 보여 줌
+  // 휴대폰: 가짜 상태바를 빼고, 실제로 보이는 화면(Safari 주소창 제외, 홈 화면 앱이면 전체)에 꽉 맞춤
+  const stage = document.getElementById("stage"), root = document.documentElement;
+  const isMobile = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 500;
   const fit = () => {
+    if (isMobile()) {
+      root.classList.add("mobile");
+      const vw = innerWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
+      const s = vw / 402, probe = getComputedStyle(document.getElementById("safeProbe"));
+      root.style.setProperty("--ph", vh / s + "px");
+      root.style.setProperty("--st", parseFloat(probe.paddingTop) / s + "px");
+      stage.style.transform = `scale(${s})`;
+      return;
+    }
+    root.classList.remove("mobile");
+    root.style.removeProperty("--ph"); root.style.removeProperty("--st");
     if (innerWidth <= 440) { stage.style.transform = `scale(${innerWidth / 402})`; stage.style.transformOrigin = "top left"; return; }
     const s = Math.min(1, (innerHeight - 48) / 874, (innerWidth - 48) / 402);
     stage.style.transform = `scale(${s})`; stage.style.transformOrigin = "center center";
   };
-  addEventListener("resize", fit); fit();
+  addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(fit, 300));
+  if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+  fit();
 
   // 스와이프
   const OPEN = 249;        // Figma: 밀린 거리
