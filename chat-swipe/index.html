@@ -305,6 +305,9 @@
   .k-div { height: 1px; background: #e6e6e6; margin: 4px 0; }
   .c-banner.m-banner { left: 0; width: 402px; top: calc(var(--st, 62px) + 98px); height: 54px; padding: 10px 16px; border-radius: 0; z-index: 5; }  /* Figma Chat/ExpiryBanner 0,160 402x54 (탭 바로 아래 꽉 찬 줄) */
   .media.t-links #mSoon { display: none; }
+  /* 알림 줄이 보이는 동안엔 내용이 그 아래(54px)에서 시작 — 관리 줄·첫 날짜를 가리지 않게. 닫으면(.nb) 탭 바로 아래로 */
+  .media .m-scroll, .media .m-panel, .media .m-fast, .media .m-zone { top: calc(var(--st, 62px) + 153.05px); }
+  .media.nb .m-scroll, .media.nb .m-panel, .media.nb .m-fast, .media.nb .m-zone, .media.t-links #mLinks { top: calc(var(--st, 62px) + 99.05px); }
   /* 사진 탭: 와이어프레임 사진 1장 / 파일 탭: PDF 2개 (Figma 839:65870, 861:82374) */
   #mSoon .thumbs { width: 45px; } #mSoon .thumbs span { display: none; } #mSoon .thumbs span:nth-child(3), #mSoon .thumbs span:nth-child(4) { display: flex; }
   #mSoon .thumbs span:nth-child(3) { left: 16px !important; } #mSoon .thumbs span:nth-child(4) { left: 0 !important; }
@@ -916,10 +919,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=30"></script>
-<script src="files-data.js?v=30"></script>
-<script src="chat-data.js?v=30"></script>
-<script src="nav.js?v=30"></script>
-<script src="media.js?v=30"></script>
+<script src="media-data.js?v=31"></script>
+<script src="files-data.js?v=31"></script>
+<script src="chat-data.js?v=31"></script>
+<script src="nav.js?v=31"></script>
+<script src="media.js?v=31"></script>
 </body>
 </html>
