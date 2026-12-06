@@ -58,24 +58,32 @@
 
   const chat = $("#chat"), log = $("#chatScroll");
 
-  // ───────── 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) → 지키기 완료 (835:2037) ─────────
+  // ───────── 곧 사라지는 4개 v2 (Figma 837:1934): 무료 저장 · 추천 용량 · 알아 두세요 · 약관 동의 → 바로 완료 ─────────
   const keep = $("#keep"), M = "img/media/";
   const SOON = [
-    ["오늘 사라져요", [["p5.png", "할로윈 간식 사진", "서연님 · 10월 30일"], ["f-pdf.svg", "누리은행_송금_디자인_v1_1030.pdf", "나 · 10월 30일 · 6.2MB"]]],
-    ["11월 16일에 사라져요 · D-3", [["f-xlsx.svg", "2026_11월_프로젝트_일정표.xlsx", "강팀장님 · 11월 2일 · 51KB"], ["f-pdf.svg", "누리은행_송금_디자인_v2_1102.pdf", "나 · 11월 2일 · 6.5MB"]]],
+    ["11월 13일(오늘) 끝나요", [["p5.png", "할로윈 간식 사진", "서연님 · 10월 30일"], ["f-pdf.svg", "누리은행_송금_디자인_v1_1030.pdf", "나 · 10월 30일 · 6.2MB"]]],
+    ["11월 16일 끝나요", [["f-xlsx.svg", "2026_11월_프로젝트_일정표.xlsx", "강팀장님 · 11월 2일 · 51KB"], ["f-pdf.svg", "누리은행_송금_디자인_v2_1102.pdf", "나 · 11월 2일 · 6.5MB"]]],
   ];
-  $("#kList").innerHTML = SOON.map(([label, rows]) => `<div class="k-label">${label}</div>` + rows.map(([img, name, meta]) =>
-    `<div class="k-row"><div class="k-th"><img${img.endsWith(".svg") ? ' class="f"' : ""} src="${M}${img}" alt=""></div><div class="k-tx"><b>${esc(name)}</b><span>${meta}</span></div></div>`).join("")).join("");
+  $("#kList").innerHTML = SOON.map(([label, rows], gi) => (gi ? '<div class="dv"></div>' : "") + `<div class="lb">${label}</div>` + rows.map(([img, name, meta]) =>
+    `<div class="k-row"><div class="k-th"><img${img.endsWith(".svg") ? ' class="f"' : ""} src="${M}${img}" alt=""></div><div class="k-tx"><b>${esc(name)}</b><span>${meta}</span></div><button type="button" class="k-save" aria-label="${esc(name)} 내 휴대폰에 저장">저장</button></div>`).join("")).join("")
+    + '<div class="tip">[저장]을 누르면 내 휴대폰에 무료로 저장돼요</div>';
+  keep.querySelectorAll(".k-save").forEach(b => b.addEventListener("click", () => { b.textContent = "✓ 저장됨"; b.classList.add("on"); b.disabled = true; }));
   const setDone = done => {
     keep.classList.toggle("done", done);
-    $("#kTitle").textContent = done ? "4개가 계속 남아요" : "사진·파일 4개가 곧 사라져요";
-    $("#kSub").textContent = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요" : "보관 기간이 지나면 되돌릴 수 없어요";
-    keep.querySelectorAll(".k-label").forEach((l, i) => l.textContent = done ? "✓ 계속 남아요" : SOON[i][0]);
-    $("#keepBtn").textContent = done ? "확인" : "월 2,900원으로 4개 지키기";
+    $("#kTitle").innerHTML = done ? "사진·파일 4개가<br><em>계속 보관돼요</em>" : "Deasign Team 5에서 받은<br><em>사진·파일 4개</em>의 보관 기간이 곧 끝나요";
+    $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요";
+    keep.querySelectorAll(".k-card .lb").forEach((l, i) => { if (SOON[i]) l.textContent = done ? "✓ 계속 보관돼요" : SOON[i][0]; });
+    $("#keepBtn").textContent = done ? "확인" : "30GB로 시작하기 · 월 2,900원";
+    if (done) { $("#chatBanner").classList.add("hide"); $("#chatNotice").parentElement.style.display = "none"; }
   };
-  const goSoon = () => { setDone(false); keep.querySelector(".k-scroll").scrollTop = 0; NAV.push(keep); };
-  $("#keepBtn").addEventListener("click", () => keep.classList.contains("done") ? NAV.pop() : setDone(true));   // 로딩 없이 바로 완료
-  $("#keepBack").addEventListener("click", () => NAV.pop());
+  const sheet = on => { keep.classList.toggle("sheet", on); if (!on) keep.querySelectorAll(".kc").forEach(c => c.checked = false), $("#kAgree").disabled = true; };
+  keep.querySelectorAll(".kc").forEach(c => c.addEventListener("change", () => { $("#kAgree").disabled = ![...keep.querySelectorAll(".kc")].every(x => x.checked); }));
+  $("#kAgree").addEventListener("click", () => { sheet(false); setDone(true); keep.querySelector(".k-scroll").scrollTop = 0; });   // 로딩 없이 바로 완료
+  $("#kLater").addEventListener("click", () => sheet(false));
+  $("#kDim").addEventListener("click", () => sheet(false));
+  const goSoon = () => { if (!keep.classList.contains("done")) setDone(false); keep.querySelector(".k-scroll").scrollTop = 0; NAV.push(keep); };
+  $("#keepBtn").addEventListener("click", () => keep.classList.contains("done") ? NAV.pop() : sheet(true));
+  $("#keepBack").addEventListener("click", () => { sheet(false); NAV.pop(); });
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
     goSoon();

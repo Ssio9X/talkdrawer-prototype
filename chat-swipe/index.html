@@ -248,38 +248,70 @@
   .media { position: absolute; inset: 0; z-index: 8; background: #fff; transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -8px 0 30px rgba(0,0,0,.08); overflow: hidden; }
   .media:not(.on) { box-shadow: none; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow 0s .4s; }
   .media.on { transform: none; }
-  /* 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) · 지키기 완료 (835:2037) */
-  .keep { background: #fff; }
-  .k-bar { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; }
+  /* 곧 사라지는 4개 v2 · 톡클라우드 화면 형식 (Figma 837:1934, 참고 818:38953) */
+  .keep { background: #fff; color: #191f28; }
+  .k-bar { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; background: #fff; z-index: 2; }
   .k-bar .gbtn { left: 16px; top: 7px; }
-  .k-bar b { position: absolute; left: 50%; top: 19px; transform: translateX(-50%); font-size: 17px; font-weight: 590; line-height: 20px; color: #1a1a1a; white-space: nowrap; }
-  .k-scroll { position: absolute; left: 0; right: 0; top: calc(var(--st, 62px) + 58px); bottom: 0; overflow-y: auto; padding-bottom: 260px; scrollbar-width: none; }
-  .k-head { padding: 12px 20px 8px; }
-  .k-head h1 { margin: 0; font-size: 24px; font-weight: 700; line-height: 30px; color: #1a1a1a; }
-  .k-head p { margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #8a8a8a; }
-  .k-label { padding: 22px 20px 6px; font-size: 14px; font-weight: 590; line-height: 18px; color: #f07a2e; }
-  .k-row { display: flex; align-items: center; gap: 12px; padding: 8px 20px; }
-  .k-th { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #f7f7f8; flex: none; display: flex; align-items: center; justify-content: center; }
+  .k-bar b { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font-size: 17px; font-weight: 590; line-height: 22px; color: #191919; white-space: nowrap; }
+  .k-scroll { position: absolute; left: 0; right: 0; top: calc(var(--st, 62px) + 58px); bottom: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .k-col { width: 354px; margin: 20px auto 0; padding-bottom: calc(160px + var(--sb, 0px)); display: flex; flex-direction: column; gap: 40px; }
+  .k-col hr { margin: 0; border: 0; height: 1px; background: #f6f6f6; }
+  .k-sec { display: flex; flex-direction: column; gap: 20px; }
+  .k-hd { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .k-hd h1, .k-hd h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; }
+  .k-hd em { font-style: normal; color: #3182f6; }
+  .k-hd p { margin: 0; font-size: 14px; font-weight: 510; line-height: 1.45; color: #545454; }
+  .k-stack { position: relative; width: 110px; height: 44px; }
+  .k-stack span { position: absolute; top: 0; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; background: #f0f0f0; box-shadow: 0 0 0 2px #fff; display: flex; align-items: center; justify-content: center; }
+  .k-stack img { width: 100%; height: 100%; object-fit: cover; }
+  .k-stack img.f { width: 26px; height: 26px; object-fit: contain; }
+  .k-ic { width: 44px; height: 44px; border-radius: 11px; }
+  .k-card { background: #f5f5f5; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .k-card .lb { font-size: 14px; font-weight: 510; line-height: 20px; color: #545454; }
+  .k-card .dv { height: 1px; background: #e5e8eb; }
+  .k-card .tip { font-size: 13px; line-height: 19px; color: #545454; }
+  .k-row { display: flex; align-items: center; gap: 12px; }
+  .k-th { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; background: #fff; flex: none; display: flex; align-items: center; justify-content: center; }
   .k-th img { width: 100%; height: 100%; object-fit: cover; }
-  .k-th img.f { width: 28px; height: 28px; object-fit: contain; }
+  .k-th img.f { width: 24px; height: 24px; object-fit: contain; }
   .k-tx { min-width: 0; flex: 1; }
-  .k-tx b { display: block; font-size: 15px; font-weight: 590; line-height: 20px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .k-tx span { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; color: #8a8a8a; }
-  .k-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px calc(30px + var(--sb, 0px)); background: #fff; box-shadow: 0 -4px 16px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 12px; }
-  .k-plan { background: #f7f7f8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-  .k-plan .t { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 590; color: #1a1a1a; }
-  .k-plan .t i { font-style: normal; font-size: 12px; font-weight: 590; color: #8c6e00; background: #fff6b3; border-radius: 6px; padding: 3px 7px; }
-  .k-plan .u { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8a8a8a; }
-  .k-plan .u b { font-size: 15px; font-weight: 590; color: #1a1a1a; }
-  .k-plan .bar { height: 6px; border-radius: 3px; background: #e5e5eb; overflow: hidden; }
-  .k-plan .bar i { display: block; width: 31%; height: 100%; border-radius: 3px; background: #f5c700; }
-  .k-foot button { height: 52px; border: 0; border-radius: 12px; background: #fee500; font: inherit; font-size: 16px; font-weight: 590; color: #1a1a1a; cursor: pointer; }
+  .k-tx b { display: block; font-size: 15px; font-weight: 590; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-tx span { display: block; font-size: 13px; line-height: 19px; color: #545454; }
+  .k-save { flex: none; min-width: 52px; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; font: inherit; font-size: 14px; font-weight: 590; color: #191919; cursor: pointer; }
+  .k-save.on { background: none; color: #29a05a; cursor: default; }
+  .k-use .r { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #545454; font-weight: 510; }
+  .k-use .r b { color: #191f28; font-weight: 700; }
+  .k-use .tr { height: 10px; border-radius: 5px; background: #e5e8eb; overflow: hidden; }
+  .k-use .tr i { display: block; width: 31%; height: 100%; border-radius: 5px; background: #fee500; }
+  .k-use .n { font-size: 13px; line-height: 19px; color: #545454; }
+  .k-know p { margin: 0; font-size: 14px; font-weight: 510; line-height: 20px; }
+  .k-info h3 { margin: 0 0 20px; text-align: center; font-size: 18px; font-weight: 700; color: #191919; }
+  .k-acc { border: 1px solid #f0f0f0; border-radius: 16px; padding: 8px 20px; }
+  .k-acc details { border-bottom: 1px solid #f0f0f0; }
+  .k-acc details:last-child { border-bottom: 0; }
+  .k-acc summary { list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-size: 16px; font-weight: 590; color: #191919; cursor: pointer; }
+  .k-acc summary::-webkit-details-marker { display: none; }
+  .k-acc summary::after { content: ""; width: 9px; height: 9px; border-right: 1.6px solid #8b95a1; border-bottom: 1.6px solid #8b95a1; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+  .k-acc details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .k-acc details p { margin: 0 0 16px; font-size: 14px; line-height: 21px; color: #545454; }
+  .k-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 12px 20px calc(34px + var(--sb, 0px)); background: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .k-foot button { width: 100%; height: 56px; border: 0; border-radius: 16px; background: #fee500; font: inherit; font-size: 17px; font-weight: 700; color: #191919; cursor: pointer; }
   .k-foot button:active { filter: brightness(.95); }
-  .k-more { text-align: center; font-size: 13px; color: #8a8a8a; }
+  .k-more { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 510; color: #6b7684; cursor: pointer; }
+  /* 약관 동의 시트 (ver.5 화면 형식, 미리 체크하지 않음) */
+  .k-dim { position: absolute; inset: 0; z-index: 4; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .k-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: #fff; border-radius: 24px 24px 0 0; padding: 28px 20px calc(34px + var(--sb, 0px)); transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .keep.sheet .k-dim { opacity: 1; pointer-events: auto; }
+  .keep.sheet .k-sheet { transform: none; }
+  .k-sheet h3 { margin: 0 0 16px; font-size: 20px; font-weight: 700; line-height: 1.45; }
+  .k-chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: #191919; cursor: pointer; }
+  .k-chk input { width: 22px; height: 22px; accent-color: #191919; margin: 0; }
+  .k-sheet button { margin-top: 16px; width: 100%; height: 56px; border: 0; border-radius: 16px; background: #fee500; font: inherit; font-size: 17px; font-weight: 700; color: #191919; cursor: pointer; }
+  .k-sheet button:disabled { background: #f2f2f2; color: #a6a6a6; cursor: default; }
+  .k-sheet .later { display: block; margin: 4px auto 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: 15px; color: #6b7684; cursor: pointer; }
   /* 완료: 기다림 없이 바로 바뀜 */
-  .keep.done .k-plan, .keep.done .k-more, .keep.done .k-label + .k-row ~ .k-label { display: none; }
-  .keep.done .k-label { color: #29a05a; }
-  .keep.done .k-foot { box-shadow: none; }
+  .keep.done .k-rec, .keep.done .k-save, .keep.done .k-card .tip, .keep.done .k-more { display: none; }
+  .keep.done .k-card .lb { color: #29a05a; }
   .media.instant, .cal.instant { transition: none !important; }
 
   /* 미디어 헤더 (Figma 805:24598) */
@@ -529,21 +561,42 @@
     </div>
   </section>
 
-  <!-- 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) -->
-  <section class="scr keep" id="keep" aria-label="곧 사라지는 사진·파일">
-    <div class="k-bar"><button class="gbtn glass" id="keepBack" aria-label="뒤로"><img src="img/media/icon-back.svg" alt=""></button><b>Deasign Team 5</b></div>
-    <div class="k-scroll">
-      <div class="k-head"><h1 id="kTitle">사진·파일 4개가 곧 사라져요</h1><p id="kSub">보관 기간이 지나면 되돌릴 수 없어요</p></div>
-      <div id="kList"></div>
-    </div>
-    <div class="k-foot">
-      <div class="k-plan">
-        <div class="t"><i>추천</i>30GB면 충분해요</div>
-        <div class="u"><span>지현님 대화 전체 9.3GB</span><b>매월 2,900원</b></div>
-        <div class="bar"><i></i></div>
+  <!-- 곧 사라지는 4개 v2 · 톡클라우드 화면 형식 (Figma 837:1934) -->
+  <section class="scr keep" id="keep" aria-label="곧 보관 기간이 끝나는 사진·파일">
+    <div class="k-bar"><button class="gbtn glass" id="keepBack" aria-label="닫기"><img src="img/media/icon-close.svg" alt=""></button><b>톡클라우드</b></div>
+    <div class="k-scroll"><div class="k-col">
+      <div class="k-sec">
+        <div class="k-hd">
+          <div class="k-stack" aria-hidden="true"><span style="left:66px;z-index:1"><img class="f" src="img/media/f-pdf.svg" alt=""></span><span style="left:44px;z-index:2"><img class="f" src="img/media/f-xlsx.svg" alt=""></span><span style="left:22px;z-index:3"><img class="f" src="img/media/f-pdf.svg" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p5.png" alt=""></span></div>
+          <h1 id="kTitle"></h1>
+          <p id="kSub"></p>
+        </div>
+        <div class="k-card" id="kList"></div>
       </div>
-      <button type="button" id="keepBtn">월 2,900원으로 4개 지키기</button>
-      <div class="k-more">다른 요금제 보기</div>
+      <hr class="k-rec">
+      <div class="k-sec k-rec">
+        <div class="k-hd"><img class="k-ic" src="img/media/storage-icon.png" alt=""><h2>앞으로도 계속 보관하려면<br><em>30GB면</em> 충분해요</h2><p>이 방을 포함한 모든 대화의 사진·파일을 보관해요</p></div>
+        <div class="k-card k-use"><div class="r"><span>지금 쓰는 양</span><b>9.3GB / 30GB</b></div><div class="tr"><i></i></div><div class="n">지금 쓰는 양의 3배를 더 담을 수 있어요</div></div>
+      </div>
+      <hr class="k-rec">
+      <div class="k-sec k-rec">
+        <div class="k-card k-know"><div class="lb">알아 두세요</div><p>· 매월 2,900원이 자동으로 결제돼요</p><p>· 언제든 해지할 수 있어요</p><p>· 보관 기간이 이미 끝난 사진·파일은 구독해도 되돌릴 수 없어요</p></div>
+        <div class="k-info"><h3>구독 전 안내</h3><div class="k-acc">
+          <details><summary>상품 안내</summary><p>30GB 안에서 모든 대화의 사진·파일·채팅을 보관해요. 구독을 시작한 뒤에 주고받는 것부터, 그리고 아직 보관 기간이 남은 것까지 보관돼요.</p></details>
+          <details><summary>결제 안내</summary><p>매월 2,900원이 구독 시작일과 같은 날 자동으로 결제돼요. 다음 결제일은 12월 13일이에요.</p></details>
+          <details><summary>해지 및 환불 안내</summary><p>설정 &gt; 톡클라우드에서 언제든 해지할 수 있어요. 해지해도 이미 결제한 달의 마지막 날까지는 보관돼요.</p></details>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="k-foot"><button type="button" id="keepBtn">30GB로 시작하기 · 월 2,900원</button><div class="k-more" id="kMore">다른 용량 보기</div></div>
+    <div class="k-dim" id="kDim"></div>
+    <div class="k-sheet" id="kSheet" role="dialog" aria-label="약관 동의">
+      <h3>톡클라우드를 시작하려면<br>약관 동의가 필요해요</h3>
+      <label class="k-chk"><input type="checkbox" class="kc">[필수] 톡클라우드 이용약관</label>
+      <label class="k-chk"><input type="checkbox" class="kc">[필수] 개인정보 수집 및 이용 동의</label>
+      <label class="k-chk"><input type="checkbox" class="kc">[필수] 정기결제 동의 (매월 2,900원)</label>
+      <button type="button" id="kAgree" disabled>동의하고 구독하기</button>
+      <button type="button" class="later" id="kLater">다음에 할게요</button>
     </div>
   </section>
 
