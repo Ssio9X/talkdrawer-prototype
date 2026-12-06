@@ -145,7 +145,9 @@
   .m-fast { position: absolute; right: 4px; top: calc(var(--st, 62px) + 99.05px); display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
   .m-fast.on { opacity: 1; }
   .m-pill { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 510; color: #121212; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
-  .m-fast.on .m-pill { pointer-events: auto; }
+  .m-fast.on { pointer-events: auto; touch-action: none; }  /* 보일 때는 말풍선·막대를 잡고 끌 수 있음 */
+  .m-fast.on .m-thumb { position: relative; }
+  .m-fast.on .m-thumb::before { content: ""; position: absolute; left: -14px; right: -6px; top: -8px; bottom: -8px; }  /* 막대를 손가락으로 잡기 쉽게 */
   .m-fast.drag .m-pill { transform: scale(1.04); }
   .m-thumb { width: 4px; height: 44px; border-radius: 2px; background: rgba(18,18,18,.4); }
   .m-zone { position: absolute; right: 0; top: calc(var(--st, 62px) + 99.05px); bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }

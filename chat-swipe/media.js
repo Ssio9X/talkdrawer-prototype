@@ -237,7 +237,31 @@
   zone.addEventListener("pointerup", endDrag);
   zone.addEventListener("pointercancel", endDrag);
   // 06: 날짜 표시를 누르면 캘린더
-  pill.addEventListener("click", () => openCal());
+  // 말풍선·막대를 잡고 끌면 그만큼 빠르게 스크롤, 거의 안 움직이고 떼면(탭) 캘린더
+  let grab = null;
+  fast.addEventListener("pointerdown", e => {
+    if (!fast.classList.contains("on")) return;
+    e.preventDefault();
+    grab = { id: e.pointerId, y0: local(0, e.clientY)[1], st0: sc.scrollTop, moved: false, onPill: e.target === pill };
+    fast.setPointerCapture(e.pointerId);
+    dragging = true; clearTimeout(hideT);
+  });
+  fast.addEventListener("pointermove", e => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const dy = local(0, e.clientY)[1] - grab.y0;
+    if (!grab.moved && Math.abs(dy) < 6) return;
+    if (!grab.moved) { grab.moved = true; fast.classList.add("drag"); }
+    const track = VIEW_H() - TRACK_T - TRACK_B - THUMB_H;
+    sc.scrollTop = Math.min(maxScroll(), Math.max(0, grab.st0 + dy * maxScroll() / track));
+  });
+  const endGrab = e => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const tap = !grab.moved && grab.onPill && e.type === "pointerup";
+    grab = null; dragging = false; fast.classList.remove("drag"); show();
+    if (tap) openCal();
+  };
+  fast.addEventListener("pointerup", endGrab);
+  fast.addEventListener("pointercancel", endGrab);
   $("#mCalBtn").addEventListener("click", () => openCal());
 
   // ───────── 캘린더 ─────────
