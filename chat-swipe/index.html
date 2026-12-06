@@ -50,9 +50,8 @@
   .lk-date { position: absolute; left: 0; right: 0; top: 76px; text-align: center; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.3px; color: rgba(255,255,255,.92); }
   .lk-noti { position: absolute; left: 14px; top: 516px; width: 374px; height: 67px; border: 0; padding: 0; border-radius: 24px; background: transparent; cursor: pointer; }
   .lk-noti:active { background: rgba(255,255,255,.18); }
-  /* A: 11:01 잠금 화면 — 톡클라우드 알림 카드(누르면 톡클라우드 창) */
-  .lk-noti#lockNoti { left: 13px; top: 589px; width: 376px; height: 68px; border-radius: 24px; }
-  /* B(?ab=B): 푸시 없이 채팅 목록에서 시작 — 채팅방 알림·탭 아래 알림 줄도 없음 */
+  /* A·B 공통: 11:01 잠금 화면(톡클라우드 알림)을 5초 보여 주고 누르지 않고 넘어감 */
+  /* B(?ab=B): 채팅 목록에서 시작 — 채팅방 알림·탭 아래 알림 줄 없음 */
   html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
   /* B: 사진 뷰어 (Figma 874:85496) — 10/21 곧 사라지는 사진을 누르면 */
   .scr.viewer { background: #2d2d2d; z-index: 12; }
@@ -527,7 +526,6 @@
   </div>
 
   <div class="lock" id="lock" aria-label="잠금 화면">
-    <button type="button" class="lk-noti" id="lockNoti" aria-label="톡클라우드 알림: 곧 보관이 만료되는 데이터가 있어요."></button>
   </div>
 
   <div class="home" id="home">
@@ -895,11 +893,11 @@
     tip.style.top = row.offsetTop + row.offsetHeight + 6 + "px"; list.appendChild(tip);
     let done = false;
     const hide = () => { if (done) return; done = true; tip.classList.remove("on"); setTimeout(() => tip.remove(), 300); };
-    setTimeout(() => {
+    setTimeout(() => {   // 잠금 화면(5초)이 걷힌 뒤에
       if (done) return;
       tip.classList.add("on");
       setX(row, 72, true); setTimeout(() => { if (!open) setX(row, 0, true); }, 900);
-    }, 700);
+    }, location.hash ? 700 : 5000 + 1000);
     row.querySelector(".fg").addEventListener("pointerdown", hide, { once: true });
   }
 
@@ -912,10 +910,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=25"></script>
-<script src="files-data.js?v=25"></script>
-<script src="chat-data.js?v=25"></script>
-<script src="nav.js?v=25"></script>
-<script src="media.js?v=25"></script>
+<script src="media-data.js?v=26"></script>
+<script src="files-data.js?v=26"></script>
+<script src="chat-data.js?v=26"></script>
+<script src="nav.js?v=26"></script>
+<script src="media.js?v=26"></script>
 </body>
 </html>

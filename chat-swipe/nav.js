@@ -128,15 +128,13 @@
   // A/B: ?ab=B 이면 경고 없는 화면 (잠금 화면 톡클라우드 알림·채팅방 알림·탭 아래 알림 줄 숨김)
   if (new URLSearchParams(location.search).get("ab") === "B") document.documentElement.classList.add("ab-b");
   const lock = $("#lock");
-  // A: 11:01 잠금 화면의 톡클라우드 알림을 누르면 → 톡클라우드 창(곧 사라지는 8개)
-  // B: 잠금 화면 없이 채팅 목록에서 시작 (확인용 주소 #home, #chat …로 열어도 잠금 화면 없이)
-  if (location.hash || document.documentElement.classList.contains("ab-b")) lock.remove();
-  else $("#lockNoti").addEventListener("click", () => {
-    chat.classList.add("instant"); NAV.push(chat); toBottom();
-    keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant");
-    requestAnimationFrame(() => chat.classList.remove("instant"));
-    goSoon(); lock.classList.add("off");
-  });
+  // A·B 공통 시작: 11:01 잠금 화면에 톡클라우드 알림 → 5초 보여 주고 누르지 않고 넘어감
+  //   A → 단톡방(위에 '11월 4일까지 8개가 사라져요' 알림), B → 채팅 목록(주황 점 · 밀기 신호)
+  if (location.hash) lock.remove();   // 확인용 주소(#home, #chat …)로 열면 잠금 화면 없이
+  else {
+    if (!document.documentElement.classList.contains("ab-b")) { chat.classList.add("instant"); NAV.push(chat); toBottom(); requestAnimationFrame(() => chat.classList.remove("instant")); }
+    setTimeout(() => { lock.classList.add("off"); setTimeout(() => lock.remove(), 400); }, 5000);
+  }
 
   // 확인용 주소: #chat, #menu
   // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료), #sheet(약관 시트), #plans(더 많은 상품)
