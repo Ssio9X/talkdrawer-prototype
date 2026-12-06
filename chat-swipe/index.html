@@ -44,6 +44,12 @@
   .crop > img { position: absolute; max-width: none; }
 
   /* 상태바 (iPhone 18 Pro) */
+  /* 잠금 화면 (Figma 839:53002): 처음 시작 화면. 톡클라우드 알림을 누르면 곧 사라지는 8개 팝업 */
+  .lock { position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 30; background: #ddd url(img/lock/lock.png) 0 0 / 402px 874px no-repeat; transition: opacity .35s, transform .35s; }
+  .lock.off { opacity: 0; transform: translateY(-60px); pointer-events: none; }
+  .lk-date { position: absolute; left: 0; right: 0; top: 76px; text-align: center; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.3px; color: rgba(255,255,255,.92); }
+  .lk-noti { position: absolute; left: 14px; top: 516px; width: 374px; height: 67px; border: 0; padding: 0; border-radius: 24px; background: transparent; cursor: pointer; }
+  .lk-noti:active { background: rgba(255,255,255,.18); }
   .status { position: absolute; left: 0; top: 0; width: 402px; height: 62px; z-index: 20; pointer-events: none; }
   .status .time { position: absolute; left: 0; width: 140px; top: 21px; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; color: #000; }
   .status .island { position: absolute; left: 50%; top: 11px; width: 125px; height: 37px; margin-left: -62.5px; border-radius: 100px; background: #000; }
@@ -492,6 +498,11 @@
     </div>
   </div>
 
+  <div class="lock" id="lock" aria-label="잠금 화면">
+    <div class="lk-date">Tuesday, November 3</div>
+    <button type="button" class="lk-noti" id="lockNoti" aria-label="톡클라우드 알림: 곧 보관이 만료되는 데이터가 있어요."></button>
+  </div>
+
   <div class="home" id="home">
   <!-- 헤더 -->
   <div class="header">
@@ -850,10 +861,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=19"></script>
-<script src="files-data.js?v=19"></script>
-<script src="chat-data.js?v=19"></script>
-<script src="nav.js?v=19"></script>
-<script src="media.js?v=19"></script>
+<script src="media-data.js?v=20"></script>
+<script src="files-data.js?v=20"></script>
+<script src="chat-data.js?v=20"></script>
+<script src="nav.js?v=20"></script>
+<script src="media.js?v=20"></script>
 </body>
 </html>

@@ -122,6 +122,16 @@
   // 사진/동영상(사진 줄 포함)·파일·링크 → 그 탭으로
   menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "톡클라우드")));
 
+  // ───────── 잠금 화면 → 톡클라우드 알림 → 채팅방 위에 곧 사라지는 8개 팝업 ─────────
+  const lock = $("#lock");
+  if (location.hash) lock.remove();   // 확인용 주소(#home, #chat …)로 열면 잠금 화면 없이
+  else $("#lockNoti").addEventListener("click", () => {
+    chat.classList.add("instant"); NAV.push(chat); toBottom();
+    keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant");
+    requestAnimationFrame(() => chat.classList.remove("instant"));
+    goSoon(); lock.classList.add("off");
+  });
+
   // 확인용 주소: #chat, #menu
   // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료), #sheet(약관 시트), #plans(더 많은 상품)
   if (["#keep", "#kept", "#sheet", "#plans"].includes(location.hash)) {
