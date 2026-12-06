@@ -73,14 +73,28 @@
     $("#kTitle").innerHTML = done ? "사진·파일 4개가<br><em>계속 보관돼요</em>" : "Deasign Team 5에서 받은<br><em>사진·파일 4개</em>의 보관 기간이 곧 끝나요";
     $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요";
     keep.querySelectorAll(".k-card .lb").forEach((l, i) => { if (SOON[i]) l.textContent = done ? "✓ 계속 보관돼요" : SOON[i][0]; });
-    $("#keepBtn").textContent = done ? "확인" : "30GB로 시작하기 · 월 2,900원";
+    $("#keepBtn").textContent = done ? "확인" : "50GB로 시작하기";
     if (done) { $("#chatBanner").classList.add("hide"); $("#chatNotice").parentElement.style.display = "none"; }
   };
-  const sheet = on => { keep.classList.toggle("sheet", on); if (!on) keep.querySelectorAll(".kc").forEach(c => c.checked = false), $("#kAgree").disabled = true; };
-  keep.querySelectorAll(".kc").forEach(c => c.addEventListener("change", () => { $("#kAgree").disabled = ![...keep.querySelectorAll(".kc")].every(x => x.checked); }));
-  $("#kAgree").addEventListener("click", () => { sheet(false); setDone(true); keep.querySelector(".k-scroll").scrollTop = 0; });   // 로딩 없이 바로 완료
+  // 약관 동의 시트 (Figma 839:51129): 항목을 누르면 체크 해제/선택, 셋 다 체크돼야 구독 가능
+  const terms = [...keep.querySelectorAll(".k-term")];
+  const sheet = on => { keep.classList.toggle("sheet", on); if (on) terms.forEach(t => { t.classList.add("on"); t.setAttribute("aria-pressed", "true"); }), $("#kAgree").disabled = false; };
+  terms.forEach(t => t.addEventListener("click", () => {
+    const on = !t.classList.contains("on");
+    t.classList.toggle("on", on); t.setAttribute("aria-pressed", on);
+    $("#kAgree").disabled = !terms.every(x => x.classList.contains("on"));
+  }));
+  $("#kAgree").addEventListener("click", () => { sheet(false); setDone(true); keep.querySelector(".k-scroll").scrollTop = 0; });   // 로딩 없이 바로 완료(838:1934)
   $("#kLater").addEventListener("click", () => sheet(false));
   $("#kDim").addEventListener("click", () => sheet(false));
+  // 다른 용량 보기 → 더 많은 상품 (839:51030) → 구독하면 완료 화면으로
+  const plans = $("#plans");
+  plans.querySelectorAll("input[name=plan]").forEach(r => r.addEventListener("change", () => {
+    plans.querySelectorAll(".p-card").forEach(c => c.classList.toggle("on", c.contains(r)));
+  }));
+  $("#kMore").addEventListener("click", () => NAV.push(plans));
+  $("#plansBack").addEventListener("click", () => NAV.pop());
+  $("#plansBtn").addEventListener("click", () => { setDone(true); keep.querySelector(".k-scroll").scrollTop = 0; NAV.pop(); });
   const goSoon = () => { if (!keep.classList.contains("done")) setDone(false); keep.querySelector(".k-scroll").scrollTop = 0; NAV.push(keep); };
   $("#keepBtn").addEventListener("click", () => keep.classList.contains("done") ? NAV.pop() : sheet(true));
   $("#keepBack").addEventListener("click", () => { sheet(false); NAV.pop(); });
@@ -106,10 +120,11 @@
   menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "Deasign Team 5")));
 
   // 확인용 주소: #chat, #menu
-  // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료)
-  if (location.hash === "#keep" || location.hash === "#kept") {
-    for (const el of [chat, keep]) { el.classList.add("instant"); NAV.push(el); }
+  // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료), #sheet(약관 시트), #plans(더 많은 상품)
+  if (["#keep", "#kept", "#sheet", "#plans"].includes(location.hash)) {
+    for (const el of [chat, keep, ...(location.hash === "#plans" ? [plans] : [])]) { el.classList.add("instant"); NAV.push(el); }
     setDone(location.hash === "#kept");
+    if (location.hash === "#sheet") sheet(true);
     requestAnimationFrame(() => document.querySelectorAll(".scr.instant").forEach(e => e.classList.remove("instant")));
   }
   if (location.hash === "#chat" || location.hash === "#menu") {
