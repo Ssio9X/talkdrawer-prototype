@@ -58,19 +58,19 @@
 
   // ───────── 곧 사라지는 4개 v2 (Figma 837:1934): 무료 저장 · 추천 용량 · 알아 두세요 · 약관 동의 → 바로 완료 ─────────
   const keep = $("#keep"), M = "img/media/";
-  const SOON = [
-    ["11월 13일(오늘) 끝나요", [["p5.png", "할로윈 간식 사진", "서연님 · 10월 30일"], ["f-pdf.svg", "누리은행_송금_디자인_v1_1030.pdf", "나 · 10월 30일 · 6.2MB"]]],
-    ["11월 16일 끝나요", [["f-xlsx.svg", "2026_11월_프로젝트_일정표.xlsx", "강팀장님 · 11월 2일 · 51KB"], ["f-pdf.svg", "누리은행_송금_디자인_v2_1102.pdf", "나 · 11월 2일 · 6.5MB"]]],
-  ];
-  $("#kList").innerHTML = SOON.map(([label, rows], gi) => (gi ? '<div class="dv"></div>' : "") + `<div class="lb">${label}</div>` + rows.map(([img, name, meta]) =>
-    `<div class="k-row"><div class="k-th"><img${img.endsWith(".svg") ? ' class="f"' : ""} src="${M}${img}" alt=""></div><div class="k-tx"><b>${esc(name)}</b><span>${meta}</span></div><button type="button" class="k-save" aria-label="${esc(name)} 내 휴대폰에 저장">저장</button></div>`).join("")).join("")
+  // 10/7 인쇄 감리 사진 7장 (채팅 오전 10:40에 지현님이 보낸 것), 11월 16일에 끝남
+  const GAMRI = [["p11"], ["p12"], ["p11", 0, 0], ["p12", 0, 0], ["p11", -66.67, 0], ["p12", -66.67, 0], ["p11", 0, -66.67]];
+  const shot = ([img, cx, cy]) => `<img src="${M}${img}.png" alt=""${cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ""}>`;
+  const SOON_LABEL = "11월 16일 끝나요";
+  $("#kList").innerHTML = `<div class="lb">${SOON_LABEL}</div><div class="k-shots">${GAMRI.map(g => `<span>${shot(g)}</span>`).join("")}</div>`
+    + `<div class="k-row"><div class="k-th">${shot(GAMRI[0])}</div><div class="k-tx"><b>오름커피 인쇄 감리 사진 7장</b><span>나 · 10월 7일 오전 10:40</span></div><button type="button" class="k-save" aria-label="감리 사진 7장 내 휴대폰에 저장">저장</button></div>`
     + '<div class="tip">[저장]을 누르면 내 휴대폰에 무료로 저장돼요</div>';
   keep.querySelectorAll(".k-save").forEach(b => b.addEventListener("click", () => { b.textContent = "✓ 저장됨"; b.classList.add("on"); b.disabled = true; }));
   const setDone = done => {
     keep.classList.toggle("done", done);
-    $("#kTitle").innerHTML = done ? "사진·파일 4개가<br><em>계속 보관돼요</em>" : "Deasign Team 5에서 받은<br><em>사진·파일 4개</em>의 보관 기간이 곧 끝나요";
+    $("#kTitle").innerHTML = done ? "감리 사진 7장이<br><em>계속 보관돼요</em>" : "Deasign Team 5에 보낸<br><em>감리 사진 7장</em>의 보관 기간이 곧 끝나요";
     $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 13일이에요" : "보관 기간이 지나면 다시 열 수 없어요";
-    keep.querySelectorAll(".k-card .lb").forEach((l, i) => { if (SOON[i]) l.textContent = done ? "✓ 계속 보관돼요" : SOON[i][0]; });
+    keep.querySelector("#kList .lb").textContent = done ? "✓ 계속 보관돼요" : SOON_LABEL;
     $("#keepBtn").textContent = done ? "확인" : "50GB로 시작하기";
     if (done) { $("#chatBanner").classList.add("hide"); }
   };

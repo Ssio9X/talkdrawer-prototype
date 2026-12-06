@@ -15,11 +15,14 @@
 
   // 보관 14일 · 오늘(대화 마지막 날) 2026.11.13 · 3일 안에 끝나면 '만료 예정'
   const TODAY = new Date(2026, 10, 13);
+  // 10/7 인쇄 감리 사진은 11/16에 끝나는 것으로 (프로토타입 시나리오: 강팀장님이 찾는 사진)
+  const END = { "2026. 10. 7": new Date(2026, 10, 16) };
+  const endDate = date => { const [y, m, d] = date.split(". ").map(Number); return END[date] || new Date(y, m - 1, d + 14); };
   const soonOf = date => {
-    const [y, m, d] = date.split(". ").map(Number), end = new Date(y, m - 1, d + 14), left = Math.round((end - TODAY) / 864e5);
+    const end = endDate(date), left = Math.round((end - TODAY) / 864e5);
     return left >= 0 && left <= 3 ? { label: `${end.getMonth() + 1}.${end.getDate()} 만료 예정`, d: left ? `D-${left}` : "오늘 만료" } : null;
   };
-  const endOf = date => { const [y, m, d] = date.split(". ").map(Number), e = new Date(y, m - 1, d + 14); return `${e.getFullYear()}.${String(e.getMonth() + 1).padStart(2, "0")}.${String(e.getDate()).padStart(2, "0")}`; };
+  const endOf = date => { const e = endDate(date); return `${e.getFullYear()}.${String(e.getMonth() + 1).padStart(2, "0")}.${String(e.getDate()).padStart(2, "0")}`; };
   const groups = MEDIA.map(([date, tiles]) => {
     const head = document.createElement("div"), soon = tiles.some(t => !t[1]) && soonOf(date);
     head.className = "m-date"; head.dataset.date = date;
