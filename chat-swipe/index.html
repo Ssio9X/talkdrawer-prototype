@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>톡서랍 · 채팅 목록 스와이프</title>
+<!-- Figma: Phi - 작업장 / 800:19155 (iPhone 18 Pro, 402×874) -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #e9e9ec;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "Apple SD Gothic Neo", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  /* 휴대폰 */
+  .stage { width: 402px; height: 874px; transform-origin: center center; flex: none; }
+  .phone {
+    position: relative; width: 402px; height: 874px; background: #fff; overflow: hidden;
+    border-radius: 56px; box-shadow: 0 0 0 10px #111, 0 30px 70px rgba(0,0,0,.25);
+    user-select: none; -webkit-user-select: none;
+  }
+  @media (max-width: 440px) {
+    body { background: #fff; align-items: flex-start; }
+    .phone { border-radius: 0; box-shadow: none; }
+  }
+
+  /* 이미지 조각(Figma 크롭 그대로) */
+  .crop { position: absolute; overflow: hidden; pointer-events: none; }
+  .crop > img { position: absolute; max-width: none; }
+
+  /* 상태바 (iPhone 18 Pro) */
+  .status { position: absolute; left: 0; top: 0; width: 402px; height: 62px; z-index: 5; }
+  .status .time { position: absolute; left: 0; width: 140px; top: 21px; text-align: center; font-size: 17px; font-weight: 600; line-height: 22px; color: #000; }
+  .status .island { position: absolute; left: 50%; top: 11px; width: 125px; height: 37px; margin-left: -62.5px; border-radius: 100px; background: #000; }
+  .status .right { position: absolute; right: 0; width: 140px; top: 25px; display: flex; gap: 7px; justify-content: center; align-items: center; }
+
+  /* 헤더 */
+  .header { position: absolute; left: 0; top: 62px; width: 403px; background: #fff; z-index: 4; }
+  .header .title-row { display: flex; gap: 8px; height: 42px; align-items: center; padding-left: 16px; }
+  .header h1 { flex: 1 0 0; font-size: 24px; font-weight: 700; line-height: 1; color: #000; }
+  .header .chips { display: flex; height: 54px; align-items: center; padding-left: 16px; gap: 6px; }
+  .chip { height: 38px; border-radius: 40px; background: #f2f2f2; color: #5a5a5a; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 9px 16px; font-size: 16px; font-weight: 510; line-height: 18px; white-space: nowrap; flex: none; }
+  .chip.on { background: #191919; color: #fff; width: 60px; padding: 9px 0; }
+  .chip.icon { width: 38px; padding: 9px 0; }
+  .dot { background: #ff4c4c; color: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; text-align: center; flex: none; }
+
+  /* 채팅 목록 */
+  .list { position: absolute; left: 0; top: 158px; width: 402px; }
+  .row { position: relative; width: 402px; overflow: hidden; touch-action: pan-y; }
+  .row .actions { position: absolute; left: 0; top: 0; width: 249px; height: 100%; }
+  .row .actions .shot { left: 0; width: 187px; height: 59px; }
+  .row .actions .shot > img { width: 215.72%; height: 1479.66%; left: -0.11%; top: -579.66%; }
+  .row .actions .cloud { position: absolute; left: 196px; width: 52px; height: 52px; border-radius: 26px; background: #7babe7; display: flex; align-items: center; justify-content: center; }
+  .row .actions .cloud i { position: absolute; left: 29.87px; top: 19px; width: 6px; height: 6px; border-radius: 37.391px; background: #ebdc03; border: 1px solid #7babe7; box-sizing: content-box; margin: -1px 0 0 -1px; }
+  .row .actions button { position: absolute; width: 52px; height: 52px; border-radius: 26px; border: 0; background: transparent; cursor: pointer; }
+  .row .fg {
+    position: relative; background: #fff; width: 402px; display: flex; align-items: flex-start; justify-content: space-between; padding: 16px;
+    will-change: transform; cursor: grab;
+  }
+  .row .fg.snap { transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+  .row.last .fg { padding-top: 0; }
+
+  .left { display: flex; gap: 12px; align-items: center; flex: none; }
+  .left.fixed { width: 318px; }
+  .left.fixed .text { flex: 1 0 0; min-width: 1px; }
+  .text { display: flex; flex-direction: column; gap: 4px; justify-content: center; white-space: nowrap; }
+  .name { display: flex; gap: 4px; align-items: center; font-size: 17px; font-weight: 590; line-height: 18px; color: #000; }
+  .name .n { color: #5a5a5a; }
+  .msg { font-size: 14px; line-height: 18px; color: #767676; overflow: hidden; text-overflow: ellipsis; }
+  .meta { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .meta.tall { align-self: stretch; gap: 8px; }
+  .time { font-size: 12px; line-height: 18px; color: #767676; white-space: nowrap; }
+
+  /* 프로필 */
+  .av { width: 52px; height: 52px; border-radius: 20.222px; overflow: hidden; position: relative; flex: none; }
+  .av img { position: absolute; left: 50%; top: 50%; width: 52px; height: 69px; object-fit: cover; }
+  .group { display: flex; flex-direction: column; gap: 2.261px; flex: none; }
+  .group .r { display: flex; gap: 2.261px; }
+  .ga { width: 24.87px; height: 24.87px; border: .848px solid #ccccd1; border-radius: 9.671px; overflow: hidden; position: relative; flex: none; }
+  .ga .box { position: absolute; }
+  .ga .box > img { position: absolute; max-width: none; }
+
+  .below { left: 0; top: 478px; width: 402px; height: 209px; }
+  .below > img { width: 100%; height: 416.27%; left: 0; top: -264.11%; }
+  .tabbar { left: 0; bottom: 0; width: 402px; height: 84px; }
+  .tabbar > img { width: 100%; height: 1037.7%; left: 0; top: -937.7%; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="phone" id="phone">
+
+  <!-- 상태바 -->
+  <div class="status">
+    <div class="time">9:41</div>
+    <div class="island"></div>
+    <div class="right">
+      <svg width="19" height="12" viewBox="0 0 19 12" fill="#000"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="5.2" y="5" width="3.2" height="7" rx="1"/><rect x="10.4" y="2.5" width="3.2" height="9.5" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="#000"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8.5.6 10.2 10.2 0 0 0 1.3 3.5l1.2 1.2c1.6-1.5 3.7-2.4 6-2.4Z"/><path d="M8.5 5.6c1.4 0 2.7.5 3.7 1.4l1.2-1.2a7 7 0 0 0-9.8 0L4.8 7c1-.9 2.3-1.4 3.7-1.4Z"/><path d="M8.5 8.9c.6 0 1.1.2 1.5.6L8.5 11 7 9.5c.4-.4.9-.6 1.5-.6Z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#000" opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#000"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#000" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="title-row">
+      <h1>채팅</h1>
+      <div class="crop" style="position:relative;width:87px;height:44px;flex:none"><img src="img/header-6773.png" alt="" style="width:462.62%;height:1979.55%;left:-254.3%;top:-131.82%"></div>
+      <div class="crop" style="position:relative;width:45px;height:44px;flex:none"><img src="img/header-6773.png" alt="" style="width:894.39%;height:1979.55%;left:-793.86%;top:-131.82%"></div>
+    </div>
+    <div class="chips">
+      <div class="chip on">전체</div>
+      <div class="chip">안읽음<span class="dot" style="width:16px;height:16px;font-size:10px;line-height:12.522px;padding-right:.696px">1</span></div>
+      <div class="chip">ChatGPT</div>
+      <div class="chip">통화</div>
+      <div class="chip icon"><div class="crop" style="position:relative;width:26px;height:26px"><img src="img/list-6754.png" alt="" style="width:1546.21%;height:3346.15%;left:-1303.87%;top:-442.23%"></div></div>
+    </div>
+  </div>
+
+  <!-- 채팅 목록: 오른쪽으로 밀면 왼쪽에 버튼 4개 -->
+  <div class="list" id="list">
+
+    <div class="row">
+      <div class="actions" style="--pt:16px"></div>
+      <div class="fg">
+        <div class="left fixed">
+          <div class="group" data-group></div>
+          <div class="text">
+            <div class="name"><span>Deasign Team</span><span class="n">5</span></div>
+            <div class="msg">지현님 10월 7일에 인쇄 감리 찍은 사진 좀 다시 보내줄래요?</div>
+          </div>
+        </div>
+        <div class="meta tall">
+          <div class="time">오후 4:43</div>
+          <span class="dot" style="width:20px;height:20px;font-size:10.435px;line-height:15.652px;padding-right:.87px">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="actions" style="--pt:16px"></div>
+      <div class="fg">
+        <div class="left">
+          <div class="group" data-group></div>
+          <div class="text">
+            <div class="name"><span>우리가족🩷</span><span class="n">4</span></div>
+            <div class="msg">이번주 본가로 모여~</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="time">오후 4:43</div>
+          <span class="dot" style="width:23px;height:23px;font-size:12px;line-height:18px;padding-right:1px">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="actions" style="--pt:16px"></div>
+      <div class="fg">
+        <div class="left">
+          <div class="av"><img src="img/av-dad.png" alt="" style="transform:translate(-50%,calc(-50% + 1.5px))"></div>
+          <div class="text">
+            <div class="name"><span>아빠</span></div>
+            <div class="msg">지수야 저번에 찍은 가족사진 다시 보내줘</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="time">오후 4:43</div>
+          <span class="dot" style="width:23px;height:23px;font-size:12px;line-height:18px;padding-right:1px">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row last">
+      <div class="actions" style="--pt:0px"></div>
+      <div class="fg">
+        <div class="left">
+          <div class="av"><img src="img/av-subin.png" alt="" style="transform:translate(-50%,calc(-50% - 1.5px))"></div>
+          <div class="text">
+            <div class="name"><span>수빈</span></div>
+            <div class="msg">나 프사 바꿨는데 어때?</div>
+          </div>
+        </div>
+        <div class="time">오후 4:20</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 아래 목록·탭바 (Figma에서도 캡처 이미지) -->
+  <div class="crop below"><img src="img/list-6754.png" alt=""></div>
+  <div class="crop tabbar"><img src="img/list-6754.png" alt=""></div>
+</div>
+</div>
+
+<script>
+(() => {
+  // 단체 프로필 2×2 (Figma 크롭 값 그대로)
+  const GROUP = `
+    <div class="r">
+      <div class="ga"><div class="box" style="left:calc(50% - 3.2px);top:calc(50% + 7.16px);width:84.28px;height:84.28px;transform:translate(-50%,-50%)"><img src="img/av-kang.png" alt="" style="width:100.08%;height:133.41%;left:-.04%;top:-16.57%"></div></div>
+      <div class="ga"><div class="box" style="left:-.85px;top:-2.92px;width:25.189px;height:31.087px"><img src="img/av-yoon.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+    </div>
+    <div class="r">
+      <div class="ga"><div class="box" style="left:calc(50% - .43px);top:calc(50% + 1.29px);width:24.397px;height:28.324px;transform:translate(-50%,-50%)"><img src="img/av-minsu.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+      <div class="ga"><div class="box" style="left:calc(50% - .43px);top:calc(50% - 8.72px);width:31.875px;height:56.647px;transform:translate(-50%,-50%)"><img src="img/av-seoyeon.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+    </div>`;
+  document.querySelectorAll("[data-group]").forEach(g => g.innerHTML = GROUP);
+
+  // 왼쪽 버튼 4개 (Figma: 캡처 3개 187×59 + 클라우드 버튼 52)
+  const LABELS = ["읽음", "알림 끄기", "고정", "톡서랍"];
+  document.querySelectorAll(".actions").forEach(a => {
+    a.innerHTML = `
+      <div class="crop shot" style="top:var(--pt)"><img src="img/actions-6938.png" alt=""></div>
+      <div class="cloud" style="top:calc(var(--pt) + 3px)"><img src="img/cloud.svg" width="30" height="30" alt=""><i></i></div>
+      ${LABELS.map((l, i) => `<button type="button" aria-label="${l}" style="left:${[0, 67, 134, 196][i]}px;top:calc(var(--pt) + 3px)"></button>`).join("")}`;
+  });
+
+  // 화면 맞춤
+  const stage = document.getElementById("stage");
+  const fit = () => {
+    if (innerWidth <= 440) { stage.style.transform = `scale(${innerWidth / 402})`; stage.style.transformOrigin = "top left"; return; }
+    const s = Math.min(1, (innerHeight - 48) / 874, (innerWidth - 48) / 402);
+    stage.style.transform = `scale(${s})`; stage.style.transformOrigin = "center center";
+  };
+  addEventListener("resize", fit); fit();
+
+  // 스와이프
+  const OPEN = 249;        // Figma: 밀린 거리
+  let open = null;         // 열린 행
+  const fgOf = r => r.querySelector(".fg");
+  const setX = (r, x, anim) => {
+    const fg = fgOf(r);
+    fg.classList.toggle("snap", !!anim);
+    fg.style.transform = x ? `translateX(${x}px)` : "";
+    r._x = x;
+  };
+  const close = r => { if (r) setX(r, 0, true); if (open === r) open = null; };
+
+  document.querySelectorAll(".row").forEach(row => {
+    row._x = 0;
+    const fg = fgOf(row);
+    let sx, sy, base, dragging, decided, lastX, lastT, v;
+
+    fg.addEventListener("pointerdown", e => {
+      sx = lastX = e.clientX; sy = e.clientY; lastT = e.timeStamp; v = 0;
+      base = row._x; dragging = true; decided = false;
+      if (open && open !== row) close(open);
+    });
+    fg.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!decided) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        decided = true;
+        if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
+        fg.setPointerCapture(e.pointerId);
+      }
+      let x = base + dx;
+      if (x < 0) x = x / 4;                              // 왼쪽은 살짝만
+      if (x > OPEN) x = OPEN + (x - OPEN) / 3;           // 끝에서 고무줄
+      setX(row, x, false);
+      const dt = e.timeStamp - lastT;
+      if (dt > 0) v = (e.clientX - lastX) / dt;
+      lastX = e.clientX; lastT = e.timeStamp;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (!decided) {                                     // 그냥 탭
+        if (row._x) close(row);
+        return;
+      }
+      const go = v > .4 ? true : v < -.4 ? false : row._x > OPEN / 2;
+      setX(row, go ? OPEN : 0, true);
+      open = go ? row : (open === row ? null : open);
+    };
+    fg.addEventListener("pointerup", end);
+    fg.addEventListener("pointercancel", end);
+  });
+
+  // #open: 첫 줄이 밀린 상태(Figma 800:19155)로 시작
+  if (location.hash === "#open") { open = document.querySelector(".row"); setX(open, OPEN, false); }
+
+  // 목록 밖을 누르면 닫기
+  document.getElementById("phone").addEventListener("pointerdown", e => {
+    if (open && !open.contains(e.target)) close(open);
+  });
+})();
+</script>
+</body>
+</html>
