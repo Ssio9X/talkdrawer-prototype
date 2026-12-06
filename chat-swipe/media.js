@@ -13,24 +13,24 @@
   const INFO_H = 27.628, HEAD_H = 43.361, END_PAD = 42.094;
   let cols = 3;
 
-  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.3 · 3일 안에 끝나면 '만료 예정'
+  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.3 · 오늘·내일 끝나는 것만 '만료 예정' (10/20 파일 + 10/21 사진·파일 = 8개)
   const TODAY = new Date(2026, 10, 3);
   const endDate = date => { const [y, m, d] = date.split(". ").map(Number); return new Date(y, m - 1, d + 14); };
   const soonOf = date => {
     const end = endDate(date), left = Math.round((end - TODAY) / 864e5);
-    return left >= 0 && left <= 3 ? { label: `${end.getMonth() + 1}.${end.getDate()} 만료 예정`, d: left ? `D-${left}` : "오늘 만료" } : null;
+    return left >= 0 && left <= 1 ? { label: `${end.getMonth() + 1}.${end.getDate()} 만료 예정`, d: left ? `D-${left}` : "D-day" } : null;
   };
   const endOf = date => { const e = endDate(date); return `${e.getFullYear()}.${String(e.getMonth() + 1).padStart(2, "0")}.${String(e.getDate()).padStart(2, "0")}`; };
   const groups = MEDIA.map(([date, tiles]) => {
     const head = document.createElement("div"), soon = tiles.some(t => !t[1]) && soonOf(date);
     head.className = "m-date"; head.dataset.date = date;
-    head.innerHTML = soon ? `${date}<em> · ${soon.label}</em>` : date;
+    head.innerHTML = soon ? `${date}<em> · ${soon.label}</em><b class="db">${soon.d}</b>` : date;
     content.appendChild(head);
     const els = tiles.map(([img, exp, cx, cy]) => {
       const t = document.createElement("div");
       t.className = "m-tile" + (exp ? " exp" : "");
       const crop = cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ` class="cover"`;
-      t.innerHTML = `<img src="${IMG}${img}.png" alt="" draggable="false"${crop}>` + (exp ? `<i></i><img class="ic" src="${IMG}expired-icon.svg" alt="">` : soon ? `<b class="sb">${soon.d}</b>` : "");
+      t.innerHTML = `<img src="${IMG}${img}.png" alt="" draggable="false"${crop}>` + (exp ? `<i></i><img class="ic" src="${IMG}expired-icon.svg" alt="">` : "");
       content.appendChild(t);
       return t;
     });
@@ -297,8 +297,8 @@
       const key = `${y}. ${m}. ${d}`, info = dayInfo(tab, key);
       const face = !info ? "" : info.img ? `<img class="th" src="${IMG}${info.img}" alt="">` : `<i class="th" style="background:${info.bg || "#e9ebef"}"></i>`;
       cells += info
-        ? `<button class="c-day photo${info.file ? " file" : ""}${info.exp ? " exp" : ""}" data-date="${key}">${face}<i class="dim"></i><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt=""></button>`
-        : `<div class="c-day"><span>${d}</span></div>`;
+        ? `<button class="c-day photo${info.file ? " file" : ""}${info.exp ? " exp" : ""}${!info.exp && soonOf(key) ? " soon" : ""}" data-date="${key}">${face}<i class="dim"></i><span>${d}</span><img class="ring" src="${IMG}cal-ring.svg" alt="">${!info.exp && soonOf(key) ? `<b class="cb">${soonOf(key).d}</b>` : ""}</button>`
+        : `<div class="c-day${key === "2026. 11. 4" ? " endday" : ""}"><span>${d}</span></div>`;
     }
     for (let i = (first + days) % 7; i && i < 7; i++) cells += `<div class="c-day"></div>`;
     return `<div class="c-month"><div class="c-title">${y}년 ${m}월</div><div class="c-grid">${cells}</div></div>`;
@@ -371,7 +371,7 @@
   const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   $("#mFiles").innerHTML = `<div class="p-info">${FILES.reduce((n, [, fs]) => n + fs.length, 0)}개 / 1.46 GB</div>` +
     FILES.map(([d, fs]) => { const soon = fs.some(f => !f[3]) && soonOf(d);
-      return `<div class="p-date" data-date="${d}">${d}${soon ? `<em> · ${soon.label}</em>` : ""}</div>` + fs.map(([name, ic, meta, exp]) =>
+      return `<div class="p-date" data-date="${d}">${d}${soon ? `<em> · ${soon.label}</em><b class="db">${soon.d}</b>` : ""}</div>` + fs.map(([name, ic, meta, exp]) =>
       `<div class="f-row${exp ? " exp" : soon ? " soon" : ""}"><div class="f-ic"><img src="${IMG}f-${ic}.svg" alt=""></div><div class="f-txt"><b>${esc(name)}</b><span>${meta}${exp ? "" : soon ? ` · <em>${soon.label}</em>` : ` · ${endOf(d)} 만료 예정`}</span></div><div class="f-dl"><img src="${IMG}f-download.svg" alt=""></div></div>`).join(""); }).join("");
   $("#mLinks").innerHTML = `<div class="p-info">${LINKS.length}개</div>` +
     LINKS.map(([d, title, desc, host, th]) => `<div class="p-date" data-date="${d}">${d}</div><div class="l-row"><div class="l-card"><div class="l-th"${Array.isArray(th) ? ` style="background:${th[1]}"` : ""}>${Array.isArray(th)

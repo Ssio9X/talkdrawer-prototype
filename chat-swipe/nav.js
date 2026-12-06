@@ -123,9 +123,16 @@
   menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "톡클라우드")));
 
   // ───────── 잠금 화면 → 톡클라우드 알림 → 채팅방 위에 곧 사라지는 8개 팝업 ─────────
+  // A/B: ?ab=B 이면 경고 없는 화면 (잠금 화면 톡클라우드 알림·채팅방 알림·탭 아래 알림 줄 숨김)
+  if (new URLSearchParams(location.search).get("ab") === "B") document.documentElement.classList.add("ab-b");
   const lock = $("#lock");
   if (location.hash) lock.remove();   // 확인용 주소(#home, #chat …)로 열면 잠금 화면 없이
-  else $("#lockNoti").addEventListener("click", () => {
+  else $("#lockMsg").addEventListener("click", () => {   // 강팀장님 메시지 알림 → 채팅방 (A·B 공통 시작)
+    chat.classList.add("instant"); NAV.push(chat); toBottom();
+    requestAnimationFrame(() => chat.classList.remove("instant"));
+    lock.classList.add("off");
+  });
+  if (!location.hash) $("#lockNoti").addEventListener("click", () => {
     chat.classList.add("instant"); NAV.push(chat); toBottom();
     keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant");
     requestAnimationFrame(() => chat.classList.remove("instant"));
