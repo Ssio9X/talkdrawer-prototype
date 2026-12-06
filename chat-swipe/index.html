@@ -153,21 +153,21 @@
   .m-zone { position: absolute; right: 0; top: calc(var(--st, 62px) + 99.05px); bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
 
   /* 캘린더 (Figma 803:21232 · 시트 803:21408) */
-  .cal { position: absolute; left: 0; top: 0; width: 402px; height: 100%; background: #fff; z-index: 12; transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+  /* 캘린더: 바텀 시트(Figma 802:23326). 뒤 화면은 어둡게, 위에서 13px 아래에서 멈춤 */
+  .cal-dim { position: absolute; inset: 0; background: rgba(0,0,0,.4); z-index: 11; opacity: 0; pointer-events: none; transition: opacity .42s; }
+  .cal-dim.on { opacity: 1; pointer-events: auto; }
+  .cal { position: absolute; left: 0; top: calc(var(--st, 62px) + 13px); width: 402px; height: calc(100% - var(--st, 62px) - 13px); background: #fff; z-index: 12; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); overflow: hidden; transform: translateY(calc(100% + 30px)); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
   .cal.open { transform: none; }
-  .cal.sheet { top: calc(var(--st, 62px) + 13px); height: calc(100% - var(--st, 62px) - 13px); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.18); transition: transform .5s cubic-bezier(.5,0,.2,1), filter .5s; }
-  .cal.sheet:not(.open) .cal-body { filter: blur(3px); transition: filter .25s .05s; }  /* 영상처럼 빠르게 내려가며 흐려짐 */
-  .cal-head { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; transition: opacity .2s; }
-  .cal-head button { width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .cal-head img { width: 22px; height: 22px; }
-  .cal-head b, .cal-grab b { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 700; color: #121212; }
-  .cal-head b { top: 50%; margin-top: -11px; font-size: 17.89px; letter-spacing: -.1684px; line-height: 22px; }
-  .cal-grab { position: absolute; left: 0; top: 0; width: 402px; height: 45px; opacity: 0; transition: opacity .2s; }
+  .cal.drag { transition: none; }
+  .cal.sheet { transition: transform .5s cubic-bezier(.5,0,.2,1); }
+  .cal.sheet:not(.open) .cal-body { filter: blur(3px); transition: filter .25s .05s; }  /* 날짜를 고르면 영상처럼 빠르게 내려가며 흐려짐 */
+  .cal-grab { position: absolute; left: 0; top: 0; width: 402px; height: 72px; touch-action: none; cursor: grab; }  /* 손잡이·머리 부분을 끌어 내려 닫기 */
   .cal-grab i { position: absolute; left: 183px; top: 8px; width: 36px; height: 5px; border-radius: 3px; background: #ccc; }
-  .cal-grab b { top: 19px; font-size: 17px; line-height: 20px; }
-  .cal.sheet .cal-head { opacity: 0; }
-  .cal.sheet .cal-grab { opacity: 1; }
-  .cal-body { position: absolute; left: 0; top: calc(var(--st, 62px) + 58px); bottom: 0; width: 402px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .cal-head { position: absolute; left: 0; top: 14px; width: 402px; height: 58px; display: flex; align-items: center; padding: 0 16px; z-index: 1; pointer-events: none; }
+  .cal-head button { width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; }
+  .cal-head img { width: 22px; height: 22px; }
+  .cal-head b { position: absolute; left: 50%; transform: translateX(-50%); top: 50%; margin-top: -11px; font-weight: 700; color: #121212; font-size: 17.89px; letter-spacing: -.1684px; line-height: 22px; }
+  .cal-body { position: absolute; left: 0; top: 72px; bottom: 0; width: 402px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
   .cal-body::-webkit-scrollbar { display: none; }
   .cal.sheet .cal-body { top: 45px; }
   .c-week { display: flex; padding: 8px 0; font-size: 12px; line-height: 14px; color: #888; text-align: center; }
@@ -313,9 +313,10 @@
     <div class="m-zone" id="mZone"></div>
     <div class="m-fast" id="mFast"><div class="m-pill" id="mPill">2026. 11. 3</div><div class="m-thumb" id="mThumb"></div></div>
 
+    <div class="cal-dim" id="calDim"></div>
     <div class="cal" id="cal">
+      <div class="cal-grab" id="calGrab"><i></i></div>
       <div class="cal-head"><button class="glass" id="calClose" aria-label="닫기"><img src="img/media/icon-close.svg" alt=""></button><b>캘린더</b></div>
-      <div class="cal-grab"><i></i><b>캘린더</b></div>
       <div class="cal-body">
         <div class="c-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
         <div class="c-div"></div>

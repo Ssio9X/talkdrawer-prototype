@@ -282,16 +282,43 @@
   };
   $("#calMonths").innerHTML = monthHTML(2026, 10) + monthHTML(2026, 11);
 
+  const dim = $("#calDim");
   function openCal() {
-    cal.classList.remove("sheet", "closing");
+    cal.classList.remove("sheet", "closing", "drag");
+    cal.style.transform = "";
     cal.querySelectorAll(".c-day.sel").forEach(d => d.classList.remove("sel"));
-    cal.classList.add("open");
+    cal.classList.add("open"); dim.classList.add("on");
     fast.classList.remove("on");
   }
-  const closeCal = () => cal.classList.remove("open");
+  const closeCal = () => { cal.classList.remove("open", "drag"); cal.style.transform = ""; dim.classList.remove("on"); };
   $("#calClose").addEventListener("click", closeCal);
+  dim.addEventListener("click", closeCal);                 // 어두운 뒤 화면을 눌러도 닫힘
 
-  // 08 날짜 선택 → 09 시트로 바뀌며 내려가고, 그 날짜 사진으로 바로 이동
+  // 손잡이(위쪽 머리 부분)를 잡고 아래로 끌면 시트가 따라 내려오고, 충분히 내리면 닫힘
+  let sd = null;
+  const grabEl = $("#calGrab");
+  grabEl.addEventListener("pointerdown", e => {
+    if (!cal.classList.contains("open") || cal.classList.contains("closing")) return;
+    sd = { id: e.pointerId, y0: local(0, e.clientY)[1], dy: 0, t0: performance.now() };
+    grabEl.setPointerCapture(e.pointerId); cal.classList.add("drag");
+  });
+  grabEl.addEventListener("pointermove", e => {
+    if (!sd || e.pointerId !== sd.id) return;
+    sd.dy = Math.max(0, local(0, e.clientY)[1] - sd.y0);
+    cal.style.transform = `translateY(${sd.dy}px)`;
+    dim.style.opacity = String(Math.max(0, 1 - sd.dy / cal.offsetHeight));
+  });
+  const endSheetDrag = e => {
+    if (!sd || e.pointerId !== sd.id) return;
+    const fastFlick = sd.dy / Math.max(1, performance.now() - sd.t0) > 0.6;
+    const close = sd.dy > 140 || (fastFlick && sd.dy > 30);
+    sd = null; cal.classList.remove("drag"); cal.style.transform = ""; dim.style.opacity = "";
+    if (close) closeCal();
+  };
+  grabEl.addEventListener("pointerup", endSheetDrag);
+  grabEl.addEventListener("pointercancel", endSheetDrag);
+
+  // 08 날짜 선택 → 링 표시 후 시트가 흐려지며 내려가고, 그 날짜 사진으로 바로 이동
   cal.addEventListener("click", e => {
     const day = e.target.closest(".c-day.photo");
     if (!day || cal.classList.contains("closing")) return;
@@ -302,7 +329,7 @@
       sc.scrollTop = Math.min(g.head._y, maxScroll());
       onScroll(); show();                       // 이동한 날짜를 말풍선으로 잠깐 보여 줌
       cal.classList.add("sheet");
-      requestAnimationFrame(() => requestAnimationFrame(() => cal.classList.remove("open")));
+      requestAnimationFrame(() => requestAnimationFrame(() => { cal.classList.remove("open"); dim.classList.remove("on"); }));
       setTimeout(() => cal.classList.remove("sheet", "closing"), 700);
     }, 380);
   });
@@ -324,5 +351,5 @@
   const h = location.hash;
   if (h.startsWith("#media") || h === "#cal") { media.classList.add("on", "instant"); document.getElementById("phone").classList.add("pushed"); requestAnimationFrame(() => media.classList.remove("instant")); }
   const mc = h.match(/cols(\d)/); if (mc) layout(+mc[1]);
-  if (h === "#cal") { cal.classList.add("open", "instant"); requestAnimationFrame(() => cal.classList.remove("instant")); }
+  if (h === "#cal") { dim.classList.add("on"); cal.classList.add("open", "instant"); requestAnimationFrame(() => cal.classList.remove("instant")); }
 })();
