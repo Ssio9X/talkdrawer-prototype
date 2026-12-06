@@ -39,17 +39,28 @@
   });
   const all = groups.flatMap(g => [g.head, ...g.els]);
 
-  // ───────── B: 곧 사라지는 날(10/21) 사진을 누르면 사진 뷰어 (Figma 874:85496) ─────────
+  // ───────── 사진을 누르면 사진 뷰어 (Figma 874:85496) ─────────
   const viewer = $("#viewer"), vMain = $("#vMain").querySelector("img"), vThumbs = $("#vThumbs"), vCount = $("#vCount");
   let vList = [], vIdx = 0;
+  // 날짜별 보낸 사람·시간 (10/21은 Figma 874:85496 그대로)
+  const WHO = { "2026. 11. 3": ["지현님", "오후 3:12"], "2026. 10. 30": ["서연님", "오후 6:40"], "2026. 10. 21": ["지현님", "오후 4:11"],
+    "2026. 10. 19": ["민수님", "오전 11:05"], "2026. 10. 13": ["강팀장님", "오후 2:30"], "2026. 10. 8": ["윤차장님", "오전 9:48"],
+    "2026. 10. 7": ["지현님", "오전 10:40"], "2026. 10. 6": ["서연님", "오후 5:20"], "2026. 10. 1": ["민수님", "오후 1:15"] };
+  let vGroup = null;
   const vShow = i => {
     vIdx = Math.max(0, Math.min(vList.length - 1, i));
     vMain.src = `${IMG}${vList[vIdx]}.png`;
+    viewer.classList.toggle("gone", vGroup.els[vIdx].classList.contains("exp"));
     vThumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("sel", k === vIdx));
+    const sb = vThumbs.children[vIdx]; if (sb) vThumbs.scrollLeft = sb.offsetLeft - (402 - sb.offsetWidth) / 2;   // 고른 썸네일을 가운데로
     vCount.textContent = `${vList.length}장 중 ${vIdx + 1}번`;
   };
   const openViewer = (g, i) => {
-    vList = g.els.map(t => t.dataset.img);
+    vGroup = g; vList = g.els.map(t => t.dataset.img);
+    const [who, time] = WHO[g.date] || ["지현님", "오후 2:00"], e = endDate(g.date);
+    $("#vWho").textContent = who; $("#vWhen").textContent = `${g.date}. ${time} ›`;
+    $("#vEnd").textContent = `${e.getMonth() + 1}월 ${e.getDate()}일에 사라져요`;
+    viewer.classList.toggle("no-end", !g.head.querySelector(".db"));   // 곧 사라지는 날만 '…에 사라져요 · 영구 보관하기'
     vThumbs.innerHTML = vList.map((img, k) => `<button type="button" aria-label="${k + 1}번 사진" style="background-image:url(${IMG}${img}.png)"></button>`).join("");
     vThumbs.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => vShow(k)));
     vShow(i); NAV.push(viewer);
@@ -59,8 +70,8 @@
   let vx = null;
   $("#vMain").addEventListener("pointerdown", e => { vx = e.clientX; });
   $("#vMain").addEventListener("pointerup", e => { if (vx === null) return; const d = e.clientX - vx; vx = null; if (Math.abs(d) > 40) vShow(vIdx + (d < 0 ? 1 : -1)); });
-  if (document.documentElement.classList.contains("ab-b"))
-    groups.forEach(g => { if (g.head.querySelector(".db")) g.els.forEach((t, i) => { if (!t.classList.contains("exp")) t.addEventListener("click", () => openViewer(g, i)); }); });
+  // A·B 모두: 어떤 사진이든 누르면 사진 뷰어 (끌어서 넘길 땐 열지 않음)
+  groups.forEach(g => g.els.forEach((t, i) => t.addEventListener("click", () => openViewer(g, i))));
   window.openViewer = () => { const g = groups.find(x => x.date === "2026. 10. 21"); if (g) openViewer(g, 0); };
 
   const place = (el, x, y, w, h) => {

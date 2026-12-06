@@ -19,6 +19,9 @@
       const el = stack.pop();
       el.classList.remove("on");
       stack.at(-1).classList.remove("under");
+      // 들어갔다가 채팅 목록으로 돌아오면 Deasign Team 5 줄의 주황 점(과 톡클라우드 버튼 점)은 사라짐 — 이미 확인했으니까
+      if (stack.length === 1) document.querySelectorAll(".row").forEach(r => { if (r.querySelector(".tdot")) r.classList.add("seen"); });
+      if (stack.length === 1) document.querySelectorAll(".swipe-tip").forEach(t => t.remove());
     },
   };
 
