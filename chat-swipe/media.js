@@ -388,7 +388,7 @@
 
   // ───────── 화면 열기·닫기 ─────────
   // 열기: 톡클라우드 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
-  window.openMedia = (i = 0, title = "kanana") => {
+  window.openMedia = (i = 0, title = "톡클라우드") => {
     setTab(i);
     media.querySelector(".m-title").textContent = title;
     sc.scrollTop = 0; $("#mFiles").scrollTop = 0; $("#mLinks").scrollTop = 0; onScroll();

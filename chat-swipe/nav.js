@@ -120,7 +120,7 @@
     ["kang", "yoon", "min", "seo"].map(k => `<div class="mem"><div class="avw">${avatar(k, 40)}${k === "kang" ? `<i class="crown"><img src="${IMG}m-crown.svg" alt=""></i>` : ""}</div><div class="nm">${AV[k]}</div></div>`).join("");
   $("#menuBack").addEventListener("click", () => NAV.pop());
   // 사진/동영상(사진 줄 포함)·파일·링크 → 그 탭으로
-  menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "Deasign Team 5")));
+  menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "톡클라우드")));
 
   // 확인용 주소: #chat, #menu
   // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료), #sheet(약관 시트), #plans(더 많은 상품)
