@@ -419,11 +419,11 @@
     if (tab === 2) setTab(0);                   // 링크 탭엔 사라지는 게 없어 사진 탭으로
     if (tab === 0) {
       const g = groups.find(g => g.head.querySelector(".db"));
-      const pad = $("#mSoon").classList.contains("hide") ? 0 : 66;   // 떠 있는 배너 아래로 날짜가 보이게
+      const pad = $("#mSoon").classList.contains("hide") ? 0 : 56;   // 떠 있는 배너 아래로 날짜가 보이게
       if (g) { sc.scrollTo({ top: Math.max(0, Math.min(g.head._y - pad, maxScroll())), behavior: "smooth" }); setTimeout(() => { onScroll(); show(); }, 450); }
     } else {
       const head = $("#mFiles").querySelector(".p-date .db");
-      if (head) { const h = head.parentElement, panel = $("#mFiles"); panel.scrollTo({ top: Math.max(0, Math.min(h.offsetTop - 66, panel.scrollHeight - panel.clientHeight)), behavior: "smooth" }); }
+      if (head) { const h = head.parentElement, panel = $("#mFiles"); panel.scrollTo({ top: Math.max(0, Math.min(h.offsetTop - ($("#mSoon").classList.contains("hide") ? 0 : 56), panel.scrollHeight - panel.clientHeight)), behavior: "smooth" }); }
     }
   };
 
