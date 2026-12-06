@@ -58,8 +58,24 @@
 
   const chat = $("#chat"), log = $("#chatScroll");
 
-  // Figma 3번 화면처럼: 톡클라우드 사진/동영상 탭을 맨 위(2026. 11. 3)부터
-  const goSoon = () => window.openMedia(0, "톡클라우드", true);
+  // ───────── 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) → 지키기 완료 (835:2037) ─────────
+  const keep = $("#keep"), M = "img/media/";
+  const SOON = [
+    ["오늘 사라져요", [["p5.png", "할로윈 간식 사진", "서연님 · 10월 30일"], ["f-pdf.svg", "누리은행_송금_디자인_v1_1030.pdf", "나 · 10월 30일 · 6.2MB"]]],
+    ["11월 16일에 사라져요 · D-3", [["f-xlsx.svg", "2026_11월_프로젝트_일정표.xlsx", "강팀장님 · 11월 2일 · 51KB"], ["f-pdf.svg", "누리은행_송금_디자인_v2_1102.pdf", "나 · 11월 2일 · 6.5MB"]]],
+  ];
+  $("#kList").innerHTML = SOON.map(([label, rows]) => `<div class="k-label">${label}</div>` + rows.map(([img, name, meta]) =>
+    `<div class="k-row"><div class="k-th"><img${img.endsWith(".svg") ? ' class="f"' : ""} src="${M}${img}" alt=""></div><div class="k-tx"><b>${esc(name)}</b><span>${meta}</span></div></div>`).join("")).join("");
+  const setDone = done => {
+    keep.classList.toggle("done", done);
+    $("#kTitle").textContent = done ? "4개가 계속 남아요" : "사진·파일 4개가 곧 사라져요";
+    $("#kSub").textContent = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요" : "보관 기간이 지나면 되돌릴 수 없어요";
+    keep.querySelectorAll(".k-label").forEach((l, i) => l.textContent = done ? "✓ 계속 남아요" : SOON[i][0]);
+    $("#keepBtn").textContent = done ? "확인" : "월 2,900원으로 4개 지키기";
+  };
+  const goSoon = () => { setDone(false); keep.querySelector(".k-scroll").scrollTop = 0; NAV.push(keep); };
+  $("#keepBtn").addEventListener("click", () => keep.classList.contains("done") ? NAV.pop() : setDone(true));   // 로딩 없이 바로 완료
+  $("#keepBack").addEventListener("click", () => NAV.pop());
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
     goSoon();
@@ -82,6 +98,12 @@
   menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "Deasign Team 5")));
 
   // 확인용 주소: #chat, #menu
+  // 확인용 주소: #keep(곧 사라지는 4개), #kept(지키기 완료)
+  if (location.hash === "#keep" || location.hash === "#kept") {
+    for (const el of [chat, keep]) { el.classList.add("instant"); NAV.push(el); }
+    setDone(location.hash === "#kept");
+    requestAnimationFrame(() => document.querySelectorAll(".scr.instant").forEach(e => e.classList.remove("instant")));
+  }
   if (location.hash === "#chat" || location.hash === "#menu") {
     for (const el of [chat, menu].slice(0, location.hash === "#menu" ? 2 : 1)) { el.classList.add("instant"); NAV.push(el); }
     toBottom();

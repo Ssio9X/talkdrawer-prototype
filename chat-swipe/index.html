@@ -248,14 +248,38 @@
   .media { position: absolute; inset: 0; z-index: 8; background: #fff; transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -8px 0 30px rgba(0,0,0,.08); overflow: hidden; }
   .media:not(.on) { box-shadow: none; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow 0s .4s; }
   .media.on { transform: none; }
-  /* 지키기 바 (Figma 832:5871): 채팅방 배너·안내로 들어왔을 때만 */
-  .m-keep { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 16px 20px calc(30px + var(--sb, 0px)); background: #fff; box-shadow: 0 -4px 16px rgba(0,0,0,.08); display: none; flex-direction: column; gap: 12px; }
-  .media.keep .m-keep { display: flex; }
-  .media.keep .m-scroll, .media.keep .m-panel { padding-bottom: 160px; }
-  .m-keep b { display: block; font-size: 16px; font-weight: 590; line-height: 21px; color: #1a1a1a; }
-  .m-keep span { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; color: #8a8a8a; }
-  .m-keep button { height: 52px; border: 0; border-radius: 12px; background: #fee500; font: inherit; font-size: 16px; font-weight: 590; color: #1a1a1a; cursor: pointer; }
-  .m-keep button:active { filter: brightness(.95); }
+  /* 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) · 지키기 완료 (835:2037) */
+  .keep { background: #fff; }
+  .k-bar { position: absolute; left: 0; top: var(--st, 62px); width: 402px; height: 58px; }
+  .k-bar .gbtn { left: 16px; top: 7px; }
+  .k-bar b { position: absolute; left: 50%; top: 19px; transform: translateX(-50%); font-size: 17px; font-weight: 590; line-height: 20px; color: #1a1a1a; white-space: nowrap; }
+  .k-scroll { position: absolute; left: 0; right: 0; top: calc(var(--st, 62px) + 58px); bottom: 0; overflow-y: auto; padding-bottom: 260px; scrollbar-width: none; }
+  .k-head { padding: 12px 20px 8px; }
+  .k-head h1 { margin: 0; font-size: 24px; font-weight: 700; line-height: 30px; color: #1a1a1a; }
+  .k-head p { margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #8a8a8a; }
+  .k-label { padding: 22px 20px 6px; font-size: 14px; font-weight: 590; line-height: 18px; color: #f07a2e; }
+  .k-row { display: flex; align-items: center; gap: 12px; padding: 8px 20px; }
+  .k-th { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #f7f7f8; flex: none; display: flex; align-items: center; justify-content: center; }
+  .k-th img { width: 100%; height: 100%; object-fit: cover; }
+  .k-th img.f { width: 28px; height: 28px; object-fit: contain; }
+  .k-tx { min-width: 0; flex: 1; }
+  .k-tx b { display: block; font-size: 15px; font-weight: 590; line-height: 20px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-tx span { display: block; margin-top: 3px; font-size: 13px; line-height: 17px; color: #8a8a8a; }
+  .k-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px calc(30px + var(--sb, 0px)); background: #fff; box-shadow: 0 -4px 16px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 12px; }
+  .k-plan { background: #f7f7f8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .k-plan .t { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 590; color: #1a1a1a; }
+  .k-plan .t i { font-style: normal; font-size: 12px; font-weight: 590; color: #8c6e00; background: #fff6b3; border-radius: 6px; padding: 3px 7px; }
+  .k-plan .u { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8a8a8a; }
+  .k-plan .u b { font-size: 15px; font-weight: 590; color: #1a1a1a; }
+  .k-plan .bar { height: 6px; border-radius: 3px; background: #e5e5eb; overflow: hidden; }
+  .k-plan .bar i { display: block; width: 31%; height: 100%; border-radius: 3px; background: #f5c700; }
+  .k-foot button { height: 52px; border: 0; border-radius: 12px; background: #fee500; font: inherit; font-size: 16px; font-weight: 590; color: #1a1a1a; cursor: pointer; }
+  .k-foot button:active { filter: brightness(.95); }
+  .k-more { text-align: center; font-size: 13px; color: #8a8a8a; }
+  /* 완료: 기다림 없이 바로 바뀜 */
+  .keep.done .k-plan, .keep.done .k-more, .keep.done .k-label + .k-row ~ .k-label { display: none; }
+  .keep.done .k-label { color: #29a05a; }
+  .keep.done .k-foot { box-shadow: none; }
   .media.instant, .cal.instant { transition: none !important; }
 
   /* 미디어 헤더 (Figma 805:24598) */
@@ -505,6 +529,24 @@
     </div>
   </section>
 
+  <!-- 곧 사라지는 4개 + 추천 요금제 (Figma 835:1943) -->
+  <section class="scr keep" id="keep" aria-label="곧 사라지는 사진·파일">
+    <div class="k-bar"><button class="gbtn glass" id="keepBack" aria-label="뒤로"><img src="img/media/icon-back.svg" alt=""></button><b>Deasign Team 5</b></div>
+    <div class="k-scroll">
+      <div class="k-head"><h1 id="kTitle">사진·파일 4개가 곧 사라져요</h1><p id="kSub">보관 기간이 지나면 되돌릴 수 없어요</p></div>
+      <div id="kList"></div>
+    </div>
+    <div class="k-foot">
+      <div class="k-plan">
+        <div class="t"><i>추천</i>30GB면 충분해요</div>
+        <div class="u"><span>지현님 대화 전체 9.3GB</span><b>매월 2,900원</b></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <button type="button" id="keepBtn">월 2,900원으로 4개 지키기</button>
+      <div class="k-more">다른 요금제 보기</div>
+    </div>
+  </section>
+
   <!-- 채팅방 메뉴 (Figma 800:19212) -->
   <section class="scr menu" id="menu" aria-label="채팅방 메뉴">
     <div class="mn-scroll"><div class="mn">
@@ -552,7 +594,6 @@
     <div class="m-panel" id="mFiles"></div>
     <div class="m-panel" id="mLinks"></div>
     <div class="m-zone" id="mZone"></div>
-    <div class="m-keep" id="mKeep"><div><b>사라지면 되돌릴 수 없어요</b><span>사진·파일 4개가 11월 16일까지 사라져요. 구독하면 계속 남아요</span></div><button type="button" id="keepBtn">이 4개 지키기</button></div>
     <div class="m-fast" id="mFast"><div class="m-pill" id="mPill">2026. 11. 3</div><div class="m-thumb" id="mThumb"></div></div>
 
     <div class="cal-dim" id="calDim"></div>
