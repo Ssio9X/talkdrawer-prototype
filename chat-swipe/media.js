@@ -13,11 +13,9 @@
   const INFO_H = 27.628, HEAD_H = 43.361, END_PAD = 42.094;
   let cols = 3;
 
-  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.13 · 3일 안에 끝나면 '만료 예정'
-  const TODAY = new Date(2026, 10, 13);
-  // 10/7 인쇄 감리 사진은 11/16에 끝나는 것으로 (프로토타입 시나리오: 강팀장님이 찾는 사진)
-  const END = { "2026. 10. 7": new Date(2026, 10, 16) };
-  const endDate = date => { const [y, m, d] = date.split(". ").map(Number); return END[date] || new Date(y, m - 1, d + 14); };
+  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.3 · 3일 안에 끝나면 '만료 예정'
+  const TODAY = new Date(2026, 10, 3);
+  const endDate = date => { const [y, m, d] = date.split(". ").map(Number); return new Date(y, m - 1, d + 14); };
   const soonOf = date => {
     const end = endDate(date), left = Math.round((end - TODAY) / 864e5);
     return left >= 0 && left <= 3 ? { label: `${end.getMonth() + 1}.${end.getDate()} 만료 예정`, d: left ? `D-${left}` : "오늘 만료" } : null;
