@@ -29,6 +29,7 @@
     const els = tiles.map(([img, exp, cx, cy]) => {
       const t = document.createElement("div");
       t.className = "m-tile" + (exp ? " exp" : "");
+      t.dataset.img = img;
       const crop = cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ` class="cover"`;
       t.innerHTML = `<img src="${IMG}${img}.png" alt="" draggable="false"${crop}>` + (exp ? `<i></i><img class="ic" src="${IMG}expired-icon.svg" alt="">` : "");
       content.appendChild(t);
@@ -37,6 +38,30 @@
     return { date, head, els };
   });
   const all = groups.flatMap(g => [g.head, ...g.els]);
+
+  // ───────── B: 곧 사라지는 날(10/21) 사진을 누르면 사진 뷰어 (Figma 874:85496) ─────────
+  const viewer = $("#viewer"), vMain = $("#vMain").querySelector("img"), vThumbs = $("#vThumbs"), vCount = $("#vCount");
+  let vList = [], vIdx = 0;
+  const vShow = i => {
+    vIdx = Math.max(0, Math.min(vList.length - 1, i));
+    vMain.src = `${IMG}${vList[vIdx]}.png`;
+    vThumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("sel", k === vIdx));
+    vCount.textContent = `${vList.length}장 중 ${vIdx + 1}번`;
+  };
+  const openViewer = (g, i) => {
+    vList = g.els.map(t => t.dataset.img);
+    vThumbs.innerHTML = vList.map((img, k) => `<button type="button" aria-label="${k + 1}번 사진" style="background-image:url(${IMG}${img}.png)"></button>`).join("");
+    vThumbs.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => vShow(k)));
+    vShow(i); NAV.push(viewer);
+  };
+  $("#vBack").addEventListener("click", () => NAV.pop());
+  $("#vKeep").addEventListener("click", () => window.openKeepPop());
+  let vx = null;
+  $("#vMain").addEventListener("pointerdown", e => { vx = e.clientX; });
+  $("#vMain").addEventListener("pointerup", e => { if (vx === null) return; const d = e.clientX - vx; vx = null; if (Math.abs(d) > 40) vShow(vIdx + (d < 0 ? 1 : -1)); });
+  if (document.documentElement.classList.contains("ab-b"))
+    groups.forEach(g => { if (g.head.querySelector(".db")) g.els.forEach((t, i) => { if (!t.classList.contains("exp")) t.addEventListener("click", () => openViewer(g, i)); }); });
+  window.openViewer = () => { const g = groups.find(x => x.date === "2026. 10. 21"); if (g) openViewer(g, 0); };
 
   const place = (el, x, y, w, h) => {
     el._x = x; el._y = y; el._w = w;
@@ -400,7 +425,8 @@
   onScroll();
   // 확인용 주소: #media(미디어 화면), #cal(캘린더), #cols5 등
   const h = location.hash;
-  if (h.startsWith("#media") || h === "#cal") { media.classList.add("instant"); NAV.push(media); requestAnimationFrame(() => media.classList.remove("instant")); }
+  if (h.startsWith("#media") || h === "#cal" || h === "#viewer") { media.classList.add("instant"); NAV.push(media); requestAnimationFrame(() => media.classList.remove("instant")); }
   const mc = h.match(/cols(\d)/); if (mc) layout(+mc[1]);
+  if (h === "#viewer") { viewer.classList.add("instant"); window.openViewer(); requestAnimationFrame(() => viewer.classList.remove("instant")); }
   if (h === "#cal") { dim.classList.add("on"); cal.classList.add("open", "instant"); requestAnimationFrame(() => cal.classList.remove("instant")); }
 })();

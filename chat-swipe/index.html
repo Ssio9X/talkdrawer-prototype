@@ -54,6 +54,17 @@
   .lk-noti#lockNoti { left: 13px; top: 589px; width: 376px; height: 68px; border-radius: 24px; }
   /* B(?ab=B): 푸시 없이 채팅 목록에서 시작 — 채팅방 알림·탭 아래 알림 줄도 없음 */
   html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
+  /* B: 사진 뷰어 (Figma 874:85496) — 10/21 곧 사라지는 사진을 누르면 */
+  .scr.viewer { background: #2d2d2d; z-index: 12; }
+  .viewer .v-bg { position: absolute; left: 0; top: 0; width: 402px; height: 874px; pointer-events: none; }
+  .viewer .v-back { position: absolute; left: 14px; top: 64px; width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; cursor: pointer; }
+  .viewer .v-keep { position: absolute; left: 296px; top: 120px; width: 100px; height: 36px; border: 0; background: transparent; cursor: pointer; }
+  .viewer .v-main { position: absolute; left: 0; top: 236px; width: 402px; height: 402px; background: #fff; overflow: hidden; touch-action: pan-y; }
+  .viewer .v-main img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none; }
+  .viewer .v-thumbs { position: absolute; left: 0; top: 694px; width: 402px; height: 54px; background: #2d2d2d; display: flex; justify-content: center; align-items: center; gap: 4px; }
+  .viewer .v-thumbs button { width: 31px; height: 42px; padding: 0; border: 0; background: #fff center top / cover no-repeat; cursor: pointer; }
+  .viewer .v-thumbs button.sel { width: 34px; height: 46px; border-radius: 4px; box-shadow: inset 0 0 0 2.5px #ffdb33; }
+  .viewer .v-count { position: absolute; left: 178px; top: 756px; width: 90px; height: 22px; background: #2d2d2d; color: #fff; font-size: 15px; line-height: 22px; font-weight: 510; letter-spacing: -.2px; }
   /* B: 처음 한 번 '오른쪽으로 밀기' 신호 (Figma 8100-1) */
   .swipe-tip { position: absolute; left: 88px; z-index: 5; background: #1c1c1f; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 19px; font-weight: 700; letter-spacing: -.2px; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .25s; }
   .swipe-tip small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; opacity: .85; }
@@ -716,6 +727,14 @@
     </div>
   </section>
 
+  <section class="scr viewer" id="viewer" aria-label="사진 뷰어">
+    <img class="v-bg" src="img/viewer/bg.png" alt="">
+    <button type="button" class="v-back" id="vBack" aria-label="뒤로"></button>
+    <button type="button" class="v-keep" id="vKeep" aria-label="영구 보관하기"></button>
+    <div class="v-main" id="vMain"><img alt=""></div>
+    <div class="v-thumbs" id="vThumbs"></div>
+    <div class="v-count" id="vCount"></div>
+  </section>
   <section class="media" id="media" aria-label="kanana 사진/동영상">
     <div class="m-nav">
       <button class="m-back glass" id="mBack" aria-label="뒤로"><img src="img/media/icon-back.svg" alt=""></button>
@@ -893,10 +912,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=24"></script>
-<script src="files-data.js?v=24"></script>
-<script src="chat-data.js?v=24"></script>
-<script src="nav.js?v=24"></script>
-<script src="media.js?v=24"></script>
+<script src="media-data.js?v=25"></script>
+<script src="files-data.js?v=25"></script>
+<script src="chat-data.js?v=25"></script>
+<script src="nav.js?v=25"></script>
+<script src="media.js?v=25"></script>
 </body>
 </html>
