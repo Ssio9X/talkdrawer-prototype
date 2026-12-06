@@ -53,7 +53,7 @@
     return `<div class="msg cont" style="padding-top:${r.pt}px">${line}</div>`;
   }).join("");
 
-  // 맨 아래 안내: 누르면 톡서랍 파일 탭의 만료 예정 날짜로
+  // 맨 아래 안내: 누르면 톡클라우드 파일 탭의 만료 예정 날짜로
   $("#chatLog").insertAdjacentHTML("beforeend", `<div class="c-notice"><button id="chatNotice">11월 16일에 사진·파일 4개 보관이 끝나요<i>›</i></button></div>`);
 
   const chat = $("#chat"), log = $("#chatScroll");

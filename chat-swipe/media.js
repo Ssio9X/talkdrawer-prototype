@@ -1,4 +1,4 @@
-// 톡서랍 미디어 화면 (Figma 811:21350)
+// 톡클라우드 미디어 화면 (Figma 811:21350)
 // 움직임 기반: Figma 800:19648 (공유 미디어 '하이퍼 스피드 스크롤' — 핀치로 열 수 바꾸기, 날짜 말풍선 빠른 스크롤, 캘린더로 날짜 이동)
 (() => {
   const $ = s => document.querySelector(s);
@@ -386,7 +386,7 @@
   tabs.forEach((t, i) => t.addEventListener("click", () => setTab(i)));
 
   // ───────── 화면 열기·닫기 ─────────
-  // 열기: 톡서랍 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
+  // 열기: 톡클라우드 버튼(사진, 제목 kanana) 또는 채팅방 메뉴(누른 항목의 탭, 제목 Deasign Team 5)
   window.openMedia = (i = 0, title = "kanana") => {
     setTab(i);
     media.querySelector(".m-title").textContent = title;
