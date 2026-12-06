@@ -58,20 +58,20 @@
 
   // ───────── 곧 사라지는 4개 v2 (Figma 837:1934): 무료 저장 · 추천 용량 · 알아 두세요 · 약관 동의 → 바로 완료 ─────────
   const keep = $("#keep"), M = "img/media/";
-  // 오늘 11/3 기준 보관 14일: 10/21 와이어프레임 사진 6장·콘티(11/4 끝남), 10/20 IA 초안(오늘 끝남)
-  const WIRE = [["p6"], ["p7"], ["p6", 0, 0], ["p7", 0, 0], ["p6", -66.67, 0], ["p7", -66.67, 0]];
+  // 오늘 11/3 기준 보관 14일: 10/21 와이어프레임 사진 5장·콘티(11/4 끝남), 10/20 IA 초안(오늘 끝남)
+  const WIRE = [["p6"], ["p7"], ["p6", 0, 0], ["p7", 0, 0], ["p6", -66.67, 0]];
   const shot = ([img, cx, cy]) => `<img src="${M}${img}.png" alt=""${cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ""}>`;
   const fic = ic => `<div class="k-th file"><img class="f" src="img/media/f-${ic}.svg" alt=""></div>`;
   const row = (th, name, sub, label) => `<div class="k-row">${th}<div class="k-tx"><b>${name}</b><span>${sub}</span></div><button type="button" class="k-save" aria-label="${label} 내 휴대폰에 저장">저장</button></div>`;
   const LB = ["11월 3일(오늘) 끝나요", "11월 4일(내일) 끝나요"];
   $("#kList").innerHTML = `<div class="lb">${LB[0]}</div>` + row(fic("pdf"), "누리은행_IA_초안_1020.pdf", "나 · 10월 20일 · 2.3MB", "IA 초안")
     + `<div class="k-div"></div><div class="lb">${LB[1]}</div><div class="k-shots">${WIRE.map(g => `<span>${shot(g)}</span>`).join("")}</div>`
-    + row(`<div class="k-th">${shot(WIRE[0])}</div>`, "누리은행 메인 홈 와이어프레임 사진 6장", "나 · 10월 21일 오후 4:11", "와이어프레임 사진 6장")
+    + row(`<div class="k-th">${shot(WIRE[0])}</div>`, "누리은행 메인 홈 와이어프레임 사진 5장", "나 · 10월 21일 오후 4:11", "와이어프레임 사진 5장")
     + row(fic("pdf"), "테라모빌리티_전시영상_콘티_v2.pdf", "민수님 · 10월 21일 · 19.3MB", "콘티");
   keep.querySelectorAll(".k-save").forEach(b => b.addEventListener("click", () => { b.textContent = "✓ 저장됨"; b.classList.add("on"); b.disabled = true; }));
   const setDone = done => {
     keep.classList.toggle("done", done);
-    $("#kTitle").innerHTML = done ? "사진·파일 8개가<br><em>계속 보관돼요</em>" : "Deasign Team 5에서 주고받은<br><em>사진·파일 8개</em>의 보관 기간이 곧 끝나요";
+    $("#kTitle").innerHTML = done ? "사진·파일 7개가<br><em>계속 보관돼요</em>" : "Deasign Team 5에서 주고받은<br><em>사진·파일 7개</em>의 보관 기간이 곧 끝나요";
     $("#kSub").innerHTML = done ? "날짜가 지나도 톡클라우드에서 볼 수 있어요<br>다음 결제일은 12월 3일이에요" : "보관 기간이 지나면 다시 열 수 없어요<br>[저장]을 누르면 내 휴대폰에 무료로 저장돼요";
     keep.querySelectorAll("#kList .lb").forEach((l, i) => l.textContent = done ? "✓ 계속 보관돼요" : LB[i]);
     $("#keepBtn").textContent = done ? "확인" : "50GB로 시작하기";
@@ -105,7 +105,7 @@
     if (e.target.closest("#mSoonX")) { $("#mSoon").classList.add("hide"); return; }   // [닫기]
     window.goSoonPlace();   // 글자·사진 → 곧 사라지는 날짜 위치로 이동
   });
-  // 아래에서 올라오는 곧 사라지는 8개 (사진 뷰어 [영구 보관하기]에서도)
+  // 아래에서 올라오는 곧 사라지는 7개 (사진 뷰어 [영구 보관하기]에서도)
   window.openKeepPop = () => { keep.classList.add("pop", "instant"); keep.getBoundingClientRect(); keep.classList.remove("instant"); goSoon(); };
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
@@ -127,12 +127,12 @@
   // 사진/동영상(사진 줄 포함)·파일·링크 → 그 탭으로
   menu.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => window.openMedia(+el.dataset.tab, "톡클라우드")));
 
-  // ───────── 잠금 화면 → 톡클라우드 알림 → 채팅방 위에 곧 사라지는 8개 팝업 ─────────
+  // ───────── 잠금 화면 → 톡클라우드 알림 → 채팅방 위에 곧 사라지는 7개 팝업 ─────────
   // A/B: ?ab=B 이면 경고 없는 화면 (잠금 화면 톡클라우드 알림·채팅방 알림·탭 아래 알림 줄 숨김)
   if (new URLSearchParams(location.search).get("ab") === "B") document.documentElement.classList.add("ab-b");
   const lock = $("#lock");
   // A·B 공통 시작: 11:01 잠금 화면에 톡클라우드 알림 → 5초 보여 주고 누르지 않고 넘어감
-  //   A → 단톡방(위에 '11월 4일까지 8개가 사라져요' 알림), B → 채팅 목록(주황 점 · 밀기 신호)
+  //   A → 단톡방(위에 '11월 4일까지 7개가 사라져요' 알림), B → 채팅 목록(주황 점 · 밀기 신호)
   if (location.hash) lock.remove();   // 확인용 주소(#home, #chat …)로 열면 잠금 화면 없이
   else {
     if (!document.documentElement.classList.contains("ab-b")) { chat.classList.add("instant"); NAV.push(chat); toBottom(); requestAnimationFrame(() => chat.classList.remove("instant")); }

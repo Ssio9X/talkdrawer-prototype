@@ -13,7 +13,7 @@
   const INFO_H = 27.628, HEAD_H = 43.361, END_PAD = 42.094;
   let cols = 3;
 
-  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.3 · 오늘·내일 끝나는 것만 '만료 예정' (10/20 파일 + 10/21 사진·파일 = 8개)
+  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.3 · 오늘·내일 끝나는 것만 '만료 예정' (10/20 파일 + 10/21 사진 5장·파일 = 7개)
   const TODAY = new Date(2026, 10, 3);
   const endDate = date => { const [y, m, d] = date.split(". ").map(Number); return new Date(y, m - 1, d + 14); };
   const soonOf = date => {
@@ -407,11 +407,14 @@
     tabs.forEach((x, j) => x.classList.toggle("on", j === i));
     media.classList.toggle("t-files", i === 1);
     media.classList.toggle("t-links", i === 2);
+    const mb = $("#mSoon");   // 탭 위 알림 줄: 사진 탭은 사진 5장, 파일 탭은 파일 2개
+    mb.querySelector(".tx b").textContent = i === 1 ? "11월 4일까지 2개가 사라져요" : "11월 4일까지 5개가 사라져요";
+    mb.classList.toggle("files", i === 1);
     fast.classList.remove("on");
   };
   tabs.forEach((t, i) => t.addEventListener("click", () => setTab(i)));
 
-  // A: 탭 아래 알림 줄의 글자·사진을 누르면 → 곧 사라지는 날짜로 이동 ([알아보기]는 곧 사라지는 8개 창)
+  // A: 탭 아래 알림 줄의 글자·사진을 누르면 → 곧 사라지는 날짜로 이동 ([알아보기]는 곧 사라지는 7개 창)
   window.goSoonPlace = () => {
     if (tab === 2) setTab(0);                   // 링크 탭엔 사라지는 게 없어 사진 탭으로
     if (tab === 0) {
