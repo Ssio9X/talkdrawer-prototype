@@ -114,12 +114,12 @@
   .gbtn { position: absolute; top: 0; width: 44px; height: 44px; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .gbtn img { width: 22px; height: 22px; }
   /* 프로필 사진(Figma 자르기, 36px 기준 --s 배율) */
-  .av { position: relative; flex: none; width: calc(36px * var(--s)); height: calc(36px * var(--s)); border-radius: calc(14px * var(--s)); overflow: hidden; }
-  .av img { position: absolute; object-fit: cover; }
-  .av-kang img { width: calc(122px * var(--s) * 1.0008); height: calc(122px * var(--s) * 1.3341); left: calc(50% - 4px * var(--s) - 61px * var(--s) - 122px * var(--s) * .0004); top: calc(50% + 11px * var(--s) - 61px * var(--s) - 122px * var(--s) * .1657); }
-  .av-seo img { width: calc(46px * var(--s)); height: calc(82px * var(--s)); left: calc(50% - 23px * var(--s)); top: calc(50% - 12px * var(--s) - 41px * var(--s)); }
-  .av-min img { width: calc(36px * var(--s)); height: calc(41px * var(--s)); left: calc(50% - 18px * var(--s)); top: calc(50% + 2.5px * var(--s) - 20.5px * var(--s)); }
-  .av-yoon img { width: calc(36px * var(--s)); height: calc(45px * var(--s)); left: 0; top: calc(-3px * var(--s)); }
+  .ca { position: relative; flex: none; width: calc(36px * var(--s)); height: calc(36px * var(--s)); border-radius: calc(14px * var(--s)); overflow: hidden; }
+  .ca img { position: absolute; object-fit: cover; }
+  .ca-kang img { width: calc(122px * var(--s) * 1.0008); height: calc(122px * var(--s) * 1.3341); left: calc(50% - 4px * var(--s) - 61px * var(--s) - 122px * var(--s) * .0004); top: calc(50% + 11px * var(--s) - 61px * var(--s) - 122px * var(--s) * .1657); }
+  .ca-seo img { width: calc(46px * var(--s)); height: calc(82px * var(--s)); left: calc(50% - 23px * var(--s)); top: calc(50% - 12px * var(--s) - 41px * var(--s)); }
+  .ca-min img { width: calc(36px * var(--s)); height: calc(41px * var(--s)); left: calc(50% - 18px * var(--s)); top: calc(50% + 2.5px * var(--s) - 20.5px * var(--s)); }
+  .ca-yoon img { width: calc(36px * var(--s)); height: calc(45px * var(--s)); left: 0; top: calc(-3px * var(--s)); }
 
   /* 채팅방 (Figma 805:28166) */
   .chat { background: #a6c2d3; }
@@ -191,7 +191,7 @@
   .mn-hero { display: flex; flex-direction: column; gap: 18px; align-items: center; padding-bottom: 12px; }
   .mn-hero .grp { display: flex; flex-direction: column; gap: 4px; }
   .mn-hero .grp > div { display: flex; gap: 4px; }
-  .mn-hero .av::after { content: ""; position: absolute; inset: 0; border: 1.5px solid #ccccd1; border-radius: inherit; }
+  .mn-hero .ca::after { content: ""; position: absolute; inset: 0; border: 1.5px solid #ccccd1; border-radius: inherit; }
   .mn-hero > b { font-size: 21px; font-weight: 700; color: #1a1a1a; }
   .card { width: 100%; background: #fff; border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
   .card .it { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 16px; color: #1a1a1a; flex: 1 0 0; }
@@ -214,7 +214,7 @@
   .prof { padding: 6px 10px; border-radius: 8px; background: #efeff2; font-size: 13px; color: #1a1a1a; }
   .prof b { font-weight: 590; }
   .avw { position: relative; width: 40px; height: 40px; flex: none; }
-  .avw .av { border-radius: 15.556px; }
+  .avw .ca { border-radius: 15.556px; }
   .crown { position: absolute; left: 26px; top: 26px; width: 18px; height: 18px; border-radius: 9px; background: #3e7bfa; border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; }
   .crown img { width: 10px; height: 10px; }
   .card .mg { padding: 12px 0; font-size: 16px; color: #1a1a1a; }
@@ -540,7 +540,16 @@
       <div class="ga"><div class="box" style="left:calc(50% - .43px);top:calc(50% + 1.29px);width:24.397px;height:28.324px;transform:translate(-50%,-50%)"><img src="img/av-minsu.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
       <div class="ga"><div class="box" style="left:calc(50% - .43px);top:calc(50% - 8.72px);width:31.875px;height:56.647px;transform:translate(-50%,-50%)"><img src="img/av-seoyeon.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
     </div>`;
-  document.querySelectorAll("[data-group]").forEach(g => g.innerHTML = GROUP);
+  const FAMILY = `
+    <div class="r">
+      <div class="ga"><div class="box" style="left:50%;top:calc(50% - 12.43px);width:39.198px;height:51.654px;transform:translate(-50%,-50%)"><img src="img/fam-1.png" alt="" style="width:100%;height:148.82%;left:0;top:-36.47%"></div></div>
+      <div class="ga"><div class="box" style="left:-.85px;top:-2.92px;width:25.189px;height:31.087px"><img src="img/fam-2.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+    </div>
+    <div class="r">
+      <div class="ga"><div class="box" style="left:calc(50% - .43px);top:calc(50% + 1.29px);width:24.397px;height:28.324px;transform:translate(-50%,-50%)"><img src="img/fam-3.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+      <div class="ga"><div class="box" style="left:calc(50% + .5px);top:calc(50% - 3.7px);width:23.879px;height:42.437px;transform:translate(-50%,-50%)"><img src="img/fam-4.png" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+    </div>`;
+  document.querySelectorAll("[data-group]").forEach((g, i) => g.innerHTML = i === 1 ? FAMILY : GROUP);   // 2번째 줄 = 우리가족
 
   // 왼쪽 버튼 4개 (Figma: 52px 원, x 10·72·134·196)
   const ACTIONS = [

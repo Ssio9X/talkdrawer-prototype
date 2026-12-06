@@ -24,7 +24,7 @@
 
   // ───────── 채팅방 ─────────
   const AV = { kang: "강팀장님", seo: "서연님", min: "민수님", yoon: "윤차장님" };
-  const avatar = (k, size) => `<div class="av av-${k}" style="--s:${size / 36}"><img src="${IMG}av-${k}.png" alt=""></div>`;
+  const avatar = (k, size) => `<div class="ca ca-${k}" style="--s:${size / 36}"><img src="${IMG}av-${k}.png" alt=""></div>`;
   const tile = ([src, crop, dim]) => `<div class="c-tile">${crop
     ? `<img class="crop" src="${IMG}${src}.png" style="left:${crop[0]}%;top:${crop[1]}%" alt="">`
     : `<img src="${IMG}${src}.png" alt="">`}${dim ? "<i></i>" : ""}</div>`;
