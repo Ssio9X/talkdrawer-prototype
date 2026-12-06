@@ -45,20 +45,20 @@
 
   /* 상태바 (iPhone 18 Pro) */
   /* 잠금 화면 (Figma 839:53002): 처음 시작 화면. 톡클라우드 알림을 누르면 곧 사라지는 8개 팝업 */
-  .lock { position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 30; background: #ddd url(img/lock/lock-a-base.png) 0 0 / 402px 874px no-repeat; transition: opacity .35s, transform .35s; }
+  .lock { position: absolute; left: 0; top: 0; width: 402px; height: 874px; z-index: 30; background: #ddd url(img/lock/lock.png) 0 0 / 402px 874px no-repeat; transition: opacity .35s, transform .35s; }
   .lock.off { opacity: 0; transform: translateY(-60px); pointer-events: none; }
   .lk-date { position: absolute; left: 0; right: 0; top: 76px; text-align: center; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.3px; color: rgba(255,255,255,.92); }
   .lk-noti { position: absolute; left: 14px; top: 516px; width: 374px; height: 67px; border: 0; padding: 0; border-radius: 24px; background: transparent; cursor: pointer; }
   .lk-noti:active { background: rgba(255,255,255,.18); }
-  .lk-msg { top: 590px; height: 72px; }
-  /* A: 맨 위 톡클라우드 알림 카드 — 옆으로 밀면 넘어감(무시), 누르면 열림 */
-  .lk-noti#lockNoti { left: 13px; top: 515px; width: 376px; height: 68px; border-radius: 24px; background: url(img/lock/noti-cloud.png) 0 0 / 376px 68px no-repeat; touch-action: pan-y; will-change: transform; }
-  .lk-noti#lockNoti.back { transition: transform .25s, opacity .25s; }
-  .lk-noti#lockNoti.gone { pointer-events: none; opacity: 0; }
-  /* B 그룹(?ab=B): 경고 없음 — 톡클라우드 알림·채팅방 알림·탭 아래 알림 줄 없이, 날짜 옆 D-1 표시로만 */
-  html.ab-b .lock { background-image: url(img/lock/lock-b.png); }
-  html.ab-b #lockNoti, html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
-  html.ab-b .lk-msg { height: 66px; }
+  /* A: 11:01 잠금 화면 — 톡클라우드 알림 카드(누르면 톡클라우드 창) */
+  .lk-noti#lockNoti { left: 13px; top: 589px; width: 376px; height: 68px; border-radius: 24px; }
+  /* B(?ab=B): 푸시 없이 채팅 목록에서 시작 — 채팅방 알림·탭 아래 알림 줄도 없음 */
+  html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
+  /* B: 처음 한 번 '오른쪽으로 밀기' 신호 (Figma 8100-1) */
+  .swipe-tip { position: absolute; left: 88px; z-index: 5; background: #1c1c1f; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 19px; font-weight: 700; letter-spacing: -.2px; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .25s; }
+  .swipe-tip small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; opacity: .85; }
+  .swipe-tip::before { content: ""; position: absolute; left: 24px; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom: 8px solid #1c1c1f; }
+  .swipe-tip.on { opacity: 1; transform: none; }
   html.ab-b .m-scroll, html.ab-b .m-fast, html.ab-b .m-zone, html.ab-b .m-panel { top: calc(var(--st,62px) + 99.05px); }
   /* 날짜 줄 안의 D-1 배지 (Figma 8111) */
   .m-date .db, .p-date .db { display: inline-block; margin-left: 4px; height: 18px; padding: 0 6px; border-radius: 9px; background: #fd9b39; color: #fff; font-size: 10px; font-weight: 590; line-height: 18px; vertical-align: 1px; }
@@ -517,7 +517,6 @@
 
   <div class="lock" id="lock" aria-label="잠금 화면">
     <button type="button" class="lk-noti" id="lockNoti" aria-label="톡클라우드 알림: 곧 보관이 만료되는 데이터가 있어요."></button>
-    <button type="button" class="lk-noti lk-msg" id="lockMsg" aria-label="Deasign Team 5 강팀장님: 지현님 밤늦게 죄송하지만 10월 21일 UI 화면 내일 출근전까지 다시 보내주실래요?"></button>
   </div>
 
   <div class="home" id="home">
@@ -550,12 +549,12 @@
             <div class="group" data-group></div>
             <div class="text">
               <div class="name"><span>Deasign Team</span><span class="n">5</span></div>
-              <div class="msg cut" title="지현님 밤늦게 죄송하지만 10월 21일 UI 화면 내일 출근전까지 다시 보내주실래요?">지현님 밤늦게 죄송하지만 10월 21일 UI…</div>
+              <div class="msg cut" title="고마워요 지현님! 늦게 연락해서 미안해요">고마워요 지현님! 늦게 연락해서 미안해요</div>
             </div>
           </div>
         </div>
         <div class="meta tall">
-          <div class="time">오후 10:01</div>
+          <div class="time">오후 10:55</div>
         </div>
       </div>
     </div>
@@ -869,6 +868,22 @@
     fg.addEventListener("pointercancel", end);
   });
 
+  // B(?ab=B): 처음 한 번만 '오른쪽으로 밀기' 신호 — 첫 줄이 살짝 밀렸다 돌아오고 말풍선 (Figma 8100-1)
+  if (new URLSearchParams(location.search).get("ab") === "B" && (!location.hash || location.hash === "#home")) {
+    const row = document.querySelector(".row"), list = document.getElementById("list");
+    const tip = document.createElement("div");
+    tip.className = "swipe-tip"; tip.innerHTML = "오른쪽으로 밀어 보세요 →<small>곧 사라질 사진·파일을 확인할 수 있어요</small>";
+    tip.style.top = row.offsetTop + row.offsetHeight + 6 + "px"; list.appendChild(tip);
+    let done = false;
+    const hide = () => { if (done) return; done = true; tip.classList.remove("on"); setTimeout(() => tip.remove(), 300); };
+    setTimeout(() => {
+      if (done) return;
+      tip.classList.add("on");
+      setX(row, 72, true); setTimeout(() => { if (!open) setX(row, 0, true); }, 900);
+    }, 700);
+    row.querySelector(".fg").addEventListener("pointerdown", hide, { once: true });
+  }
+
   // #open: 첫 줄이 밀린 상태(Figma 800:19155)로 시작
   if (location.hash === "#open") { open = document.querySelector(".row"); setX(open, OPEN, false); }
 
@@ -878,10 +893,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=23"></script>
-<script src="files-data.js?v=23"></script>
-<script src="chat-data.js?v=23"></script>
-<script src="nav.js?v=23"></script>
-<script src="media.js?v=23"></script>
+<script src="media-data.js?v=24"></script>
+<script src="files-data.js?v=24"></script>
+<script src="chat-data.js?v=24"></script>
+<script src="nav.js?v=24"></script>
+<script src="media.js?v=24"></script>
 </body>
 </html>
