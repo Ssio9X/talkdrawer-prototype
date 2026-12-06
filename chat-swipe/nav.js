@@ -54,27 +54,12 @@
   }).join("");
 
   // 맨 아래 안내: 누르면 톡서랍 파일 탭의 만료 예정 날짜로
-  $("#chatLog").insertAdjacentHTML("beforeend", `<div class="c-notice"><button id="chatNotice">11월 16일에 파일 3개 보관이 끝나요<i>›</i></button></div>`);
+  $("#chatLog").insertAdjacentHTML("beforeend", `<div class="c-notice"><button id="chatNotice">11월 16일에 사진·파일 4개 보관이 끝나요<i>›</i></button></div>`);
 
   const chat = $("#chat"), log = $("#chatScroll");
 
-  // 곧 만료(11.13~11.16)되는 파일: 배너·안내 줄을 누르면 톡서랍 파일 탭에서 보여 줌
-  const SOON = CHAT.filter(r => !Array.isArray(r) && r.file && r.file[2] >= "~2026. 11. 13." && r.file[2] <= "~2026. 11. 16.")
-    .map(r => [r.file[0], r.file[2].replace(/~2026\. 0?(\d+)\. 0?(\d+)\./, "$1.$2")]);
-  $("#soonN").textContent = SOON.length;
-  const goSoon = () => {
-    window.openMedia(1, "Deasign Team 5");
-    const panel = $("#mFiles");
-    const rows = [...panel.querySelectorAll(".f-row")].filter(r => SOON.some(([n]) => n === r.querySelector("b").textContent));
-    rows.forEach(r => {
-      const exp = SOON.find(([n]) => n === r.querySelector("b").textContent)[1], sp = r.querySelector("span");
-      if (!r.classList.contains("soon")) { r.classList.add("soon"); sp.innerHTML = `${sp.textContent} · <em>${exp} 만료 예정</em>`; }
-      r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash");
-    });
-    // 만료 예정 파일의 첫 날짜 제목부터 보이게
-    let h0 = rows[0]; while (h0 && !h0.classList.contains("p-date")) h0 = h0.previousElementSibling;
-    panel.scrollTop = Math.max(0, h0.offsetTop - 8);
-  };
+  // Figma 3번 화면처럼: 톡클라우드 사진/동영상 탭을 맨 위(2026. 11. 3)부터
+  const goSoon = () => window.openMedia(0, "톡클라우드");
   $("#chatBanner").addEventListener("click", e => {
     if (e.target.closest("#bannerX")) { $("#chatBanner").classList.add("hide"); return; }
     goSoon();

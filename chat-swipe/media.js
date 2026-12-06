@@ -13,15 +13,23 @@
   const INFO_H = 27.628, HEAD_H = 43.361, END_PAD = 42.094;
   let cols = 3;
 
+  // 보관 14일 · 오늘(대화 마지막 날) 2026.11.13 · 3일 안에 끝나면 '만료 예정'
+  const TODAY = new Date(2026, 10, 13);
+  const soonOf = date => {
+    const [y, m, d] = date.split(". ").map(Number), end = new Date(y, m - 1, d + 14), left = Math.round((end - TODAY) / 864e5);
+    return left >= 0 && left <= 3 ? { label: `${end.getMonth() + 1}.${end.getDate()} 만료 예정`, d: left ? `D-${left}` : "오늘 만료" } : null;
+  };
+  const endOf = date => { const [y, m, d] = date.split(". ").map(Number), e = new Date(y, m - 1, d + 14); return `${e.getFullYear()}.${String(e.getMonth() + 1).padStart(2, "0")}.${String(e.getDate()).padStart(2, "0")}`; };
   const groups = MEDIA.map(([date, tiles]) => {
-    const head = document.createElement("div");
-    head.className = "m-date"; head.textContent = date;
+    const head = document.createElement("div"), soon = tiles.some(t => !t[1]) && soonOf(date);
+    head.className = "m-date"; head.dataset.date = date;
+    head.innerHTML = soon ? `${date}<em> · ${soon.label}</em>` : date;
     content.appendChild(head);
     const els = tiles.map(([img, exp, cx, cy]) => {
       const t = document.createElement("div");
       t.className = "m-tile" + (exp ? " exp" : "");
       const crop = cx !== undefined ? ` style="width:166.67%;height:166.67%;left:${cx}%;top:${cy}%"` : ` class="cover"`;
-      t.innerHTML = `<img src="${IMG}${img}.png" alt="" draggable="false"${crop}>` + (exp ? `<i></i><img class="ic" src="${IMG}expired-icon.svg" alt="">` : "");
+      t.innerHTML = `<img src="${IMG}${img}.png" alt="" draggable="false"${crop}>` + (exp ? `<i></i><img class="ic" src="${IMG}expired-icon.svg" alt="">` : soon ? `<b class="sb">${soon.d}</b>` : "");
       content.appendChild(t);
       return t;
     });
@@ -349,7 +357,7 @@
         onScroll(); show();                     // 이동한 날짜를 말풍선으로 잠깐 보여 줌
       } else {                                  // 파일·링크: 그 날짜 제목으로 이동
         const panel = $(tab === 1 ? "#mFiles" : "#mLinks");
-        const head = [...panel.querySelectorAll(".p-date")].find(h => h.textContent === day.dataset.date);
+        const head = [...panel.querySelectorAll(".p-date")].find(h => h.dataset.date === day.dataset.date);
         panel.scrollTop = Math.min(head.offsetTop, panel.scrollHeight - panel.clientHeight);
       }
       cal.classList.add("sheet");
@@ -361,10 +369,11 @@
   // ───────── 파일·링크 탭 ─────────
   const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   $("#mFiles").innerHTML = `<div class="p-info">${FILES.reduce((n, [, fs]) => n + fs.length, 0)}개 / 1.46 GB</div>` +
-    FILES.map(([d, fs]) => `<div class="p-date">${d}</div>` + fs.map(([name, ic, meta, exp]) =>
-      `<div class="f-row${exp ? " exp" : ""}"><div class="f-ic"><img src="${IMG}f-${ic}.svg" alt=""></div><div class="f-txt"><b>${esc(name)}</b><span>${meta}</span></div><div class="f-dl"><img src="${IMG}f-download.svg" alt=""></div></div>`).join("")).join("");
+    FILES.map(([d, fs]) => { const soon = fs.some(f => !f[3]) && soonOf(d);
+      return `<div class="p-date" data-date="${d}">${d}${soon ? `<em> · ${soon.label}</em>` : ""}</div>` + fs.map(([name, ic, meta, exp]) =>
+      `<div class="f-row${exp ? " exp" : soon ? " soon" : ""}"><div class="f-ic"><img src="${IMG}f-${ic}.svg" alt=""></div><div class="f-txt"><b>${esc(name)}</b><span>${meta}${exp ? "" : soon ? ` · <em>${soon.label}</em>` : ` · ${endOf(d)} 만료 예정`}</span></div><div class="f-dl"><img src="${IMG}f-download.svg" alt=""></div></div>`).join(""); }).join("");
   $("#mLinks").innerHTML = `<div class="p-info">${LINKS.length}개</div>` +
-    LINKS.map(([d, title, desc, host, th]) => `<div class="p-date">${d}</div><div class="l-row"><div class="l-card"><div class="l-th"${Array.isArray(th) ? ` style="background:${th[1]}"` : ""}>${Array.isArray(th)
+    LINKS.map(([d, title, desc, host, th]) => `<div class="p-date" data-date="${d}">${d}</div><div class="l-row"><div class="l-card"><div class="l-th"${Array.isArray(th) ? ` style="background:${th[1]}"` : ""}>${Array.isArray(th)
       ? `<img src="${IMG}${th[0]}" width="${th[2]}" height="${th[3]}" alt="">` : `<img class="cover" src="${IMG}${th}" alt="">`}</div><div class="l-body"><b>${esc(title)}</b><span>${esc(desc)}</span><span>${host}</span></div></div></div>`).join("");
   const tabs = [...media.querySelectorAll(".m-tabs div")];
   const setTab = i => {
