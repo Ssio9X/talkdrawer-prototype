@@ -52,7 +52,7 @@
   .lk-noti:active { background: rgba(255,255,255,.18); }
   /* A·B 공통: 11:01 잠금 화면(톡클라우드 알림)을 5초 보여 주고 누르지 않고 넘어감 */
   /* B(?ab=B): 채팅 목록에서 시작 — 채팅방 알림·탭 아래 알림 줄 없음 */
-  html.ab-b #chatBanner, html.ab-b #mSoon { display: none; }
+  html.ab-b #chatBanner { display: none; }
   /* B: 사진 뷰어 (Figma 874:85496) — 10/21 곧 사라지는 사진을 누르면 */
   .scr.viewer { background: #2d2d2d; z-index: 12; visibility: hidden; transition: transform .4s cubic-bezier(.2,.8,.2,1), visibility 0s .4s; }
   .scr.viewer.on { visibility: visible; transition: transform .4s cubic-bezier(.2,.8,.2,1), visibility 0s; }
@@ -70,7 +70,6 @@
   .swipe-tip small { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; opacity: .85; }
   .swipe-tip::before { content: ""; position: absolute; left: 24px; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom: 8px solid #1c1c1f; }
   .swipe-tip.on { opacity: 1; transform: none; }
-  html.ab-b .m-scroll, html.ab-b .m-fast, html.ab-b .m-zone, html.ab-b .m-panel { top: calc(var(--st,62px) + 99.05px); }
   /* 날짜 줄 안의 D-1 배지 (Figma 8111) */
   .m-date .db, .p-date .db { display: inline-block; margin-left: 4px; height: 18px; padding: 0 6px; border-radius: 9px; background: #fd9b39; color: #fff; font-size: 10px; font-weight: 590; line-height: 18px; vertical-align: 1px; }
   /* 캘린더: 곧 사라지는 날 주황 테두리 + D-1, 사라지는 날 주황 점 (Figma 8112) */
@@ -213,7 +212,7 @@
   .gbtn .mdot { position: absolute; left: 26.7px; top: 13.4px; width: 4.2px; height: 4.2px; border-radius: 50%; background: #fd9b39; }
   .burger.has-dot i:nth-child(1) { width: 12px; }
   /* 보관 만료 띠 배너 (Figma 823:21358) */
-  .c-banner { position: absolute; left: 16px; top: calc(var(--st, 62px) + 58px); width: 370px; display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 4px 12px rgba(0,0,0,.08); cursor: pointer; transition: opacity .25s, transform .25s; }
+  .c-banner { position: absolute; left: 16px; top: calc(var(--st, 62px) + 58px); width: 370px; display: flex; align-items: center; gap: 6px; padding: 10px 12px 10px 12px; border-radius: 18px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 4px 12px rgba(0,0,0,.08); cursor: pointer; transition: opacity .25s, transform .25s; }
   .c-banner.hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
   .c-banner .ic { width: 28px; height: 28px; border-radius: 14px; background: rgba(253,155,57,.16); color: #fd9b39; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
   .c-banner .thumbs { position: relative; width: 76px; height: 28px; flex: none; }
@@ -224,7 +223,7 @@
   .c-banner .tx b { font-size: 14px; font-weight: 590; line-height: 18px; color: #1a1a1a; }
   .c-banner .tx span { font-size: 12px; line-height: 15px; color: #8a8a8a; }
   .c-banner .go { font-size: 13px; font-weight: 590; color: #1a1a1a; white-space: nowrap; }
-  .c-banner .x { width: 28px; height: 28px; border: 0; padding: 0; background: none; color: #9e9ea3; font-size: 13px; cursor: pointer; flex: none; }
+  .c-banner .x { height: 28px; border: 0; padding: 0 4px; background: none; color: #9e9ea3; font: 590 13px/16px inherit; font-family: inherit; cursor: pointer; flex: none; }
   .c-input { position: absolute; left: 16px; bottom: calc(24px + var(--sb, 0px)); height: 52px; padding: 8px; display: flex; gap: 8px; align-items: center; border-radius: 26px; background: rgba(237,245,255,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); filter: drop-shadow(0 4px 8px rgba(0,0,0,.08)); }
   .c-input .cb { width: 36px; height: 36px; border-radius: 18px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
   .c-input img { width: 20px; height: 20px; }
@@ -304,7 +303,8 @@
   .k-th img { width: 100%; height: 100%; object-fit: cover; }
   .k-th.file img.f { position: static; width: 24px; height: 24px; object-fit: contain; }
   .k-div { height: 1px; background: #e6e6e6; margin: 4px 0; }
-  .c-banner.m-banner { left: 0; top: calc(var(--st, 62px) + 99.05px); width: 402px; height: 54px; padding: 10px 12px; border-radius: 0; box-shadow: none; background: #fff; z-index: 3; }  /* Figma 839:51985 */
+  .c-banner.m-banner { top: calc(var(--st, 62px) + 110px); height: 54px; z-index: 5; }  /* Figma Chat/ExpiryBanner 16,172 */
+  .media.t-links #mSoon { display: none; }
   .scr.keep.pop { transform: translateY(100%); }
   .scr.keep.pop.on { transform: none; }
   .k-th { position: relative; } .k-stack span { overflow: hidden; } .c-banner .thumbs span { overflow: hidden; }
@@ -414,7 +414,7 @@
   .m-tabs div.on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 116px; height: 1px; margin-left: -58px; background: #121212; }
 
   /* 사진 격자 */
-  .m-scroll { position: absolute; left: 0; top: calc(var(--st, 62px) + 153.05px); width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
+  .m-scroll { position: absolute; left: 0; top: calc(var(--st, 62px) + 99.05px); width: 402px; bottom: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
   .m-scroll::-webkit-scrollbar { display: none; }
   .m-content { position: relative; width: 402px; transform-origin: 0 0; will-change: transform; }
   .m-spacer { position: absolute; left: 0; top: 0; width: 1px; pointer-events: none; }
@@ -429,7 +429,7 @@
   .m-tile .ic { left: 50%; top: 50%; width: var(--ic); height: var(--ic); transform: translate(-50%, -50%); }
 
   /* 빠른 스크롤 (Figma Phi/FastScroll 802:24571) */
-  .m-fast { position: absolute; right: 4px; top: calc(var(--st, 62px) + 153.05px); display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .m-fast { position: absolute; right: 4px; top: calc(var(--st, 62px) + 99.05px); display: flex; align-items: center; gap: 8px; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none; }
   .m-fast.on { opacity: 1; }
   .m-pill { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 510; color: #121212; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
   .m-fast.on { pointer-events: auto; touch-action: none; }  /* 보일 때는 말풍선·막대를 잡고 끌 수 있음 */
@@ -437,11 +437,11 @@
   .m-fast.on .m-thumb::before { content: ""; position: absolute; left: -14px; right: -6px; top: -8px; bottom: -8px; }  /* 막대를 손가락으로 잡기 쉽게 */
   .m-fast.drag .m-pill { transform: scale(1.04); }
   .m-thumb { width: 4px; height: 44px; border-radius: 2px; background: rgba(18,18,18,.4); }
-  .m-zone { position: absolute; right: 0; top: calc(var(--st, 62px) + 153.05px); bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
+  .m-zone { position: absolute; right: 0; top: calc(var(--st, 62px) + 99.05px); bottom: 0; width: 28px; z-index: 3; touch-action: none; cursor: ns-resize; }
 
   /* 캘린더 (Figma 803:21232 · 시트 803:21408) */
   /* 파일·링크 탭 (Figma 818:21882, 818:22542) */
-  .m-panel { position: absolute; left: 0; top: calc(var(--st, 62px) + 153.05px); bottom: 0; width: 402px; overflow-y: auto; overflow-x: hidden; background: #fff; z-index: 2; display: none; scrollbar-width: none; overscroll-behavior: contain; padding-bottom: 110px; }
+  .m-panel { position: absolute; left: 0; top: calc(var(--st, 62px) + 99.05px); bottom: 0; width: 402px; overflow-y: auto; overflow-x: hidden; background: #fff; z-index: 2; display: none; scrollbar-width: none; overscroll-behavior: contain; padding-bottom: 110px; }
   .m-panel::-webkit-scrollbar { display: none; }
   .media.t-files #mFiles, .media.t-links #mLinks { display: block; }
   .media.t-files .m-zone, .media.t-files .m-fast, .media.t-links .m-zone, .media.t-links .m-fast { display: none; }
@@ -632,10 +632,9 @@
       <button class="gbtn glass r" id="chatMenu" aria-label="메뉴"><span class="burger"><i></i><i></i><i></i></span></button>
     </div>
     <div class="c-banner" id="chatBanner" role="button" aria-label="11월 4일까지 사라지는 사진·파일 8개 보기">
-      <span class="thumbs" aria-hidden="true"><span style="left:48px;z-index:1"><img src="img/media/p7.png" alt="" style="position:absolute;width:166.67%;height:166.67%;left:0%;top:0%"></span><span style="left:32px;z-index:2"><img src="img/media/p6.png" alt="" style="position:absolute;width:166.67%;height:166.67%;left:0%;top:0%"></span><span style="left:16px;z-index:3"><img src="img/media/p7.png" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p6.png" alt=""></span></span>
+      <span class="thumbs" aria-hidden="true"><span style="left:48px;z-index:1;background:#f3f3f4"><img class="f" src="img/media/f-pdf.svg" alt="" style="width:11px;height:14px"></span><span style="left:32px;z-index:2;background:#f3f3f4"><img class="f" src="img/media/f-pdf.svg" alt="" style="width:11px;height:14px"></span><span style="left:16px;z-index:3"><img src="img/media/p7.png" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p6.png" alt=""></span></span>
       <div class="tx"><b>11월 4일까지 8개가 사라져요</b></div>
-      <span class="go" id="soonGo">알아보기</span>
-      <button class="x" id="bannerX" aria-label="닫기">✕</button>
+      <button class="x" id="bannerX">닫기</button>
     </div>
     <div class="c-input">
       <span class="cb"><img src="img/chat/in-plus.svg" alt=""></span>
@@ -744,7 +743,7 @@
       </div>
     </div>
     <div class="m-tabs"><div class="on">사진/동영상</div><div>파일</div><div>링크</div></div>
-    <div class="c-banner m-banner" id="mSoon" role="button" aria-label="11월 4일까지 사라지는 사진·파일 8개 알아보기"><span class="thumbs" aria-hidden="true"><span style="left:48px;z-index:1"><img src="img/media/p7.png" alt="" style="position:absolute;width:166.67%;height:166.67%;left:0%;top:0%"></span><span style="left:32px;z-index:2"><img src="img/media/p6.png" alt="" style="position:absolute;width:166.67%;height:166.67%;left:0%;top:0%"></span><span style="left:16px;z-index:3"><img src="img/media/p7.png" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p6.png" alt=""></span></span><div class="tx"><b>11월 4일까지 8개가 사라져요</b></div><span class="go">알아보기</span></div>
+    <div class="c-banner m-banner" id="mSoon" role="button" aria-label="11월 4일까지 사라지는 사진·파일 8개 위치로 이동"><span class="thumbs" aria-hidden="true"><span style="left:48px;z-index:1;background:#f3f3f4"><img class="f" src="img/media/f-pdf.svg" alt="" style="width:11px;height:14px"></span><span style="left:32px;z-index:2;background:#f3f3f4"><img class="f" src="img/media/f-pdf.svg" alt="" style="width:11px;height:14px"></span><span style="left:16px;z-index:3"><img src="img/media/p7.png" alt=""></span><span style="left:0;z-index:4"><img src="img/media/p6.png" alt=""></span></span><div class="tx"><b>11월 4일까지 8개가 사라져요</b></div><button class="x" id="mSoonX">닫기</button></div>
     <div class="m-scroll" id="mScroll">
       <div class="m-content" id="mContent">
         <div class="m-info"><span>83개 / 214.6 MB</span><span>관리</span></div>
@@ -911,10 +910,10 @@
   });
 })();
 </script>
-<script src="media-data.js?v=27"></script>
-<script src="files-data.js?v=27"></script>
-<script src="chat-data.js?v=27"></script>
-<script src="nav.js?v=27"></script>
-<script src="media.js?v=27"></script>
+<script src="media-data.js?v=28"></script>
+<script src="files-data.js?v=28"></script>
+<script src="chat-data.js?v=28"></script>
+<script src="nav.js?v=28"></script>
+<script src="media.js?v=28"></script>
 </body>
 </html>
