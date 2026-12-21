@@ -643,6 +643,43 @@
 .hero.hcmp .hcmp-st{translate:0 0}
 .problem .h2 br.mbr{display:none}
 @media (max-width:860px){.problem .h2 br.mbr{display:inline}}
+
+/* 05 표 섹션 12-22: 다음이 밝은 '파일을 계속 찾는다면' 화면이라 아래 어둡게 번지는 효과 끔 */
+#why{background:#fff!important;padding-bottom:clamp(96px,8vw,200px)!important}
+/* 06 보조_2 (Figma 1206:57762): 판 2560x1440을 화면에 꽉 차게 */
+.find{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#fff;padding:0;--u:max(calc(100vw / 2560),calc(100svh / 1440))}
+.find-bg,.find-e5{position:absolute;left:50%;top:50%;width:calc(var(--u)*2560);height:calc(var(--u)*1440);translate:-50% -50%;pointer-events:none}
+.find-bg{overflow:hidden;background:linear-gradient(157.17deg,#eef4fb 0%,#f4f8ea 71.43%)}
+.find-bg img,.find-e5{position:absolute;max-width:none}
+.find-bg .e0{left:calc(var(--u)*1369);top:calc(var(--u)*-400);width:calc(var(--u)*1300);height:calc(var(--u)*1100)}
+.find-bg .e1{left:calc(var(--u)*(399.4 - 871.2));top:calc(var(--u)*(1343.4 - 721.6));width:calc(var(--u)*1742.4);height:calc(var(--u)*1443.1);rotate:135deg}
+.find-bg .e2{left:calc(var(--u)*969);top:calc(var(--u)*400);width:calc(var(--u)*1100);height:calc(var(--u)*1100)}
+.find-bg .e3{left:calc(var(--u)*(687.5 - 828));top:calc(var(--u)*(-167.8 - 827.5));width:calc(var(--u)*1655.9);height:calc(var(--u)*1655.1);rotate:135deg}
+.find-bg .e4{left:calc(var(--u)*1769);top:calc(var(--u)*800);width:calc(var(--u)*1200);height:calc(var(--u)*1000)}
+.find-e5{width:auto;height:auto;left:calc(50% - var(--u)*1280 + var(--u)*(-199.7 - 618.8));top:calc(50% - var(--u)*720 + var(--u)*(646.3 - 514));translate:none;width:calc(var(--u)*1237.6);height:calc(var(--u)*1028.1);rotate:135deg}
+.find-t{position:relative;margin:0 0 0 calc(var(--u)*-18);text-align:center;font-size:clamp(28px,3.28vw,84px);line-height:1.4;font-weight:700;letter-spacing:-.02em;color:#0a0a0a}
+/* 06 인사이트 슬라이드 (Figma 1206:58146): 흰 카드 800x560, 1c = 카드 1px */
+#insight .ins-stage{width:min(31.25vw,100%);min-width:min(420px,100%)}
+#insight .gcard{min-height:0;aspect-ratio:800/560;border-radius:calc(var(--c)*20);background:#fff;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;container-type:inline-size;--c:calc(100cqw / 800);overflow:hidden}
+#insight .gcard .sl{padding:0;margin:0;--c:calc(100cqw / 800)}
+#insight .sl1,#insight .sl4{border-radius:calc(var(--c)*10)}
+.sl-t{margin:0;font-size:calc(var(--c)*32);line-height:1.4;font-weight:700;letter-spacing:-.02em;color:#191f28}
+.sl-t em,.sl4-c em{font-style:normal;color:#3182f6}
+.sl-s{margin:calc(var(--c)*15) 0 0;font-size:calc(var(--c)*14);line-height:1.45;font-weight:500;color:#545454}
+.sl1 .sl-t,.sl-h{position:absolute;left:calc(var(--c)*40);top:calc(var(--c)*40);width:calc(var(--c)*640)}
+.sl-h{width:calc(var(--c)*399)}
+.sl1-img{position:absolute;left:calc(var(--c)*341);top:calc(var(--c)*239);width:calc(var(--c)*450);height:calc(var(--c)*246);object-fit:cover;max-width:none}
+.sl2-img{position:absolute;left:calc(var(--c)*322);top:calc(var(--c)*130);width:calc(var(--c)*444);height:calc(var(--c)*362);overflow:hidden}
+.sl2-img img{position:absolute;max-width:none;width:100.87%;height:98.62%;left:-.43%;top:2.76%}
+.sl3-img{position:absolute;left:calc(var(--c)*379);top:calc(var(--c)*52);width:calc(var(--c)*373);height:calc(var(--c)*455);object-fit:cover;max-width:none}
+.sl4-row{position:absolute;left:calc(var(--c)*40);top:calc(var(--c)*240);width:calc(var(--c)*720);display:flex;gap:calc(var(--c)*16)}
+.sl4-c{flex:1 0 0;height:calc(var(--c)*260);border-radius:calc(var(--c)*20);background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--c)*24)}
+.sl4-c .ic{position:relative;width:calc(var(--c)*120);height:calc(var(--c)*121.379);border-radius:calc(var(--c)*44.828);overflow:hidden}
+.sl4-c .ic img{position:absolute;max-width:none}
+.sl4-c .i1{left:13.88%;right:13.3%;top:13.3%;bottom:17.16%;width:72.82%;height:69.54%}
+.sl4-c .i2{left:50%;top:50%;width:calc(var(--c)*89.345);height:calc(var(--c)*77.994);translate:-50% -50%}
+.sl4-c .i3{left:17.01%;top:50%;width:65.78%;height:calc(var(--c)*76.499);translate:0 -50%}
+.sl4-c p{margin:0;text-align:center;font-size:calc(var(--c)*20);line-height:1.4;font-weight:700;letter-spacing:-.02em;color:#191f28}
 </style>
 </head>
 <body>
@@ -686,34 +723,109 @@
 
 <section class="why" id="why">
   <div class="wrap">
-    <h2 class="h2 rv">데이터를 잃은뒤, 행동이 바뀌어요.<br><span class="g">톡클라우드를 구독하거나, 다른 곳에 백업해요.</span></h2>
+    <h2 class="h2 rv">톡클라우드를 구독해도,<br>다른 곳에 백업해요.</h2>
     <div class="why-tables">
       <div class="why-t rv">
-        <h3>A. 잃어 본 뒤 구독한 사람</h3>
+        <h3>A. Pull (다른 방법의 매력)</h3>
         <table>
-          <thead><tr><th>참여자</th><th>겪은 일</th><th>그 뒤 행동</th></tr></thead>
+          <thead><tr><th>참여자</th><th>옮기는 곳</th><th>인터뷰</th></tr></thead>
           <tbody>
-            <tr><td>20대 OO아<small>2차 UT</small></td><td>학생회장 때 작년 행사 공지 사진과 자료가 날아가 있었어요.<br>불편했던 정도 2점이에요.</td><td>"그때부터 (톡클라우드) 구독했어요."</td></tr>
-            <tr><td>50대 OO회<small>중장년 인터뷰</small></td><td>업무용 물품 사진이 안 열렸어요.<br>아쉬움 1점(최악)이에요.</td><td>“아들에게 부탁해서 (톡클라우드)<br>구독했고, 지금도 쓰고 있어요.”</td></tr>
-            <tr><td>20대 OO민<small>1차 인터뷰</small></td><td>예전 사진을 다시 저장하려 했는데 만료돼 있었어요.</td><td>“바로 결제했지만,<br>복구되지 않아서 해지했어요.”</td></tr>
+            <tr><td>30대 OO원<small>2차 UT</small></td><td>구글 드라이브<br>앨범과 드라이브를 자동으로 연동해 뒀어요.</td><td>"로컬에 내려받은 다음<br>구글 드라이브에 다시 저장해 놔요."</td></tr>
+            <tr><td>20대 OO은<small>1차 인터뷰</small></td><td>노션 '중요 자료 모음집'</td><td>"중요한 건 따로 다운받아 노션에<br>'중요 자료 모음집'을 만들어 아카이빙해요."</td></tr>
+            <tr><td>20대 OO민<small>1차 인터뷰</small></td><td>메일, 아이클라우드·구글 백업<br>에어드롭이나 외장하드도 써요.</td><td>"드라이브나 MYBOX는 저장하는 플랫폼이라는<br>느낌이 있는데, 카톡은 거기까지 생각이 안 가요."</td></tr>
           </tbody>
         </table>
-        <p class="why-note">Likert Scale - 1이 최악, 7이 좋음.</p>
+        <p class="why-note">Four Forces of Progress - 인터뷰 8명이 지금 방식을 고른 이유를 네 가지 힘으로 나눴어요.</p>
       </div>
       <div class="why-t rv">
-        <h3>B. 잃고 나서 스스로 백업하게 된 사람</h3>
+        <h3>B. Push (불편함)</h3>
         <table>
-          <thead><tr><th>참여자</th><th>그 뒤 행동</th></tr></thead>
+          <thead><tr><th>참여자</th><th>카톡이 불편한 점</th></tr></thead>
           <tbody>
-            <tr><td>20대 OO우<small>3차 UT</small></td><td>"한 번 겪고 나서 '오래되면 못 본다'는 게 무의식에 박혔어요."<br>그 뒤로 중요하다 싶은 건 그때그때 받아 둬요.</td></tr>
-            <tr><td>30대 OO원<small>2차 UT</small></td><td>"톡클라우드가 없으면 오래 보관이 안 된다는 걸 안 뒤로는 따로 백업하고 있어요."<br>앨범과 구글 드라이브를 자동으로 연동해 뒀어요.</td></tr>
-            <tr><td>30대 OO연<small>3차 UT</small></td><td>업무 파일을 한 달에 1~2번 놓친 뒤로 만료에 "되게 좀 강박적"이 됐어요.<br>받는 즉시 다운로드하고, 공유 드라이브도 따로 만들었어요.</td></tr>
+            <tr><td>30대 OO연<small>3차 UT</small></td><td>"모바일에서는 최대한 안 받고 회사 PC로만 내려받아요."<br>폰 용량도 걱정되고, 압축 안 된 큰 파일이 많이 와요.</td></tr>
+            <tr><td>20대 OO민<small>1차 인터뷰</small></td><td>"카톡에 쇼츠가 나와도 유튜브로 보는 것처럼" 카톡은 저장소라는 생각이 안 들어요.<br>노트북·데스크톱에는 카톡을 설치하지 않아요.</td></tr>
+            <tr><td>50대 OO회<small>중장년 인터뷰</small></td><td>갤러리를 가족·비디오 등으로 나눠 쓰고,<br>용량이 많다 싶으면 하나하나 직접 지워요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="why-t rv">
+        <h3>C. Anxiety (불안감)</h3>
+        <table>
+          <thead><tr><th>참여자</th><th>새 방법이 걱정되는 점</th></tr></thead>
+          <tbody>
+            <tr><td>20대 OO형<small>1차 인터뷰</small></td><td>"클라우드는 돈을 내야 하고, 무료는 용량이 적어요. 꺼내 쓰려면 다운로드를 기다려야 하고요."<br>학교 다닐 때는 SD 카드를 들고 다녔어요.</td></tr>
+            <tr><td>50대 OO회<small>중장년 인터뷰</small></td><td>"요즘 해킹도 많으니까요."<br>고객 정보라 쓰고 나면 삭제하고 휴지통 비우기까지 해요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="why-t rv">
+        <h3>D. Habit (습관)</h3>
+        <table>
+          <thead><tr><th>참여자</th><th>지금 하는 방식</th></tr></thead>
+          <tbody>
+            <tr><td>20대 OO우<small>3차 UT</small></td><td>주고받는 파일은 컴퓨터나 폰에 바로 내려받아요.<br>"정리는 따로 안 하고 바탕화면에 모아 둬서 거기서 찾아요."</td></tr>
+            <tr><td>50대 OO석<small>3차 UT</small></td><td>갤러리에 담아 뒀다가 일정 기간이 지나면<br>오래된 사진을 하나하나 직접 지워요.</td></tr>
+            <tr><td>30대 OO연<small>3차 UT</small></td><td>"일단 다 받아 두고, 나중에 '카카오톡 받은 파일'에서<br>개인 업무 폴더로 옮겨 정리해요."</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="why-end why-end2 rv">사용자들은 데이터를 잃어 뒤에 구독하지 않게,<br><b>데이터의 중요성을 알려줘야 해요.</b></p>
   </div>
+</section>
+
+<!-- 채팅방서랍에서 파일을 계속 찾는다면 (Figma 1206:57762) -->
+<section class="find" id="find">
+  <div class="find-bg" aria-hidden="true">
+    <img class="e0" src="img/find-e0.svg" alt=""><img class="e1" src="img/find-e1.svg" alt=""><img class="e2" src="img/find-e2.svg" alt=""><img class="e3" src="img/find-e3.svg" alt=""><img class="e4" src="img/find-e4.svg" alt="">
+  </div>
+  <img class="find-e5" src="img/find-e5.svg" alt="" aria-hidden="true">
+  <h2 class="find-t rv">채팅방서랍에서<br>파일을 계속 찾는다면 도와줘요.</h2>
+</section>
+
+<!-- 3. 인사이트 (Why) -->
+<section id="insight" class="ins2 inspin">
+ <div class="ins-pin">
+  <div class="ins-l">
+    <h2 class="ins-h rv">톡클라우드의<br>필요성을 제안 해요.</h2>
+    <ol class="ins-list rv" id="insList">
+      <li class="on" data-k="01"><button type="button"><b>01</b>이유가 없으면, 알아도 구독하지 않았어요</button></li>
+      <li data-k="02"><button type="button"><b>02</b>구독한 사람들은 분명한 이유가 있었어요</button></li>
+      <li data-k="03"><button type="button"><b>03</b>구독할 이유가 사라지면 해지했어요</button></li>
+    </ol>
+  </div>
+  <div class="ins-r">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="ins-stage">
+      <div class="gcard" id="gcard">
+        <figure class="gq sl sl1 on" data-k="01">
+          <p class="sl-t">더이상 파일 찾기로<br>고생하지 말고,<br><em>톡클라우드 태그 활용하기!</em></p>
+          <img class="sl1-img" src="img/sl-boksim.png" alt="">
+        </figure>
+        <figure class="gq sl sl2" data-k="02">
+          <div class="sl-h"><p class="sl-t">파일을 <em>자동</em>으로<br><em>분류</em>해주는 <em>태그 !</em></p><p class="sl-s">최대 1GB까지 바로 보내는 대용량 파일을<br>언제어디서 확인할수 있게!</p></div>
+          <div class="sl2-img"><img src="img/sl-tag.png" alt="채팅방 서랍 파일 탭: PDF·스프레드시트·프레젠테이션 등 태그로 파일을 나눠 보는 화면"></div>
+        </figure>
+        <figure class="gq sl sl3" data-k="02">
+          <div class="sl-h"><p class="sl-t"><em>중요</em> 표시한<br><em>파일은 따로!</em></p><p class="sl-s">최대 1GB까지 바로 보내는 대용량 파일을<br>언제어디서 확인할수 있게!</p></div>
+          <img class="sl3-img" src="img/sl-star.png" alt="파일 카드 메뉴에서 '중요 표시하기'를 고르는 화면">
+        </figure>
+        <figure class="gq sl sl4" data-k="03">
+          <div class="sl-h"><p class="sl-t">언제 어디서<br>접근하나 <em>톡!</em></p><p class="sl-s">최대 1GB까지 바로 보내는 대용량 파일을<br>언제어디서 확인할수 있게!</p></div>
+          <div class="sl4-row">
+            <div class="sl4-c"><span class="ic"><img class="i1" src="img/sl-ic1.svg" alt=""></span><p>밖에서 <em>데이터를</em><br>보내고!</p></div>
+            <div class="sl4-c"><span class="ic"><img class="i2" src="img/sl-ic2.svg" alt=""></span><p><em>보관</em>은<br><em>안전</em>하게</p></div>
+            <div class="sl4-c"><span class="ic"><img class="i3" src="img/sl-ic3.svg" alt=""></span><p>집 컴퓨터로<br>빠르게 <em>톡!</em></p></div>
+          </div>
+        </figure>
+      </div>
+      <div class="gnav">
+        <button type="button" class="gbtn" id="gPrev" aria-label="이전 화면">&#8592;</button>
+        <span class="gcount" id="gCount">1 / 4</span>
+        <button type="button" class="gbtn" id="gNext" aria-label="다음 화면">&#8594;</button>
+      </div>
+    </div>
+  </div>
+ </div>
 </section>
 
 <section class="ifsec ifpin" id="if">
@@ -794,59 +906,6 @@
   </div>
 </section>
 
-<!-- 3. 인사이트 (Why) -->
-<section id="insight" class="ins2 inspin">
- <div class="ins-pin">
-  <div class="ins-l">
-    <h2 class="ins-h rv">톡클라우드의<br>필요성을 제안 해요.</h2>
-    <ol class="ins-list rv" id="insList">
-      <li class="on" data-k="01"><button type="button"><b>01</b>이유가 없으면, 알아도 구독하지 않았어요</button></li>
-      <li data-k="02"><button type="button"><b>02</b>구독한 사람들은 분명한 이유가 있었어요</button></li>
-      <li data-k="03"><button type="button"><b>03</b>구독할 이유가 사라지면 해지했어요</button></li>
-    </ol>
-  </div>
-  <div class="ins-r">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="ins-stage">
-      <div class="gcard" id="gcard">
-        <figure class="gq on" data-k="01" data-c="이유가 없으면, 알아도 구독하지 않았어요">
-          <blockquote>”안 써도 되니까 이 서비스까지 구독할 필요를 못 느낀 것 같아요.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#9DB8E8">진</span><span><b>30대 OO진</b><small>솔루션 검증 UT · 미구독자</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="01" data-c="이유가 없으면, 알아도 구독하지 않았어요">
-          <blockquote>”잔디도 안 쓰면서 내 카톡 드라이브를 내가 돈 내면서까지 써야 되나, 약간 그런 생각도 했었던 것 같아요.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#C4A9E6">연</span><span><b>30대 OO연</b><small>솔루션 검증 UT · 미구독자</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="01" data-c="이유가 없으면, 알아도 구독하지 않았어요">
-          <blockquote>”저는 이 클라우드에 굳이 돈을 쓰는 사람이 아니다 보니까… 무료로 저장돼요라고 써 있길래, 그래 저장만 하자.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#9ED3B5">우</span><span><b>20대 OO우</b><small>솔루션 검증 UT · 미구독자</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="02" data-c="구독한 사람들은 분명한 이유가 있었어요">
-          <blockquote>”저 같은 경우는 필요하니까 돈을 지불해서도 쓰겠죠.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#F2C37B">회</span><span><b>50대 OO회</b><small>중장년 인터뷰 · 구독자</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="02" data-c="구독한 사람들은 분명한 이유가 있었어요">
-          <blockquote>”잃어버리기 싫어서 톡 클라우드를… 2차적인 보관 장소로 쓴 것 같아요.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#F4A7C6">6</span><span><b>인터뷰 6 참여자</b><small>청년층 인터뷰 · 구독자</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="03" data-c="구독할 이유가 사라지면 해지했어요">
-          <blockquote>”예전에 있던 사진을 다시 살리는 게 아니라 지금부터 해당이 되는 거여서, 안 써야겠다 하고 구독 바로 취소했었거든요.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#F0A58F">민</span><span><b>OO민</b><small>청년층 인터뷰 · 해지</small></span></figcaption>
-        </figure>
-        <figure class="gq" data-k="03" data-c="구독할 이유가 사라지면 해지했어요">
-          <blockquote>”직장생활이 멈춰지면 해지해야죠.”</blockquote>
-          <figcaption><span class="gq-av" style="background:#F2C37B">회</span><span><b>50대 OO회</b><small>중장년 인터뷰 · 구독자</small></span></figcaption>
-        </figure>
-      </div>
-      <div class="gnav">
-        <button type="button" class="gbtn" id="gPrev" aria-label="이전 발화">&#8592;</button>
-        <span class="gcount" id="gCount">1 / 7</span>
-        <button type="button" class="gbtn" id="gNext" aria-label="다음 발화">&#8594;</button>
-      </div>
-    </div>
-  </div>
- </div>
-</section>
 
 <section class="what what2" id="what">
   <div class="wrap">
