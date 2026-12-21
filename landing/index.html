@@ -645,7 +645,7 @@
 @media (max-width:860px){.problem .h2 br.mbr{display:inline}}
 
 /* 05 표 섹션 12-22: 다음이 밝은 '파일을 계속 찾는다면' 화면이라 아래 어둡게 번지는 효과 끔 */
-#why{background:#fff!important;padding-bottom:clamp(96px,8vw,200px)!important}
+#why{background:#fff!important;padding-bottom:clamp(200px,16vw,400px)!important}
 /* 06 보조_2 (Figma 1206:57762): 판 2560x1440을 화면에 꽉 차게 */
 .find{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#fff;padding:0;--u:max(calc(100vw / 2560),calc(100svh / 1440))}
 .find-bg,.find-e5{position:absolute;left:50%;top:50%;width:calc(var(--u)*2560);height:calc(var(--u)*1440);translate:-50% -50%;pointer-events:none}
@@ -730,6 +730,8 @@
   .sol{padding:0}
   .sol-st{position:relative;left:auto;top:auto;translate:none;width:100%;height:auto;aspect-ratio:2560/1440;opacity:1;transform:none;--s:calc(100vw / 2560)}
 }
+.ifpin .sc-a .h2{position:relative;top:-50px}
+@media (max-width:860px){.ifpin .sc-a .h2{top:0}}
 </style>
 </head>
 <body>
@@ -763,7 +765,7 @@
     <div class="if-stage">
       <div class="sc sc-a">
         <div class="if-in">
-          <h2 class="h2">카톡 업무 데이터는 <span class="g">다시 받을때<br>팀장에게 한 소리 듣고,</span> 본부장님에게 비비는 수밖에...</h2>
+          <h2 class="h2">카톡 업무 데이터 <span class="g">다시 받을때<br>팀장에게 한 소리 듣고,</span> 본부장님에게 비비는 수밖에...</h2>
           <div class="if-row">
             <div class="if-col">
               <div class="if-l fc"><b>Q. 파일을 못 보게 됐을 때 어떻게 처리하셨나요?</b>"어쨌든 누군가의 컴퓨터에는<br>저장되어 있을 테니" 다시 요청했어요.<small>30대 OO연</small></div>
