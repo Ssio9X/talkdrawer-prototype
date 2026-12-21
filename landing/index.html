@@ -286,7 +286,7 @@
 
 /* 4 만약 = Fruitful How it works식 고정 화면 전환 */
 .ifsec.ifpin{padding:0;text-align:left}
-.if-track{position:relative;height:300vh}
+.if-track{position:relative;height:200vh}
 .if-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .ifpin .sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 max(24px,calc((100vw - min(var(--wrap),100vw - 48px)) / 2));opacity:var(--o,0);transform:translateY(calc(var(--y,0) * 1px)) scale(var(--s,1));filter:blur(calc(var(--b,0) * 1px));will-change:opacity,transform;pointer-events:none}
 .ifpin .sc1 .h2{margin:0;max-width:none;text-align:center;font-size:clamp(30px,4.2vw,60px);line-height:1.3;letter-spacing:-.04em}
@@ -777,29 +777,6 @@
           </div>
         </div>
       </div>
-      <div class="sc sc-b">
-        <div class="if-in">
-          <h2 class="h2">가족사진은 중요<span class="g">하지만</span><br>저장하고 있지 않아요.</h2>
-          <div class="if-row">
-            <div class="if-col">
-              <div class="if-l fc"><b>Q. 지금 구독하고 있지 않다면 구독하실 건가요?</b>"가족 사진은 누군가 보낸 거고 그 사람이 갖고 있으니까, 만료돼도 상관없어요."<small>20대 OO아</small></div>
-              <ul class="if-ev">
-                <li>"가족이라면 쓸 것 같아요. 가족사진 놓친 게 있는데 이런 게 좀 아쉽죠."<small>30대 OO연</small></li>
-                <li>"엄마나 아빠 사진 되게 많이 올리시거든요. … 놓치는 상황이 좀 불안해요."<small>30대 OO연</small></li>
-                <li>엄마는 할머니께 그 사진을 전달하고 싶어했지만, 휴대폰에 남아 있지 않았어요.<small>30대 OO원</small></li>
-              </ul>
-            </div>
-            <div class="if-idx">
-              <span class="k">같은 사람에게 물었을 때</span>
-              <div class="cmp">
-                <div><small>업무 단톡방이라면</small><b>구독 의향 1점</b><em>"일하는 데까지 돈 써야 하나?"</em></div>
-                <div class="on"><small>가족 단톡방이라면</small><b>"가족이라면 쓸 것 같아요."</b><em>부모님·강아지 사진을 놓친 게 아쉽다고 했어요.</em></div>
-              </div>
-              <p class="sub">30대 OO연 · 3차 솔루션 검증 UT · 구독 의향 1이 가장 낮음</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1133,7 +1110,7 @@ document.documentElement.classList.add('js');
     const win=(p,a,b,c,d)=>p<b?ss((p-a)/(b-a)):p<c?1:1-ss((p-c)/(d-c));
     let tick=false;
     const upd=()=>{tick=false;const r=tr.getBoundingClientRect();const span=tr.offsetHeight-innerHeight;const p=cl(-r.top/span);
-      const W=[[-1,0,.44,.54],[.46,.56,2,3]];
+      const W=[[-1,0,2,3]];
       sc.forEach((el,k)=>{const [a,b,c,d]=W[k];const o=win(p,a,b,c,d);const out=p>c?ss((p-c)/(d-c)):0;const inn=p<b?1-ss((p-a)/(b-a)):0;
         el.style.setProperty('--o',o.toFixed(3));el.style.setProperty('--y',(inn*60-out*80).toFixed(1));el.style.setProperty('--s',(1-out*.06+inn*.04).toFixed(3));el.style.setProperty('--b',((inn+out)*10).toFixed(1));
         const t0=k?.56:.02,q1=ss((p-t0)/.12),q2=ss((p-t0-.06)/.12);
