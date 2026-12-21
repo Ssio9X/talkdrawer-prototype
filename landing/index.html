@@ -697,6 +697,34 @@
 }
 .fade-dk{height:var(--fade,360px);background:linear-gradient(to bottom,#fff 0%,#f2f2f2 20%,#c9c9c9 45%,#6b6b6b 72%,#141414 100%)}
 .fade-dk.up{transform:scaleY(-1);margin-top:-2px;position:relative}
+
+/* solution (insight exit) */
+.ins2.inspin{height:calc(100vh + var(--n,7) * 55vh + 170vh)}
+.js .ins-l{transform:translateX(calc((var(--ip,0) - 1) * 100%)) translateY(calc(var(--so,0) * 100%))}
+.sol{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:var(--sf,0);pointer-events:none;--u:max(calc(100vw / 2560),calc(100svh / 1440));--s:min(calc(100vw / 2560),calc(100svh / 1440))}
+.sol.on{pointer-events:auto}
+.sol .find-bg{z-index:0}
+.sol-st{position:absolute;left:50%;top:50%;width:calc(var(--s)*2560);height:calc(var(--s)*1440);translate:-50% -50%;opacity:var(--sc,0);transform:translateY(calc((1 - var(--sc,0)) * var(--s) * 80))}
+.sol-t{position:absolute;left:0;right:0;top:calc(var(--s)*160);margin:0;text-align:center;font-family:-apple-system,"SF Pro Display","SF Pro",system-ui,sans-serif;font-weight:700;font-size:calc(var(--s)*84);line-height:1.4;letter-spacing:-.02em;color:#0a0a0a}
+.sol-win{position:absolute;left:calc(var(--s)*663);top:calc(var(--s)*389);width:calc(var(--s)*1239);height:calc(var(--s)*865);border-radius:calc(var(--s)*10);overflow:hidden;background:#fff;box-shadow:0 calc(var(--s)*20) calc(var(--s)*60) rgba(60,90,130,.18)}
+.sol-win>img{display:block;width:100%;height:100%}
+.sol-hot{all:unset;position:absolute;left:calc(var(--s)*933);top:calc(var(--s)*745);width:calc(var(--s)*276);height:calc(var(--s)*98);border-radius:calc(var(--s)*49);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.sol-hot:hover{transform:translateY(calc(var(--s)*-3));box-shadow:0 calc(var(--s)*10) calc(var(--s)*24) rgba(0,0,0,.12)}
+.sol-hot:focus-visible{outline:2px solid #3182f6;outline-offset:3px}
+.sol-dim{position:absolute;left:0;right:0;top:calc(var(--s)*36);bottom:0;background:#00000066;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
+.sol-pn{position:absolute;left:calc(var(--s)*219);top:calc(var(--s)*73);width:calc(var(--s)*800);bottom:0;border-radius:calc(var(--s)*16) calc(var(--s)*16) 0 0;background:#fff;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;visibility:hidden;transform:translateY(calc(var(--s)*60));transition:opacity .4s,visibility .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sol-pn::-webkit-scrollbar{display:none}
+.sol-pn img{display:block;width:100%;height:auto}
+.sol-win.open .sol-dim,.sol-win.open .sol-pn{opacity:1;visibility:visible}
+.sol-win.open .sol-pn{transform:none}
+@media (max-width:860px),(prefers-reduced-motion: reduce){
+  .js .ins-l{transform:none}
+}
+@media (max-width:860px){
+  .ins2.inspin{height:auto}
+  .sol{position:relative;inset:auto;opacity:1;pointer-events:auto;height:auto;aspect-ratio:2560/1440;--u:calc(100vw / 2560);--s:calc(100vw / 2560)}
+  .sol-st{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -894,6 +922,22 @@
       </div>
     </div>
   </div>
+  <div class="sol" id="sol">
+    <div class="find-bg" aria-hidden="true">
+      <img class="e0" src="img/sol-e0.svg" alt=""><img class="e1" src="img/sol-e1.svg" alt=""><img class="e2" src="img/sol-e2.svg" alt=""><img class="e3" src="img/sol-e3.svg" alt=""><img class="e4" src="img/sol-e4.svg" alt="">
+    </div>
+    <div class="sol-st">
+      <h2 class="sol-t">Solution</h2>
+      <div class="sol-win" id="solWin">
+        <img src="img/sol-window.png" alt="채팅방 서랍 파일 탭. 오른쪽 아래에 '파일을 못찾겠다면? 톡클라우드로!' 안내가 떠 있는 화면">
+        <button type="button" class="sol-hot" id="solHot" aria-label="파일을 못찾겠다면? 톡클라우드로! 안내 열기" aria-controls="solPn" aria-expanded="false"></button>
+        <div class="sol-dim" id="solDim" aria-hidden="true"></div>
+        <div class="sol-pn" id="solPn" role="dialog" aria-label="톡클라우드 소개" tabindex="-1">
+          <img src="img/sol-panel.png" alt="톡클라우드 소개: 더이상 파일 찾기로 고생하지 말고 톡클라우드 태그 활용하기, 파일을 자동으로 분류해주는 태그, 중요 표시한 파일은 따로, 저장공간은 자동관리, 안전하고 간편한 톡클라우드, 언제 어디서 접근하나 톡, 50GB로 시작하기">
+        </div>
+      </div>
+    </div>
+  </div>
  </div>
 </section>
 
@@ -1027,7 +1071,12 @@ document.documentElement.classList.add('js');
   const sec=document.getElementById('insight');let tick=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ss=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
-  const upd=()=>{tick=false;if(reduce){sec.style.setProperty('--ip',1);sec.style.setProperty('--iq',1);return}const r=sec.getBoundingClientRect();const raw=(innerHeight-r.top)/(innerHeight*.85);const p=ss(raw);const q=ss((raw-.45)/.5);sec.style.setProperty('--ip',p.toFixed(3));sec.style.setProperty('--iq',q.toFixed(3));};
+  const sol=document.getElementById('sol'),win=document.getElementById('solWin'),hot=document.getElementById('solHot'),pn=document.getElementById('solPn');
+  const setOpen=o=>{win.classList.toggle('open',o);hot.setAttribute('aria-expanded',o);if(o){pn.scrollTop=0;pn.focus({preventScroll:true})}};
+  hot.addEventListener('click',()=>setOpen(true));document.getElementById('solDim').addEventListener('click',()=>setOpen(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&win.classList.contains('open')){setOpen(false);hot.focus({preventScroll:true})}});
+  const solUpd=()=>{if(!matchMedia('(min-width:861px)').matches){sec.style.setProperty('--so',0);sol.classList.add('on');return}const n=+getComputedStyle(sec).getPropertyValue('--n')||4;const cs=n*.55*innerHeight;const x=(-sec.getBoundingClientRect().top-cs)/(innerHeight*.6);const so=ss(x),sf=ss(x*1.6),sc=ss((x-.55)/.45);sec.style.setProperty('--so',so.toFixed(3));sol.style.setProperty('--sf',sf.toFixed(3));sol.style.setProperty('--sc',sc.toFixed(3));sol.classList.toggle('on',sc>.5);if(sc<.5&&win.classList.contains('open'))setOpen(false)};
+  const upd=()=>{tick=false;solUpd();if(reduce){sec.style.setProperty('--ip',1);sec.style.setProperty('--iq',1);return}const r=sec.getBoundingClientRect();const raw=(innerHeight-r.top)/(innerHeight*.85);const p=ss(raw);const q=ss((raw-.45)/.5);sec.style.setProperty('--ip',p.toFixed(3));sec.style.setProperty('--iq',q.toFixed(3));};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   addEventListener('resize',upd);upd();
 }
@@ -1066,11 +1115,11 @@ document.documentElement.classList.add('js');
   const show=i=>{k=(i+qs.length)%qs.length;qs.forEach((q,j)=>q.classList.toggle('on',j===k));const q=qs[k];lis.forEach(li=>li.classList.toggle('on',li.dataset.k===q.dataset.k));cnt.textContent=(k+1)+' / '+qs.length;};
   const sec=document.getElementById('insight');sec.style.setProperty('--n',qs.length);
   const pinned=()=>matchMedia('(min-width:861px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const go=i=>{i=Math.max(0,Math.min(qs.length-1,i));if(!pinned()){show(i);return}const span=sec.offsetHeight-innerHeight;const top=sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+span*(i+.5)/qs.length,behavior:'smooth'});};
+  const go=i=>{i=Math.max(0,Math.min(qs.length-1,i));if(!pinned()){show(i);return}const span=qs.length*.55*innerHeight;const top=sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+span*(i+.5)/qs.length,behavior:'smooth'});};
   document.getElementById('gPrev').addEventListener('click',()=>go(k-1));
   document.getElementById('gNext').addEventListener('click',()=>go(k+1));
   lis.forEach(li=>li.querySelector('button').addEventListener('click',()=>go(qs.findIndex(q=>q.dataset.k===li.dataset.k))));
-  let t2=false;const onS=()=>{t2=false;if(!pinned())return;const r=sec.getBoundingClientRect();const span=sec.offsetHeight-innerHeight;const p=Math.min(.9999,Math.max(0,-r.top/span));const i=Math.floor(p*qs.length);if(i!==k)show(i);};
+  let t2=false;const onS=()=>{t2=false;if(!pinned())return;const r=sec.getBoundingClientRect();const span=qs.length*.55*innerHeight;const p=Math.min(.9999,Math.max(0,-r.top/span));const i=Math.floor(p*qs.length);if(i!==k)show(i);};
   addEventListener('scroll',()=>{if(!t2){t2=true;requestAnimationFrame(onS)}},{passive:true});addEventListener('resize',onS);onS();
   const gc=document.getElementById('gcard');let sx=null;
   gc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
