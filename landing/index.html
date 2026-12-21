@@ -739,7 +739,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 0C4.9 0 0 3.9 0 8.6c0 3 2 5.7 5 7.2l-1.2 4.2 4.8-3.2c.8.1 1.6.2 2.4.2 6.1 0 11-3.9 11-8.6S17.1 0 11 0z" fill="#0A0A0A"/></svg>톡서랍 경험 개선</a>
-  <nav><a href="#problem">문제</a><a href="#analysis">분석</a><a href="#why">인사이트</a><a href="#what">솔루션</a><a href="#end">검증</a></nav>
+  <nav><a href="#problem">문제</a><a href="#why">인사이트</a><a href="#insight">솔루션</a></nav>
   <a class="pill" href="solution/">솔루션 자세히 보기</a>
 </div></header>
 
@@ -926,106 +926,6 @@
   </div>
  </div>
 </section>
-
-
-<section class="ana" id="analysis">
-  <div class="wrap">
-    <h2 class="h2 rv">그런데 왜 저장을 안할까요?<br>세대별 보관 방법을 살펴봤어요.</h2>
-    <p class="ana-how rv">20~30대 인터뷰 12명, 중장년 인터뷰 2명에게<br>"받은 사진을 어떻게 보관하세요?" 를 물었을때,<br>젊은 층과 부모 세대 답을 나눠 봤어요.</p>
-    <div class="ana-grid">
-      <article class="ana-card rv">
-        <span class="ana-k">젊은 층 (20~30대)</span>
-        <h3>가족에게 받은 사진을<br>내 폰에 따로 저장하지 않아요.</h3>
-        <p>단톡방에 올라온 사진을 갤러리나 다른 클라우드로 옮기지 않고, 대화방에 그대로 둬요. 필요하면 "보낸 사람에게 다시 달라고 하면 된다"고 생각해요.</p>
-        <ul class="ana-q ana-q2">
-          <li>"다시 달라하면 돼서."<small>30대 OO진</small></li>
-          <li>"가족 사진은 누군가 보낸 거고<br>그 사람이 갖고 있으니까, 만료돼도 상관없어요."<small>20대 OO아</small></li>
-        </ul>
-      </article>
-      <article class="ana-card rv">
-        <span class="ana-k">부모 세대 (50대)</span>
-        <h3>사진을 보낸 부모님 폰에도<br>원본이 남아 있지 않을 수 있어요.</h3>
-        <p>가족 단톡방에 사진을 올리는 쪽은 주로 부모님이에요. 그런데 부모 세대는 휴대폰의 사진과 파일을 일정 시간이 지나면 지운대요.</p>
-        <ul class="ana-q ana-q2">
-          <li>"적정한 시간이 지나면 삭제를 하고 있어요."<small>50대 OO회</small></li>
-          <li>"자세히는 모르겠지만 상대편에서 보내는<br>사진은 일정 기간이 지나면 클릭이 안되더라고요."<small>50대 OO회</small></li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="what what2" id="what">
-  <div class="wrap">
-    <h2 class="h2 rv">갤러리에 들어올 때,<br>곧 사라질 우리 가족의 추억을 보여줘요.</h2>
-  </div>
-</section>
-
-<!-- 6. How (Square 구조: 큰 제목 + 왼쪽 번호 목록 + 오른쪽 휴대폰 하나) -->
-<section class="how2 how3" id="how">
-  <div class="wrap">
-        <div class="how-grid">
-      <div class="how-l">
-        <h2 class="big rv">중요한 가족사진이<br>사라지기 전에 먼저 보여줘요.</h2>
-        <p class="how-lead rv">사진을 보러 온 순간에 먼저 알리고, 목록 위에 날짜를 남겨요. 사진마다 누가 보낸 사진인지와 계속 보관하는 선택지를 보여 줘요.</p>
-        <ol class="hlist rv" id="howList">
-          <li class="on"><button type="button" data-i="0"><span class="num">1</span><span class="t"><b>사진을 찾으러 들어왔을 때 먼저 알려요</b></span></button></li>
-          <li><button type="button" data-i="1"><span class="num">2</span><span class="t"><b>배너로 사진과 날짜를 알려줘요.</b></span></button></li>
-          <li><button type="button" data-i="2"><span class="num">3</span><span class="t"><b>누가 보낸 어떤 사진인지 알아볼 수 있게</b></span></button></li>
-          <li><button type="button" data-i="3"><span class="num">4</span><span class="t"><b>톡클라우드의 기능을 오해하지 않게</b></span></button></li>
-        </ol>
-      </div>
-      <div class="hstage rv">
-        <div class="hdev"><div class="dev"><span class="dbtn a"></span><span class="dbtn v1"></span><span class="dbtn v2"></span><span class="dbtn p"></span><div class="dev-in">
-        <div class="hphone">
-          <figure class="phone on flow" id="flow" data-s="0" aria-label="가족 단톡방 → 메뉴 → 사진/동영상으로 들어가면 곧 만료될 사진 6장을 알려 주는 화면 흐름">
-            <div class="fl-scr fl-chat"><img src="img/flow-chat.jpg" alt=""><button type="button" class="fl-hit h-menu" aria-label="메뉴 열기"></button></div>
-            <div class="fl-shade s1"></div>
-            <div class="fl-scr fl-menu"><img src="img/flow-menu.jpg" alt=""><button type="button" class="fl-hit h-photo" aria-label="사진/동영상 열기"></button></div>
-            <div class="fl-scr fl-gal"><img src="img/flow-gallery.jpg" alt=""><span class="fl-banner"></span></div>
-            <div class="fl-dim"></div>
-            <div class="fl-sheet" role="dialog" aria-label="보관기간 만료 안내">
-              <img class="fl-ryan" src="img/flow-ryan.png" alt="">
-              <p class="fl-t">곧 우리가족 톡방의<br><em>사진 6장</em> 보관기간 만료돼요</p>
-              <p class="fl-d">보관 기간이 지나면 다시 열 수 없어요</p>
-              <button type="button" class="fl-cta">확인해보기</button>
-              <button type="button" class="fl-later">닫기</button>
-            </div>
-            <span class="fl-tap" aria-hidden="true"></span>
-          </figure>
-          <figure class="phone st st2" aria-label="사진 목록 위 배너가 떠올라 보관기간 만료 날짜를 알려 주는 화면"><img src="img/step2-gallery.jpg" alt=""></figure>
-          <figure class="phone st st3" aria-label="아빠가 보낸 사진 보기 화면: 보관기간이 끝나면 구독해도 복구할 수 없다는 안내와 구독으로 보관하기 버튼"><img src="img/step3-viewer.jpg" alt=""></figure>
-          <figure class="phone st st4" aria-label="톡클라우드 화면을 내려 본 뒤 요금제 선택 시트가 올라오는 화면">
-            <div class="tc-body"><img src="img/tc-body.jpg" alt=""></div>
-            <img class="tc-top" src="img/tc-top.jpg" alt="">
-            <img class="tc-bar" src="img/tc-bar.jpg" alt="">
-            <div class="tc-dim"></div>
-            <img class="tc-sheet" src="img/tc-sheet.png" alt="">
-          </figure>
-          <img class="st2-float" src="img/step2-banner.png" alt="" aria-hidden="true">
-        </div></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. 해결된 모습 -->
-<section class="end2 end3" id="end">
-  <svg class="rib" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="ribA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7e2f9"/><stop offset=".55" stop-color="#efffb0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-      <linearGradient id="ribB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efffb0"/><stop offset=".6" stop-color="#c7e2f9"/><stop offset="1" stop-color="#efffb0"/></linearGradient>
-    </defs>
-    <path d="M-120 600 C 40 260 360 220 420 520 C 460 720 330 820 300 900" stroke="url(#ribA)"/>
-    <path d="M1160 -60 C 1200 200 1460 340 1300 540 C 1180 690 920 600 780 900" stroke="url(#ribB)"/>
-  </svg>
-  <div class="wrap">
-    <h2 class="rv">이제는 잃고 나서가 아니라,<br>잃기 전에.</h2>
-    <a class="pill wpill rv" href="solution/">솔루션 자세히 보기</a>
-  </div>
-</section>
-
 
 <footer><div class="wrap"><span>Iterative Problem Solving · 톡서랍 경험 개선 제안 (학교 과제)</span><span>인터뷰 참여자 이름은 가렸어요.</span></div></footer>
 
