@@ -509,7 +509,7 @@
 /* 문제: 스크롤 잠금 없앰 · 제목과 말풍선 간격 줄임 */
 .problem .pb-track{height:auto}
 .problem .pb-stage{position:static;height:auto;display:block;padding:120px 0 110px}
-.chat2{margin-top:8px}
+.chat2{margin-top:clamp(64px,6vw,140px)}
 @media (max-width:860px){.problem .pb-stage{padding:110px 0 80px}.chat2{margin-top:28px}}
 
 /* 제목 크기: 피그마(2560 폭) 크기를 화면 폭에 비례해 그대로 적용 · 84 → 3.28vw (1440에서 47px) */
