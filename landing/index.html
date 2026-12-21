@@ -687,6 +687,13 @@
 #why .why-t td:first-child{width:auto;white-space:nowrap}
 #why .wrap{max-width:min(87.5vw,2240px)}
 #why .why-t td{white-space:normal}
+/* 정렬: 참여자 칸 폭 통일, 같은 줄 표는 높이 맞춤, 설명 줄은 높이에 안 넣음 */
+#why .why-tables{align-items:stretch}
+#why .why-t{display:flex;flex-direction:column;position:relative}
+#why .why-t table{flex:1;table-layout:fixed}
+#why .why-t th:first-child,#why .why-t td:first-child{width:8.2em}
+#why .why-t tbody tr:last-child td{height:100%}
+#why .why-note{position:absolute;left:0;top:100%;margin-top:10px}
 }
 .fade-dk{height:var(--fade,360px);background:linear-gradient(to bottom,#fff 0%,#f2f2f2 20%,#c9c9c9 45%,#6b6b6b 72%,#141414 100%)}
 .fade-dk.up{transform:scaleY(-1);margin-top:-2px;position:relative}
@@ -798,7 +805,6 @@
             <tr><td>20대 OO민<small>1차 인터뷰</small></td><td>메일, 아이클라우드·구글 백업<br>에어드롭이나 외장하드도 써요.</td><td>"드라이브나 MYBOX는 저장하는 플랫폼이라는<br>느낌이 있는데, 카톡은 거기까지 생각이 안 가요."</td></tr>
           </tbody>
         </table>
-        <p class="why-note">Four Forces of Progress - 인터뷰 8명이 지금 방식을 고른 이유를 네 가지 힘으로 나눴어요.</p>
       </div>
       <div class="why-t rv">
         <h3>B. Push (불편함)</h3>
