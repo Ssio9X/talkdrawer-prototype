@@ -619,44 +619,52 @@
 /* 솔루션 제목 → How: 스크롤하면 제목이 뒤로 빠지고, How 글은 페이드 인 */
 #what .h2{will-change:transform,opacity,filter;transform-origin:50% 50%}
 #how .how-l>*{will-change:opacity,transform}
+
+/* 히어로 12-22: Figma 1205:51099 (2560x1440 판 위 좌표 그대로, 1u = 판 1px) */
+.hero.hcmp{padding:0;display:block;min-height:100vh;min-height:100svh}
+@media (max-width:860px){.hero.hcmp{min-height:0;padding:76px 0 48px}}
+.hcmp-st{position:relative;width:100%;aspect-ratio:2560/1440;container-type:inline-size}
+.hcmp-st>*{position:absolute}
+.hcmp-st{--u:calc(100cqw / 2560)}
+.hcmp-t{left:calc(var(--u)*130);top:calc(var(--u)*180);margin:0;font-size:calc(var(--u)*72);line-height:1.4;font-weight:700;letter-spacing:-.045em;color:#0a0a0a;white-space:nowrap}
+.hcmp-t .b{color:#3182f6}
+.hcmp-lb{display:flex;align-items:center;justify-content:center;height:calc(var(--u)*55);padding:0 calc(var(--u)*32);border:1px solid #000;border-radius:calc(var(--u)*66);background:#fff;font-size:calc(var(--u)*24);line-height:1.22;font-weight:700;letter-spacing:-.045em;color:#0a0a0a;white-space:nowrap}
+.hcmp-lb.l1{left:calc(var(--u)*454);top:calc(var(--u)*607);width:calc(var(--u)*264)}
+.hcmp-lb.l2{left:calc(var(--u)*1747);top:calc(var(--u)*336);width:calc(var(--u)*156)}
+.hcmp-bf{left:calc(var(--u)*122);top:calc(var(--u)*684);width:calc(var(--u)*928);height:calc(var(--u)*610);border-radius:calc(var(--u)*10);overflow:hidden;background:#fff;box-shadow:0 0 calc(var(--u)*24) rgba(0,0,0,.32)}
+.hcmp-bf .im{position:absolute;inset:0;overflow:hidden}
+.hcmp-bf .im img{position:absolute;max-width:none;width:117.24%;height:163.08%;left:.05%;top:.01%}
+.hcmp-bf .im::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
+.hcmp-bf .cut{position:absolute;left:calc(var(--u)*349);top:calc(var(--u)*110);width:calc(var(--u)*418);height:calc(var(--u)*64);overflow:hidden}
+.hcmp-bf .cut img{position:absolute;max-width:none;width:260.29%;height:1554.35%;left:-83.37%;top:-171.77%}
+.hcmp-bf .ring{position:absolute;left:calc(var(--u)*346);top:calc(var(--u)*107);width:calc(var(--u)*421);height:calc(var(--u)*66);border:calc(var(--u)*8) solid #fe0;border-radius:calc(var(--u)*12)}
+.hcmp-af{left:calc(var(--u)*1206);top:calc(var(--u)*415);width:calc(var(--u)*1239);height:calc(var(--u)*877);max-width:none;border-radius:calc(var(--u)*10);box-shadow:0 0 calc(var(--u)*24) rgba(0,0,0,.32)}
+.hcmp-ar{left:calc(var(--u)*666);top:calc(var(--u)*856);width:calc(var(--u)*1441);height:calc(var(--u)*391.094);max-width:none;pointer-events:none}
+.hero.hcmp .hcmp-st{translate:0 0}
 </style>
 </head>
 <body>
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 0C4.9 0 0 3.9 0 8.6c0 3 2 5.7 5 7.2l-1.2 4.2 4.8-3.2c.8.1 1.6.2 2.4.2 6.1 0 11-3.9 11-8.6S17.1 0 11 0z" fill="#0A0A0A"/></svg>톡서랍 경험 개선</a>
-  <nav><a href="#problem">문제</a><a href="#why">인사이트</a><a href="#analysis">분석</a><a href="#what">솔루션</a><a href="#end">검증</a></nav>
+  <nav><a href="#problem">문제</a><a href="#analysis">분석</a><a href="#why">인사이트</a><a href="#what">솔루션</a><a href="#end">검증</a></nav>
   <a class="pill" href="solution/">솔루션 자세히 보기</a>
 </div></header>
 
 <!-- 1. Hero (Why) -->
-<section class="hero" id="top">
+<section class="hero hcmp" id="top">
   <div class="hwave" aria-hidden="true"><svg class="gfloor" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gfA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efffb0"/><stop offset=".45" stop-color="#c7e2f9"/><stop offset="1" stop-color="#9ccaf2"/></linearGradient><linearGradient id="gfB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7e2f9"/><stop offset=".5" stop-color="#efffb0"/><stop offset="1" stop-color="#c7e2f9"/></linearGradient></defs><g class="gf-b"><path fill="url(#gfB)" d="M0 302.8 L40 311.7 L80 308.8 L120 295.9 L160 277.1 L200 257.3 L240 240.7 L280 229.8 L320 224.7 L360 223.9 L400 224.6 L440 224.8 L480 223.4 L520 221.3 L560 220.8 L600 224.5 L640 234.5 L680 250.8 L720 271.2 L760 291.7 L800 307.3 L840 313.4 L880 307.6 L920 290.4 L960 265.1 L1000 237.1 L1040 212.5 L1080 196.3 L1120 191.1 L1160 196.8 L1200 210.5 L1240 227.9 L1280 244.6 L1320 257.5 L1360 265.2 L1400 268.8 L1440 270.4 L1440 600 L0 600Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0.000;0.333;0.667;1.000" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M0 302.8 L40 311.7 L80 308.8 L120 295.9 L160 277.1 L200 257.3 L240 240.7 L280 229.8 L320 224.7 L360 223.9 L400 224.6 L440 224.8 L480 223.4 L520 221.3 L560 220.8 L600 224.5 L640 234.5 L680 250.8 L720 271.2 L760 291.7 L800 307.3 L840 313.4 L880 307.6 L920 290.4 L960 265.1 L1000 237.1 L1040 212.5 L1080 196.3 L1120 191.1 L1160 196.8 L1200 210.5 L1240 227.9 L1280 244.6 L1320 257.5 L1360 265.2 L1400 268.8 L1440 270.4 L1440 600 L0 600Z;M0 256.1 L40 238.1 L80 226.2 L120 220.8 L160 220.4 L200 222.5 L240 224.5 L280 225.0 L320 224.5 L360 224.7 L400 228.4 L440 237.4 L480 252.4 L520 271.5 L560 290.9 L600 305.8 L640 311.8 L680 306.3 L720 289.5 L760 264.4 L800 236.3 L840 211.3 L880 194.6 L920 189.2 L960 195.0 L1000 209.5 L1040 228.2 L1080 246.4 L1120 260.6 L1160 269.2 L1200 272.9 L1240 273.6 L1280 274.0 L1320 275.6 L1360 278.7 L1400 281.6 L1440 281.6 L1440 600 L0 600Z;M0 219.5 L40 223.3 L80 226.1 L120 227.3 L160 228.1 L200 230.7 L240 237.5 L280 249.7 L320 266.6 L360 285.1 L400 301.0 L440 309.6 L480 307.5 L520 294.0 L560 271.1 L600 243.4 L640 216.8 L680 197.0 L720 188.0 L760 190.8 L800 203.8 L840 222.7 L880 242.8 L920 259.7 L960 270.9 L1000 276.1 L1040 276.8 L1080 275.8 L1120 275.3 L1160 276.2 L1200 278.0 L1240 278.4 L1280 274.7 L1320 265.0 L1360 249.0 L1400 228.8 L1440 208.5 L1440 600 L0 600Z;M0 302.8 L40 311.7 L80 308.8 L120 295.9 L160 277.1 L200 257.3 L240 240.7 L280 229.8 L320 224.7 L360 223.9 L400 224.6 L440 224.8 L480 223.4 L520 221.3 L560 220.8 L600 224.5 L640 234.5 L680 250.8 L720 271.2 L760 291.7 L800 307.3 L840 313.4 L880 307.6 L920 290.4 L960 265.1 L1000 237.1 L1040 212.5 L1080 196.3 L1120 191.1 L1160 196.8 L1200 210.5 L1240 227.9 L1280 244.6 L1320 257.5 L1360 265.2 L1400 268.8 L1440 270.4 L1440 600 L0 600Z"/></path></g><g class="gf-a"><path fill="url(#gfA)" d="M0 200.0 L40 235.6 L80 263.6 L120 278.4 L160 277.8 L200 263.8 L240 241.0 L280 215.7 L320 193.5 L360 178.2 L400 170.2 L440 168.0 L480 168.1 L520 167.6 L560 165.2 L600 161.5 L640 159.5 L680 162.9 L720 174.3 L760 194.6 L800 221.2 L840 249.1 L880 271.8 L920 282.9 L960 278.8 L1000 259.3 L1040 228.0 L1080 191.7 L1120 158.2 L1160 134.5 L1200 124.7 L1240 129.1 L1280 144.7 L1320 166.1 L1360 187.6 L1400 204.9 L1440 215.9 L1440 600 L0 600Z"><animate attributeName="d" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0.000;0.333;0.667;1.000" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M0 200.0 L40 235.6 L80 263.6 L120 278.4 L160 277.8 L200 263.8 L240 241.0 L280 215.7 L320 193.5 L360 178.2 L400 170.2 L440 168.0 L480 168.1 L520 167.6 L560 165.2 L600 161.5 L640 159.5 L680 162.9 L720 174.3 L760 194.6 L800 221.2 L840 249.1 L880 271.8 L920 282.9 L960 278.8 L1000 259.3 L1040 228.0 L1080 191.7 L1120 158.2 L1160 134.5 L1200 124.7 L1240 129.1 L1280 144.7 L1320 166.1 L1360 187.6 L1400 204.9 L1440 215.9 L1440 600 L0 600Z;M0 259.5 L40 234.0 L80 207.1 L120 184.7 L160 170.1 L200 163.7 L240 163.2 L280 165.4 L320 167.0 L360 166.6 L400 165.0 L440 165.1 L480 170.3 L520 183.0 L560 203.6 L600 229.4 L640 255.1 L680 274.4 L720 281.5 L760 273.3 L800 250.4 L840 217.1 L880 180.6 L920 148.6 L960 127.8 L1000 121.7 L1040 130.0 L1080 148.9 L1120 172.8 L1160 195.6 L1200 213.0 L1240 223.5 L1280 227.9 L1320 229.2 L1360 230.6 L1400 233.8 L1440 238.8 L1440 600 L0 600Z;M0 158.6 L40 158.9 L80 162.7 L120 166.7 L160 168.8 L200 169.2 L240 170.3 L280 175.3 L320 186.9 L360 205.7 L400 229.6 L440 253.9 L480 272.3 L520 279.3 L560 271.5 L600 249.1 L640 216.2 L680 179.6 L720 147.2 L760 125.8 L800 119.4 L840 127.9 L880 147.7 L920 173.2 L960 197.9 L1000 217.1 L1040 228.6 L1080 233.1 L1120 233.3 L1160 232.6 L1200 233.3 L1240 235.9 L1280 238.6 L1320 237.9 L1360 230.5 L1400 214.5 L1440 190.8 L1440 600 L0 600Z;M0 200.0 L40 235.6 L80 263.6 L120 278.4 L160 277.8 L200 263.8 L240 241.0 L280 215.7 L320 193.5 L360 178.2 L400 170.2 L440 168.0 L480 168.1 L520 167.6 L560 165.2 L600 161.5 L640 159.5 L680 162.9 L720 174.3 L760 194.6 L800 221.2 L840 249.1 L880 271.8 L920 282.9 L960 278.8 L1000 259.3 L1040 228.0 L1080 191.7 L1120 158.2 L1160 134.5 L1200 124.7 L1240 129.1 L1280 144.7 L1320 166.1 L1360 187.6 L1400 204.9 L1440 215.9 L1440 600 L0 600Z"/></path></g></svg></div>
-  <div class="hgrid">
-      <h1 class="h1 hl rv"><span class="lt">왜</span> 가족사진을<br>잃어버리고 나서<br>톡클라우드를<br>구독해야 <span class="lt">하죠?</span></h1>
-      <div class="hr rv"><p class="h1 hr-t"><span class="lt">7명 중</span> 4명은<br>데이터를 잃고 나서<br>구독했어요.</p></div>
-    <figure class="hph rv" aria-label="카카오톡 사진 보기 화면: 미디어 저장 기간이 만료되어 소실됐다는 안내와 더 알아보기 버튼">
-      <div class="dev">
-        <span class="dbtn a"></span><span class="dbtn v1"></span><span class="dbtn v2"></span><span class="dbtn p"></span>
-        <div class="dev-in"><div class="scr" aria-hidden="true">
-          <img class="s-photo" src="img/hero-photo.jpg" alt="">
-          <div class="s-dim"></div>
-          <img class="s-sb" src="img/ic-status.svg" alt="">
-          <span class="s-back"><svg viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="22" fill="#333"/><rect x=".5" y=".5" width="43" height="43" rx="21.5" stroke="white" stroke-opacity=".08"/><path d="M26 14L18 22L26 30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></span>
-          <div class="s-head"><b>승오</b><small>2026. 10. 27. 오전 9:51<svg viewBox="0 0 8 17" fill="none"><path opacity=".8" d="M1.61719 3.51172L6.38281 8L1.61719 12.4883" stroke="white"/></svg></small></div>
-          <div class="s-msg">
-            <svg class="s-noimg" viewBox="0 0 36 41" fill="none"><path d="M9.75 6.75H26.25C28.7353 6.75 30.75 8.76472 30.75 11.25V24.75C30.75 27.2353 28.7353 29.25 26.25 29.25H9.75C7.26472 29.25 5.25 27.2353 5.25 24.75V11.25C5.25 8.76472 7.26472 6.75 9.75 6.75Z" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M15.5984 14.2484C15.5984 15.4082 14.6582 16.3484 13.4984 16.3484C12.3386 16.3484 11.3984 15.4082 11.3984 14.2484C11.3984 13.0886 12.3386 12.1484 13.4984 12.1484C14.6582 12.1484 15.5984 13.0886 15.5984 14.2484Z" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M6 25.5L13.5 18L19.5 24L23.25 20.25L30 27" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><path d="M4.5 4.5L31.5 31.5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
-            <p>미디어 저장 기간이 만료되어 소실됐어요.<br>이제는 톡 데이터를 자동으로 백업해주는<br>톡클라우드를 이용해 보세요.</p>
-            <span class="s-more">더 알아보기</span>
-          </div>
-          <div class="s-acts">
-            <svg class="s-a1" viewBox="0 0 50 50" fill="none"><rect width="50" height="50" rx="25" fill="#38383B" fill-opacity=".7"/><rect x=".5" y=".5" width="49" height="49" rx="24.5" stroke="white" stroke-opacity=".18"/><g opacity=".32"><path d="M25 16.5V28.5M30.5 23L25 28.5L19.5 23M17.5 33H32.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></g></svg>
-            <svg class="s-a2" viewBox="0 0 156 50" fill="none"><rect width="156" height="50" rx="25" fill="#38383B" fill-opacity=".7"/><rect x=".5" y=".5" width="155" height="49" rx="24.5" stroke="white" stroke-opacity=".18"/><path d="M18.5 19.5H33.5M23.5 19.5V17.5H28.5V19.5M20.5 19.5L21.5 33H30.5L31.5 19.5M24.5 23V30M27.5 23V30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/><g opacity=".32"><path d="M70 33L78.5 24.5" stroke-width="2" stroke-linecap="round" stroke="white"/><path d="M81 16.5V19M81 26V28.5M86.5 22.5H84M76.5 22.5H74M84.9 18.6L83.1 20.4M78.9 24.6L77.5 26M84.9 26.4L83.1 24.6M77.1 18.6L78.9 20.4" stroke-width="1.8" stroke-linecap="round" stroke="white"/></g><g opacity=".32" fill="white"><circle cx="123.503" cy="24.9992" r="1.8"/><circle cx="130.003" cy="24.9992" r="1.8"/><circle cx="136.503" cy="24.9992" r="1.8"/></g></svg>
-            <svg class="s-a1" viewBox="0 0 50 50" fill="none"><rect width="50" height="50" rx="25" fill="#38383B" fill-opacity=".7"/><rect x=".5" y=".5" width="49" height="49" rx="24.5" stroke="white" stroke-opacity=".18"/><g opacity=".32"><path d="M25 28V16.5M29 20.5L25 16.5L21 20.5M19.5 23.5H18V33.5H32V23.5H30.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></g></svg>
-          </div>
-        </div></div>
-      </div>
+  <div class="hcmp-st">
+    <h1 class="hcmp-t rv">톡클라우드 미사용자는<br><span class="b">용량이 필요한게 아닙니다.</span><br>중요한 파일을 못찾고 있어요.</h1>
+    <figure class="hcmp-bf rv" aria-label="현재 PC 카카오톡 채팅방 서랍: 맨 위 '톡 용량 걱정 없이 최대 2TB 데이터 보관' 광고 줄">
+      <div class="im"><img src="img/hero-before.png" alt=""></div>
+      <div class="cut"><img src="img/hero-before.png" alt=""></div>
+      <span class="ring"></span>
     </figure>
+    <img class="hcmp-af rv" src="img/hero-after.png" alt="개선한 채팅방 서랍: 파일 목록 오른쪽 아래 '파일을 못찾겠다면? 톡클라우드로! 태그로 파일 찾아보기!' 카드">
+    <img class="hcmp-ar" src="img/hero-arrow.svg" alt="" aria-hidden="true">
+    <span class="hcmp-lb l1">현재 톡클라우드 광고</span>
+    <span class="hcmp-lb l2">개선 버전</span>
   </div>
 </section>
 
