@@ -537,7 +537,7 @@
 @media (max-width:860px){:root{--fade:200px}}
 
 /* 인사이트(표): 피그마처럼 콘텐츠 폭 1600/2560 · 표 제목 36 */
-#why .wrap{max-width:min(62.5vw,1600px);width:calc(100% - 48px)}
+#why .wrap{width:min(var(--wrap),calc(100% - 48px))}
 #why .why-t h3{font-size:clamp(18px,1.4vw,36px);letter-spacing:-.02em}
 #why .why-end2{max-width:none}
 @media (max-width:860px){#why .wrap{max-width:none}}
@@ -685,7 +685,7 @@
 @media (min-width:861px){
 #why .why-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,3vw,80px) clamp(20px,1.5vw,40px);align-items:start}
 #why .why-t td:first-child{width:auto;white-space:nowrap}
-#why .wrap{max-width:min(87.5vw,2240px)}
+#why .wrap{max-width:none;width:min(var(--wrap),calc(100% - 48px))}
 #why .why-t td{white-space:normal}
 /* 정렬: 참여자 칸 폭 통일, 같은 줄 표는 높이 맞춤, 설명 줄은 높이에 안 넣음 */
 #why .why-tables{align-items:stretch}
@@ -853,7 +853,7 @@
     <img class="e0" src="img/find-e0.svg" alt=""><img class="e1" src="img/find-e1.svg" alt=""><img class="e2" src="img/find-e2.svg" alt=""><img class="e3" src="img/find-e3.svg" alt=""><img class="e4" src="img/find-e4.svg" alt="">
   </div>
   <img class="find-e5" src="img/find-e5.svg" alt="" aria-hidden="true">
-  <h2 class="find-t rv">채팅방서랍에서<br>파일을 계속 찾는다면 도와줘요.</h2>
+  <h2 class="find-t rv">채팅방서랍에서<br>파일을 계속 찾는다면 도와줘야 해요.</h2>
 </section>
 
 <!-- 3. 인사이트 (Why) -->
