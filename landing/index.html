@@ -710,6 +710,7 @@
 .sol-win>img{display:block;width:100%;height:100%}
 .sol-hot{all:unset;position:absolute;left:calc(var(--k)*933);top:calc(var(--k)*745);width:calc(var(--k)*276);height:calc(var(--k)*98);border-radius:calc(var(--k)*49);cursor:pointer;transition:transform .25s,box-shadow .25s}
 .sol-hot:hover{transform:translateY(calc(var(--k)*-3));box-shadow:0 calc(var(--k)*10) calc(var(--k)*24) rgba(0,0,0,.12)}
+.sol-hot.tap{transform:scale(.94);box-shadow:0 0 0 calc(var(--k)*6) rgba(49,130,246,.25)}
 .sol-hot:focus-visible{outline:2px solid #3182f6;outline-offset:3px}
 .sol-dim{position:absolute;left:0;right:0;top:calc(var(--k)*36);bottom:0;background:#00000066;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
 .sol-pn{position:absolute;left:calc(var(--k)*219);top:calc(var(--k)*73);width:calc(var(--k)*800);bottom:0;border-radius:calc(var(--k)*16) calc(var(--k)*16) 0 0;background:#fff;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;visibility:hidden;transform:translateY(calc(var(--k)*60));transition:opacity .4s,visibility .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -752,7 +753,7 @@
       <div class="cut"><img src="img/hero-before.png" alt=""></div>
       <span class="ring"></span>
     </figure>
-    <img class="hcmp-af rv" src="img/hero-after.png" alt="개선한 채팅방 서랍: 파일 목록 오른쪽 아래 '파일을 못찾겠다면? 톡클라우드로! 태그로 파일 찾아보기!' 카드">
+    <img class="hcmp-af rv" src="img/hero-after.png?v=2" alt="개선한 채팅방 서랍: 파일 목록 오른쪽 아래 '파일을 못찾겠다면? 톡클라우드로! 태그로 파일 찾아보기!' 카드">
     <img class="hcmp-ar" src="img/hero-arrow.svg" alt="" aria-hidden="true">
     <span class="hcmp-lb l1">현재 톡클라우드 광고</span>
     <span class="hcmp-lb l2">개선 버전</span>
@@ -913,7 +914,7 @@
     <div class="sol-st">
       <h2 class="sol-t">Solution</h2>
       <div class="sol-win" id="solWin">
-        <img src="img/sol-window.png" alt="채팅방 서랍 파일 탭. 오른쪽 아래에 '파일을 못찾겠다면? 톡클라우드로!' 안내가 떠 있는 화면">
+        <img src="img/sol-window.png?v=2" alt="채팅방 서랍 파일 탭. 오른쪽 아래에 '파일을 못찾겠다면? 톡클라우드로!' 안내가 떠 있는 화면">
         <button type="button" class="sol-hot" id="solHot" aria-label="파일을 못찾겠다면? 톡클라우드로! 안내 열기" aria-controls="solPn" aria-expanded="false"></button>
         <div class="sol-dim" id="solDim" aria-hidden="true"></div>
         <button type="button" class="sol-x" id="solX" aria-label="닫기"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1060,7 +1061,14 @@ document.documentElement.classList.add('js');
   const setOpen=o=>{win.classList.toggle('open',o);hot.setAttribute('aria-expanded',o);if(o){pn.scrollTop=0;pn.focus({preventScroll:true})}};
   hot.addEventListener('click',()=>setOpen(true));document.getElementById('solDim').addEventListener('click',()=>setOpen(false));document.getElementById('solX').addEventListener('click',()=>{setOpen(false);hot.focus({preventScroll:true})});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&win.classList.contains('open')){setOpen(false);hot.focus({preventScroll:true})}});
-  const solUpd=()=>{if(!matchMedia('(min-width:861px)').matches){sec.style.setProperty('--so',0);sol.classList.add('on');return}const n=+getComputedStyle(sec).getPropertyValue('--n')||4;const cs=n*.55*innerHeight;const x=(-sec.getBoundingClientRect().top-cs)/(innerHeight*.6);const so=ss(x),sf=ss(x*1.6),sc=ss((x-.55)/.45);sec.style.setProperty('--so',so.toFixed(3));sol.style.setProperty('--sf',sf.toFixed(3));sol.style.setProperty('--sc',sc.toFixed(3));sol.classList.toggle('on',sc>.5);if(sc<.5&&win.classList.contains('open'))setOpen(false)};
+  let played=false,tA=[],raf=0,stopScroll=false;
+  const autoReset=()=>{played=false;tA.forEach(clearTimeout);tA=[];cancelAnimationFrame(raf)};
+  const autoScroll=()=>{const max=pn.scrollHeight-pn.clientHeight;if(max<=0)return;const t0=performance.now(),dur=Math.max(5000,max*6),from=pn.scrollTop;stopScroll=false;
+    const step=now=>{if(stopScroll||!win.classList.contains('open'))return;const t=Math.min(1,(now-t0)/dur);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;pn.scrollTop=from+(max-from)*e;if(t<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>pn.addEventListener(ev,()=>{stopScroll=true},{passive:true}));
+  const autoPlay=()=>{if(played)return;played=true;
+    tA.push(setTimeout(()=>{hot.classList.add('tap');tA.push(setTimeout(()=>{hot.classList.remove('tap');if(!win.classList.contains('open')){win.classList.add('open');hot.setAttribute('aria-expanded',true);pn.scrollTop=0}if(!reduce)tA.push(setTimeout(autoScroll,900))},350))},1000))};
+  const solUpd=()=>{if(!matchMedia('(min-width:861px)').matches){sec.style.setProperty('--so',0);sol.classList.add('on');return}const n=+getComputedStyle(sec).getPropertyValue('--n')||4;const cs=n*.55*innerHeight;const x=(-sec.getBoundingClientRect().top-cs)/(innerHeight*.6);const so=ss(x),sf=ss(x*1.6),sc=ss((x-.55)/.45);sec.style.setProperty('--so',so.toFixed(3));sol.style.setProperty('--sf',sf.toFixed(3));sol.style.setProperty('--sc',sc.toFixed(3));sol.classList.toggle('on',sc>.5);if(sc<.5){autoReset();if(win.classList.contains('open'))setOpen(false)}else if(sc>.98)autoPlay()};
   const upd=()=>{tick=false;solUpd();if(reduce){sec.style.setProperty('--ip',1);sec.style.setProperty('--iq',1);return}const r=sec.getBoundingClientRect();const raw=(innerHeight-r.top)/(innerHeight*.85);const p=ss(raw);const q=ss((raw-.45)/.5);sec.style.setProperty('--ip',p.toFixed(3));sec.style.setProperty('--iq',q.toFixed(3));};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   addEventListener('resize',upd);upd();
