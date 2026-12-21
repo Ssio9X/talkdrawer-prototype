@@ -680,6 +680,16 @@
 .sl4-c .i2{left:50%;top:50%;width:calc(var(--c)*89.345);height:calc(var(--c)*77.994);translate:-50% -50%}
 .sl4-c .i3{left:17.01%;top:50%;width:65.78%;height:calc(var(--c)*76.499);translate:0 -50%}
 .sl4-c p{margin:0;text-align:center;font-size:calc(var(--c)*20);line-height:1.4;font-weight:700;letter-spacing:-.02em;color:#191f28}
+
+/* 표 4개 2x2 (12-22 요청) */
+@media (min-width:861px){
+#why .why-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,3vw,80px) clamp(20px,1.5vw,40px);align-items:start}
+#why .why-t td:first-child{width:auto;white-space:nowrap}
+#why .wrap{max-width:min(87.5vw,2240px)}
+#why .why-t td{white-space:normal}
+}
+.fade-dk{height:var(--fade,360px);background:linear-gradient(to bottom,#fff 0%,#f2f2f2 20%,#c9c9c9 45%,#6b6b6b 72%,#141414 100%)}
+.fade-dk.up{transform:scaleY(-1);margin-top:-2px;position:relative}
 </style>
 </head>
 <body>
@@ -707,6 +717,59 @@
   </div>
 </section>
 
+<div class="fade-dk" aria-hidden="true"></div>
+<section class="ifsec ifpin" id="if">
+  <div class="if-track" id="ifTrack">
+    <div class="if-stage">
+      <div class="sc sc-a">
+        <div class="if-in">
+          <h2 class="h2">회사 데이터는 <span class="g">다시 받으면 된다고,<br>생각해서</span> 중요하지 않아요.</h2>
+          <div class="if-row">
+            <div class="if-col">
+              <div class="if-l fc"><b>Q. 파일을 못 보게 됐을 때 어떻게 처리하셨나요?</b>"어쨌든 누군가의 컴퓨터에는<br>저장되어 있을 테니" 다시 요청했어요.<small>30대 OO연</small></div>
+              <ul class="if-ev">
+                <li>"웬만하면 다 있어요. 파일 자체는 다시 구했던 것 같아요."<small>30대 OO연</small></li>
+                <li>"파일까지 분실을 하는 건 컴퓨터가 이중적으로 있기 때문에 아쉽다 못 느꼈던 것 같아요."<small>50대 OO회</small></li>
+              </ul>
+            </div>
+            <div class="if-idx">
+              <span class="k">업무 데이터를 잃었을 때 아쉬운 정도</span>
+              <p class="score"><span class="n">4</span>점<small> / 7점</small></p>
+              <p class="sub">1이 최악, 7이 평범 · 3차 솔루션 검증 UT 3명 평균</p>
+              <ul class="bars"><li><span>20대 OO우</span><i style="--v:5"></i><em>5점</em></li><li><span>30대 OO진</span><i style="--v:4"></i><em>4점</em></li><li><span>30대 OO연</span><i style="--v:3"></i><em>3점</em></li></ul>
+              <p class="idx-why">"다시 받으면 되니까" 크게 아쉽지 않았어요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sc sc-b">
+        <div class="if-in">
+          <h2 class="h2">가족사진은 중요<span class="g">하지만</span><br>저장하고 있지 않아요.</h2>
+          <div class="if-row">
+            <div class="if-col">
+              <div class="if-l fc"><b>Q. 지금 구독하고 있지 않다면 구독하실 건가요?</b>"가족 사진은 누군가 보낸 거고 그 사람이 갖고 있으니까, 만료돼도 상관없어요."<small>20대 OO아</small></div>
+              <ul class="if-ev">
+                <li>"가족이라면 쓸 것 같아요. 가족사진 놓친 게 있는데 이런 게 좀 아쉽죠."<small>30대 OO연</small></li>
+                <li>"엄마나 아빠 사진 되게 많이 올리시거든요. … 놓치는 상황이 좀 불안해요."<small>30대 OO연</small></li>
+                <li>엄마는 할머니께 그 사진을 전달하고 싶어했지만, 휴대폰에 남아 있지 않았어요.<small>30대 OO원</small></li>
+              </ul>
+            </div>
+            <div class="if-idx">
+              <span class="k">같은 사람에게 물었을 때</span>
+              <div class="cmp">
+                <div><small>업무 단톡방이라면</small><b>구독 의향 1점</b><em>"일하는 데까지 돈 써야 하나?"</em></div>
+                <div class="on"><small>가족 단톡방이라면</small><b>"가족이라면 쓸 것 같아요."</b><em>부모님·강아지 사진을 놓친 게 아쉽다고 했어요.</em></div>
+              </div>
+              <p class="sub">30대 OO연 · 3차 솔루션 검증 UT · 구독 의향 1이 가장 낮음</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fade-dk up" aria-hidden="true"></div>
 <section class="problem" id="problem">
   <div class="pb-track"><div class="pb-stage">
   <div class="wrap">
@@ -828,56 +891,6 @@
  </div>
 </section>
 
-<section class="ifsec ifpin" id="if">
-  <div class="if-track" id="ifTrack">
-    <div class="if-stage">
-      <div class="sc sc-a">
-        <div class="if-in">
-          <h2 class="h2">회사 데이터는 <span class="g">다시 받으면 된다고,<br>생각해서</span> 중요하지 않아요.</h2>
-          <div class="if-row">
-            <div class="if-col">
-              <div class="if-l fc"><b>Q. 파일을 못 보게 됐을 때 어떻게 처리하셨나요?</b>"어쨌든 누군가의 컴퓨터에는<br>저장되어 있을 테니" 다시 요청했어요.<small>30대 OO연</small></div>
-              <ul class="if-ev">
-                <li>"웬만하면 다 있어요. 파일 자체는 다시 구했던 것 같아요."<small>30대 OO연</small></li>
-                <li>"파일까지 분실을 하는 건 컴퓨터가 이중적으로 있기 때문에 아쉽다 못 느꼈던 것 같아요."<small>50대 OO회</small></li>
-              </ul>
-            </div>
-            <div class="if-idx">
-              <span class="k">업무 데이터를 잃었을 때 아쉬운 정도</span>
-              <p class="score"><span class="n">4</span>점<small> / 7점</small></p>
-              <p class="sub">1이 최악, 7이 평범 · 3차 솔루션 검증 UT 3명 평균</p>
-              <ul class="bars"><li><span>20대 OO우</span><i style="--v:5"></i><em>5점</em></li><li><span>30대 OO진</span><i style="--v:4"></i><em>4점</em></li><li><span>30대 OO연</span><i style="--v:3"></i><em>3점</em></li></ul>
-              <p class="idx-why">"다시 받으면 되니까" 크게 아쉽지 않았어요.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="sc sc-b">
-        <div class="if-in">
-          <h2 class="h2">가족사진은 중요<span class="g">하지만</span><br>저장하고 있지 않아요.</h2>
-          <div class="if-row">
-            <div class="if-col">
-              <div class="if-l fc"><b>Q. 지금 구독하고 있지 않다면 구독하실 건가요?</b>"가족 사진은 누군가 보낸 거고 그 사람이 갖고 있으니까, 만료돼도 상관없어요."<small>20대 OO아</small></div>
-              <ul class="if-ev">
-                <li>"가족이라면 쓸 것 같아요. 가족사진 놓친 게 있는데 이런 게 좀 아쉽죠."<small>30대 OO연</small></li>
-                <li>"엄마나 아빠 사진 되게 많이 올리시거든요. … 놓치는 상황이 좀 불안해요."<small>30대 OO연</small></li>
-                <li>엄마는 할머니께 그 사진을 전달하고 싶어했지만, 휴대폰에 남아 있지 않았어요.<small>30대 OO원</small></li>
-              </ul>
-            </div>
-            <div class="if-idx">
-              <span class="k">같은 사람에게 물었을 때</span>
-              <div class="cmp">
-                <div><small>업무 단톡방이라면</small><b>구독 의향 1점</b><em>"일하는 데까지 돈 써야 하나?"</em></div>
-                <div class="on"><small>가족 단톡방이라면</small><b>"가족이라면 쓸 것 같아요."</b><em>부모님·강아지 사진을 놓친 게 아쉽다고 했어요.</em></div>
-              </div>
-              <p class="sub">30대 OO연 · 3차 솔루션 검증 UT · 구독 의향 1이 가장 낮음</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="ana" id="analysis">
   <div class="wrap">
